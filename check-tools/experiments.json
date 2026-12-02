@@ -725,6 +725,14 @@
    "added": "2026-12-02",
    "started": "2026-12-02",
    "decide": "2026-12-30"
+  },
+  {
+   "id": "duplicate-trial-guard",
+   "what": "The sign-up's duplicate-trial check (one account per network address: none within 4 days, none while another account there was active in 30 days) never ran until 2 Dec 2026 (its scan failed on a reserved word); now it runs and only logs 'WOULD HAVE BLOCKED'",
+   "angle": "sign-ups, abuse",
+   "measure": "Count the log lines of stockiq-user-trial-manager against sign-ups for 4 weeks; enforce only if it would catch repeat trials without turning away real people. Starts when the deploy of 2 Dec 2026 is live (it counts from then)",
+   "status": "idea",
+   "added": "2026-12-02"
   }
  ]
 }
