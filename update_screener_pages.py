@@ -380,9 +380,34 @@ def session_sig(rows):
     return hashlib.sha1('|'.join(f"{r.get('symbol')}:{r.get('current_price')}" for r in sorted(rows, key=lambda r: str(r.get('symbol')))).encode()).hexdigest()[:16]
 
 
-def same_session(old, sig, today):
-    """True when the stored figures are of the session now on show (unchanged prices, or a re-run the same day)."""
-    return bool(old) and (old.get('sig') == sig or old.get('day') == today)
+# Each market's exchange: its time zone and the minute it opens (2 Dec 2026, Admin #36). A run on Friday afternoon UTC sees the
+# Americas mid-session, Saturday's run sees Friday's close: different prices, so the fingerprint alone took them for two sessions
+# and "days in the top 10" went up by one with no trading in between. The trading day the prices belong to settles it.
+EXCHANGE = {'us': ('America/New_York', 570), '5-tsx60': ('America/Toronto', 570), '5-bovespa': ('America/Sao_Paulo', 600),
+            '5-ipc': ('America/Mexico_City', 510), '5-ftse100': ('Europe/London', 480), '5-omx30': ('Europe/Stockholm', 540),
+            'eu': ('Europe/Berlin', 540), 'au': ('Australia/Sydney', 600), '5-nikkei225': ('Asia/Tokyo', 540),
+            '5-hangseng': ('Asia/Hong_Kong', 570), '5-sti': ('Asia/Singapore', 540), '5-sensex': ('Asia/Kolkata', 555),
+            '5-kospi200': ('Asia/Seoul', 540), '5-csi300': ('Asia/Shanghai', 570), '5-tw50': ('Asia/Taipei', 540), '5-nzx50': ('Pacific/Auckland', 600)}
+
+
+def session_day(key, now=None):
+    """The trading day a market's latest prices belong to: today on its own clock once it has opened on a weekday, otherwise the
+    weekday before (public holidays are not known: a holiday's prices are unchanged, which the fingerprint already catches)."""
+    from zoneinfo import ZoneInfo
+    tz, opens = EXCHANGE.get(key) or EXCHANGE['us' if key.startswith('3-') else 'au' if key.startswith('4-') else 'eu']
+    local = (now or datetime.now(timezone.utc)).astimezone(ZoneInfo(tz))
+    d = local.date()
+    if local.weekday() >= 5 or local.hour * 60 + local.minute < opens:
+        d -= timedelta(days=1)
+        while d.weekday() >= 5:
+            d -= timedelta(days=1)
+    return d.isoformat()
+
+
+def same_session(old, sig, today, sday=None):
+    """True when the stored figures are of the session now on show (unchanged prices, a re-run the same day, or the same trading
+    day on the market's own clock: part-day prices, then the close)."""
+    return bool(old) and (old.get('sig') == sig or old.get('day') == today or bool(sday and old.get('sday') == sday))
 
 
 def ranked(results):
@@ -420,10 +445,10 @@ def page_for(key, data, names, pages, prev, today, made):
                                               'name': f"{names.get(r['symbol'].upper(), r['symbol'])} ({r['symbol']})",
                                               **({'url': f"{SITE}stocks/{r['symbol']}.html"} if r['symbol'].upper() in pages else {})}
                                              for i, r in enumerate(top)]}}
-    stored, sig = prev.get(key) or {}, session_sig(rows)
+    stored, sig, sday = prev.get(key) or {}, session_sig(rows), session_day(key)
     # compare with the last session before the one on show: the stored one, or what it was itself compared with when it is the
     # same session; the count of days in the top 10 goes up once a trading session, never once a run
-    before = (stored.get('base') or {}) if same_session(stored, sig, today) else stored
+    before = (stored.get('base') or {}) if same_session(stored, sig, today, sday) else stored
     base = {x: before.get(x) for x in ('top', 'streak', 'day') if before.get(x) is not None}
     streak = before.get('streak') or {}
     # never more days than there were weekdays since the pages began (15 Nov 2026: Hang Seng read 17 days after 16 weekdays: a run made while
@@ -526,7 +551,7 @@ def page_for(key, data, names, pages, prev, today, made):
                'Scores and readings are automated model outputs from price data that may be delayed or wrong.</p>')
     out.append('</main>')
     out.append('{foot}')
-    return '\n'.join(out), {'top': [r['symbol'] for r in top], 'streak': new_streak, 'day': today, 'sig': sig, 'base': base}
+    return '\n'.join(out), {'top': [r['symbol'] for r in top], 'streak': new_streak, 'day': today, 'sig': sig, 'sday': sday, 'base': base}
 
 
 def hub(results, names, today, made, pages=frozenset(), before=None, before_date=None):
@@ -730,8 +755,8 @@ def main():
         text, st = page_for(k, d, names, pages, prev, today, made)
         text = text.replace('{nav}', nav).replace('{foot}', foot).replace('</head>', PANEL_CSS + '</head>', 1)
         rows = ranked(d['results'])
-        now_k = {'lead': rows[0]['symbol'], 'pos': sum(1 for r in rows if r['score'] > 0), 'n': len(rows), 'sig': session_sig(rows), 'day': today}
-        if not same_session(summary.get(k), now_k['sig'], today) and summary.get(k):
+        now_k = {'lead': rows[0]['symbol'], 'pos': sum(1 for r in rows if r['score'] > 0), 'n': len(rows), 'sig': session_sig(rows), 'day': today, 'sday': session_day(k)}
+        if not same_session(summary.get(k), now_k['sig'], today, now_k['sday']) and summary.get(k):
             bases[k] = dict(summary[k])
         summary[k] = now_k
         state[k] = st
