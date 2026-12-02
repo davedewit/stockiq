@@ -239,13 +239,16 @@ warns about; one change at a time, measured, with its experiment entry.
   From the owner at the close of 26 Oct, still open: a failed search fetch says "could not load"; a Yahoo-style search; menu items like Yahoo Finance's.
 - **The bill:** StockIQ's own running cost $0.01 so far in December; the budget's total includes the owner's other accounts (read StockIQ's own figure).
 - **Payments (#15): pushed back by the owner on 20 Nov; do not raise until the first customer is near.**
-- **Visitors (2 Dec 2026, the owner's Search Console figures, 28 days):** 40 clicks (down 30%), 107K impressions (up 6%); nearly half the clicks are
-  people searching "stockiq" or "stockiq login"; the daily screener pages took their first non-branded clicks (Russell 2000 3, AEX 1, CSI 300 1).
-  Queries such as "tencent58359" (700-850 impressions each, no clicks) look like automated rank-checking, not people. GA4 measures; it brings no
-  one. **Next session needs the Performance page exported** (Search Console, Performance, Export, CSV: its Pages and Queries tables with average
-  position) to work on the pages sitting at positions 8 to 20.
+- **Visitors (2 Dec 2026, the owner's Search Console export of the last 3 months, read by `check-tools/gsc_read.py <the zip>`):** 204 clicks on pages, 137
+  on queries, **135 of them brand searches** ("stockiq", "stock iq", "login"); real non-brand search clicks: 2. **96% of the impressions are junk:** 977
+  queries of the form "tencent<5 digits>" (167,000 impressions, 0 clicks; an automated rank checker) put `/stocks/0700.HK.html` at 199,000 impressions and
+  `news.html` (noindex now) at 91,000; the totals Search Console shows say nothing about people, so never read them without the script. What is real:
+  "investment research platform / tools" queries (about 2,000 impressions at positions 33-60; `investment-research-tools.html` at 41.5), "rea group" (205
+  impressions at 7.6, REA.AX's page at 11.6), the Russell 2000 daily page (3,042 impressions at 8.1, 5 clicks: the queries are hidden by Google), the
+  home page (132 clicks at 8.4, all brand). Search is not bringing strangers yet; idea `screener-title-date` (titles and descriptions of the daily pages that
+  say what a searcher types and the day) starts after the 16 Dec decision on `market-panel-pages`, which measures the same pages.
 - **The free-analysis ceiling (2 Dec):** see section 6; read the daily usage email's "likely people" line, and lower or raise the limits on it.
-- **Next session, in order:** the opening check (its part 8 when the weekly review is due). (0) If the owner has exported Search Console's Performance page, work from it first (visitors are the priority). (1) See that the automatic full check finished after the
+- **Next session, in order:** the opening check (its part 8 when the weekly review is due). (0) The Search Console export of 2 Dec is read (above); next one in about 4 weeks (Performance, 3 months, Export, Download CSV), through `gsc_read.py`. (1) See that the automatic full check finished after the
   daily update (Admin #51: started in its own process session now). (2) #33's replay, then question 66 (ranks 4-10) and 64 (the gauge) on the wide prices.
   (3) The owner's GA4 and Search Console figures for `market-panel-pages`, `signup-simpler` (16 Dec), `hero-start-free` (30 Dec). (4) Decide
   `longer-holds` (29 Dec), `rank-pick` (6 Jan: the model -2.48% a trade against rank -1.59%), `trend-score` (12 Jan). (5) The month-3 verdict on 12 Jan.

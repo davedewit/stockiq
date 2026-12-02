@@ -63,6 +63,7 @@ For adding screeners see `add-new-screener.md`. For adding stocks see `add-new-s
 | `site_audit.py` | The nightly site check (run by the daily deploy with `--admin`, which puts its findings on the Admin page): stock links, "Loading..." text, broken links, duplicated functions, made-up charts, unused scripts, page weight, counts, titles / descriptions / canonicals, the sitemap, structured data. `AUDIT_WEB=<staging>/web` reads staged files first and saves nothing |
 | `clarity_check.py` | Draws the AI autopilot tab and the Admin page with the account's real answers and flags what reads badly (near-identical lines, "A and B and C", a switched-off feature still described, huge menus, "undefined"). `CLARITY_WEB=<staging>/web` for staged files, `--keep` for the text. Run by `session_start.py` |
 | `autopilot_review.py` | The weekly review of the autopilot's record |
+| `gsc_read.py` | Reads a Search Console Performance export (the zip): totals with and without the junk queries ("tencent<digits>", 96% of impressions on 2 Dec 2026), brand against non-brand, pages at positions 8-20, the real queries. `python3 check-tools/gsc_read.py <zip>` |
 
 ## Deploy Scripts
 

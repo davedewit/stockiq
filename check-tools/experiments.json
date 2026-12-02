@@ -733,6 +733,14 @@
    "measure": "Count the log lines of stockiq-user-trial-manager against sign-ups for 4 weeks; enforce only if it would catch repeat trials without turning away real people. Starts when the deploy of 2 Dec 2026 is live (it counts from then)",
    "status": "idea",
    "added": "2026-12-02"
+  },
+  {
+   "id": "screener-title-date",
+   "what": "The daily screener pages' title says what a searcher types and the day (\"Russell 2000 stocks today: top 10 by trend, 2 Dec 2026\"); the description leads with a plain sentence, not three obscure company names",
+   "angle": "growth (search)",
+   "measure": "Search Console, Pages: clicks and click rate of the daily screener pages (the Russell 2000 page: 3,042 impressions at position 8.1 and 5 clicks over 3 months), 4 weeks before and after; gsc_read.py reads the export",
+   "status": "idea",
+   "added": "2026-12-02"
   }
  ]
 }
