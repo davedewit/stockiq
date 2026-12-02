@@ -235,10 +235,17 @@ warns about; one change at a time, measured, with its experiment entry.
   owner's day drivers, #50 (in `~/stockiq-daily.sh`, not in git). **Found on the way:** the sign-up's duplicate-trial check had never run (a reserved
   word); it now runs and only logs (`duplicate-trial-guard`). **Still open:** #33 (ties at the score's ceiling: replay a tie-break first), #42 stage 2
   (running totals per screener in the record), #53's drivers by holding, #32 (a setting: his yes).
+  Also open: the SNDK stock page has been stale since 19 Nov (a price of $93.87 now: a split?), the only stale indexed page.
   From the owner at the close of 26 Oct, still open: a failed search fetch says "could not load"; a Yahoo-style search; menu items like Yahoo Finance's.
 - **The bill:** StockIQ's own running cost $0.01 so far in December; the budget's total includes the owner's other accounts (read StockIQ's own figure).
 - **Payments (#15): pushed back by the owner on 20 Nov; do not raise until the first customer is near.**
-- **Next session, in order:** the opening check (its part 8 when the weekly review is due). (1) See that the automatic full check finished after the
+- **Visitors (2 Dec 2026, the owner's Search Console figures, 28 days):** 40 clicks (down 30%), 107K impressions (up 6%); nearly half the clicks are
+  people searching "stockiq" or "stockiq login"; the daily screener pages took their first non-branded clicks (Russell 2000 3, AEX 1, CSI 300 1).
+  Queries such as "tencent58359" (700-850 impressions each, no clicks) look like automated rank-checking, not people. GA4 measures; it brings no
+  one. **Next session needs the Performance page exported** (Search Console, Performance, Export, CSV: its Pages and Queries tables with average
+  position) to work on the pages sitting at positions 8 to 20.
+- **The free-analysis ceiling (2 Dec):** see section 6; read the daily usage email's "likely people" line, and lower or raise the limits on it.
+- **Next session, in order:** the opening check (its part 8 when the weekly review is due). (0) If the owner has exported Search Console's Performance page, work from it first (visitors are the priority). (1) See that the automatic full check finished after the
   daily update (Admin #51: started in its own process session now). (2) #33's replay, then question 66 (ranks 4-10) and 64 (the gauge) on the wide prices.
   (3) The owner's GA4 and Search Console figures for `market-panel-pages`, `signup-simpler` (16 Dec), `hero-start-free` (30 Dec). (4) Decide
   `longer-holds` (29 Dec), `rank-pick` (6 Jan: the model -2.48% a trade against rank -1.59%), `trend-score` (12 Jan). (5) The month-3 verdict on 12 Jan.
@@ -582,6 +589,14 @@ git pull --rebase && git push
   too (`localStorage.stockiqAnonUsed`, `localAnonymousUsage` / `noteAnonymousUsage` in `auth.js`) and the larger of the two counts.
   A private window on mobile data can still get more; acceptable for one free analysis. Test: `RUNS=2 NEW_IP=1 node anon_run.js 3 8` (weekly).
   The tracker function has no log group: read its rows (`fp_…#<date>` in `stockiq-user-tracking`) to see what it counted.
+- **A site-wide ceiling on free analyses (2 Dec 2026)**: from 25 Nov a scripted browser (no account, a UTC+8 clock) ran the analysis
+  page through a "residential proxy" pool: every request from a different home connection in the US, UK or France, each a different
+  stock from `stocks.txt` (44 in one minute on 28 Nov, 166 and 179 a day on 26-27 Nov; real anonymous use was 1 to 13 a day). No address
+  or network rule can tell those from people, so the anonymous tracker now refuses a free analysis once 8 have run site-wide in a 10-minute
+  window or 40 in a day (`ANON_WINDOW_LIMIT`, `ANON_DAY_LIMIT`; rows `anonwin@<date>T<hh:mm>` and `anonday@<date>`, expiring after 3
+  days); signed-in visitors are not affected. Cost of the bots: about $0 (inside Lambda's free calls; the table's provisioned units), but each
+  burst throttled real visitors' usage reads and spent the shared Yahoo and Finnhub allowances. The daily usage email marks crawlers and
+  bursts (8+ first analyses in one minute) and gives a "likely people" count. Test: `check-tools/anon_tracker_test.py`.
 - Registration abuse is handled separately by `stockiq-ip-blocking-service` (5 attempts/hour,
   one account per IP per 4 days).
 - Daily usage email: `stockiq-usage-report-emailed` (03:00 AEST).

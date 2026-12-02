@@ -112,3 +112,12 @@ Rules:
   about a second (one lookup a typed term).
 - **Undo:** `git revert` the website commit of 2 Dec 2026.
 - **Remove after:** 2026-12-16
+
+### 2026-12-02 · A site-wide ceiling on free analyses (visitors not signed in)
+- **Changed:** `stockiq-daily-usage-tracker-anonymous`: past 8 free analyses site-wide in 10 minutes, or 40 in a day, a visitor not signed in is told
+  the free analysis is used and offered the trial (a residential-proxy bot farm ran 44 in one minute). Its full debug logging of every request went too.
+- **Could break:** real visitors refused on a normal day (the daily usage email's "likely people" count near 8 in one window, or a sign-up drop);
+  the counters not expiring (rows `anonwin@`, `anonday@` with `ttl`).
+- **Undo:** `~/VSCODE/backup/stockiq-daily-usage-tracker-anonymous_before_dec02_20261202.zip`, or raise `ANON_WINDOW_LIMIT` / `ANON_DAY_LIMIT`.
+- **Remove after:** 2026-12-16
+
