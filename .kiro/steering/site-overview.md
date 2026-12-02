@@ -217,43 +217,36 @@ about what the "Still never" list keeps for him (real money, costs above the rul
 settings while he is on the page). Do not change one idea after another on thin evidence either: that is the "mixed ideas" he
 warns about; one change at a time, measured, with its experiment entry.
 
-**WHERE THINGS STAND (rewrite this block at the end of every session; last: 20 Nov 2026, the weekly session; the next weekly one is about 27 Nov)**
+**WHERE THINGS STAND (rewrite this block at the end of every session; last: 2 Dec 2026, the weekly session; the next weekly one is about 9 Dec)**
 - **The stance (the owner, 30 Oct 2026):** "we are just going to give this a shot ... with future AI updates over the next 6 or so months we will
   continue to find improvements - more profit". Profit first; one tested change at a time; each newer AI model looks again at what failed; a plain
   verdict at month 3 (12 Jan 2027). Visitors and sign-ups stay the priority for the site itself.
-- **The account (20 Nov 2026):** $85,474, **14.5% below the start and $6,472 behind** the same $100,000 in an S&P 500 fund ($91,947; the fund -8.05%
-  since 10 Oct). 270 finished trades, -1.55% a trade after costs (±0.43, clearly down); shares against the fund -0.75% a trade (249). Month 1 was missed;
-  **month 2 (12 Dec: $102,500, +0.3% a trade) is out of reach**; the month 3 verdict (12 Jan 2027) stands. On the S&P's down days the account takes 85%
-  of the fall, on its up days 7% of the rise. Where the money went this week: shares at the loss limit (33 trades, -14.6% each, -$9,254 in all: four Taiwan
-  shares bought into a falling market lost 15-24% in a week; Taiwan rests until 4 Dec), growth shares (revenue +15%: -4.5% a trade, 37), Asia-Pacific
-  -2.8% a trade; Europe +0.04%. Claude's forecast **5%** (was 8%).
-- **The bill (read this before worrying):** the AWS budget `stockiq-monthly` reads the whole organisation (four accounts): $1.86 on 20 Nov. StockIQ's own
-  services are **$0.47** (DynamoDB $0.27, S3 $0.19). The rest belongs to the owner's other accounts (API Gateway $0.85 and DynamoDB in one of them: the
-  AWS anomaly email of 19 Nov, $0.09 on 18 Nov, was theirs). StockIQ's account has no API Gateway traffic. **One real StockIQ cost was found:** on 18-19 Nov
-  its DynamoDB rose $0.15 with flat usage, because the organisation's shared free allowance of 25 provisioned units ran out and the two small coin-history
-  tables began to bill; both are pay-per-request since 20 Nov (watch-list). Check on 22 Nov that DynamoDB stops rising.
-- **Done on 20 Nov:** the full check re-run; Admin #28 to #31; the chat's model wording; the home page's "1,700+"; trial `admin-simpler` kept, `trend-score`
-  extended to the 12 Jan verdict; 13 stale ideas given start conditions, questions 51, 53, 54 set to waiting, five new questions (59 to 63) and idea
-  `index-fall-skip`; the watch list tidied (17 entries removed).
-- **Payments (#15): PUSHED BACK by the owner on 20 Nov ("no customers yet, skip all payment work"): do not raise it in sessions until the first customer is near.** Built and live (see 12 Nov). **Not done:** a plan change is still a new checkout with the old subscription deleted (a downgrade
-  loses the rest of the month): the upgrade buttons on three pages need `Subscription.modify`, which cannot be tested without a real or test-mode Stripe
-  purchase. Enforce the webhook signature only once "Webhook signature: ok" shows in the payment function's log after a real event (none yet: only the owner has paid).
-- **Google (1 Nov 2026):** 67 of the 972 sitemap pages it had read were indexed. Ask the owner for Search Console's Performance page and GA4's event counts at the
-  21 Nov decisions (`market-panel-pages`, `signup-simpler`, `screener-pages`): several ideas now wait on those figures.
-- **Trials running** (`python3 check-tools/experiments.py`): patient-shares (26 Nov), company-figures and stop-watch (30 Nov), choose-models (20 Dec),
-  gap-wait (22 Dec), longer-holds (29 Dec), rank-pick (6 Jan), trend-score (12 Jan), crypto-no-chasing and auto-holdings (7 Dec), market-gauge, ai-markets,
-  screener-pages, signup-simpler and market-panel-pages (21 Nov), digest-and-score and portfolio-top-nov (22 Nov), theme-sleeve (19 Oct 2027).
-- **Next session, in order:** the opening check first (its part 8 when the weekly review is due). (1) The replay behind questions 54 and 59: "every country's main
-  index equally against the US only", and "no buy into a market whose index fell 3% in three sessions" (idea `index-fall-skip`). (2) 21 Nov decisions with the
-  owner's GA4 and Search Console figures. (3) Decide `patient-shares` (26 Nov), `stop-watch` and `company-figures` (30 Nov); `capture-ratio` at 30 trading days.
-  (4) Stock pages for the shares without one, the public record page (waits for the 12 Jan verdict), `history-light` and
-  `s3-requests` only if StockIQ's own bill nears $1.50.
-  (00) **From the owner at the close of 26 Oct (still open):** a failed search fetch says "could not load"; a Yahoo-style search; menu items like Yahoo Finance's.
+- **The account (2 Dec 2026):** $89,772, **10.2% below the start and $5,152 behind** the same $100,000 in an S&P 500 fund ($94,924; it was $6,472 behind on
+  20 Nov). 318 finished trades, -1.26% a trade after costs (clearly down); the last 12 days +0.34% a trade (48, inside the margin). **There is no picking
+  edge:** over 292 trades the picks did -0.67% a trade against their own markets (`trade_causes.py` had read each buy date as the sale date since 23 Oct
+  and reported the opposite; fixed, Admin #45). Losses by kind of sale: the loss limit -$10,803 (41), the AI review -$1,577 (31, off since 17 Oct); the
+  stop that follows a rise +$1,838 (87). Leads (questions 64-67): buys when the risk gauge read "low" -3.38% a trade (106), within 24 h of a big
+  announcement -3.59% (68), ranks 1-3 -1.58% against 4-10 -0.50%, shares bought again after a loss-limit sale. Month 2 (12 Dec: $102,500) out of reach.
+  The sector funds -11.3% against the fund's -3.7% since 19 Oct: inside the 8-point line, so they stay to the year. Claude's forecast **4%** (was 5%).
+- **Decided 2 Dec:** `patient-shares` removed (no difference: -1.28% both ways; PATIENT off), `stop-watch` kept, `company-figures`, `digest-and-score`,
+  `portfolio-top-nov` kept, `sector-early-stop` checked (stay), `review-skip-session` dropped; `market-panel-pages` and `signup-simpler` extended to
+  16 Dec **for the owner's GA4 figures**; new: `hero-start-free` (decide 30 Dec), ideas `no-rebuy-after-stop`, `duplicate-trial-guard`.
+- **Built 2 Dec from the daily review's queue:** #34 #35 #36 #37 #38 #39 #40 #41 #43 #44 #45 #46 #47 #48 #49 #51 #52 #54 #55, #42 stage 1, #53 except the
+  owner's day drivers, #50 (in `~/stockiq-daily.sh`, not in git). **Found on the way:** the sign-up's duplicate-trial check had never run (a reserved
+  word); it now runs and only logs (`duplicate-trial-guard`). **Still open:** #33 (ties at the score's ceiling: replay a tie-break first), #42 stage 2
+  (running totals per screener in the record), #53's drivers by holding, #32 (a setting: his yes).
+  From the owner at the close of 26 Oct, still open: a failed search fetch says "could not load"; a Yahoo-style search; menu items like Yahoo Finance's.
+- **The bill:** StockIQ's own running cost $0.01 so far in December; the budget's total includes the owner's other accounts (read StockIQ's own figure).
+- **Payments (#15): pushed back by the owner on 20 Nov; do not raise until the first customer is near.**
+- **Next session, in order:** the opening check (its part 8 when the weekly review is due). (1) See that the automatic full check finished after the
+  daily update (Admin #51: started in its own process session now). (2) #33's replay, then question 66 (ranks 4-10) and 64 (the gauge) on the wide prices.
+  (3) The owner's GA4 and Search Console figures for `market-panel-pages`, `signup-simpler` (16 Dec), `hero-start-free` (30 Dec). (4) Decide
+  `longer-holds` (29 Dec), `rank-pick` (6 Jan: the model -2.48% a trade against rank -1.59%), `trend-score` (12 Jan). (5) The month-3 verdict on 12 Jan.
 - **How the session works:** the routine at the top (steps 0 to 6, with 5b, 5c, 5d); "THE GOAL OF ALL OF IT" below; four entry points for checks
   (`session_start.py`, `site_audit.py` daily, `weekly_check.py` weekly, `autopilot_review.py`); one register each for parts, experiments and questions,
   kept in step by `registers_check.py`. A new check goes into one of the four, never a fifth thing. **A browser check and a test run must not overlap
-  (shared ports), and a deploy must wait for the daily update to finish (`lambda_deploy.sh` stops while it runs; the daily run takes 2 hours from about
-  17:00 UTC on a Mac whose clock is UTC+7).**
+  (shared ports), and a deploy must wait for the daily update to finish (`lambda_deploy.sh` stops while it runs). Never edit files in `website/` while
+  the daily update runs: it uploads and commits whatever is there (2 Dec 2026: edits were saved as a patch, the files restored, and re-applied after).**
 
 **THE GOAL OF ALL OF IT, in the owner's words (23 Oct 2026):** "it figures something out thats a problem or a profit tries to remove it
 or continue it more ... AI driven to react based on data and show improvement that gets exponential over time". So: every finding in
@@ -5781,3 +5774,6 @@ browser page, copy-of-the-live-record check, deploy script, verification).
   Russell 2000 page capped), stock pages with finished-session dates. Found by the session, not the owner: the resting rule has no edge (replays), the
   account record near DynamoDB's item limit, Mexico's hours, stock pages stamped "close" mid-session, the weekly check's latent one-month-fund bug.
 - **20 Nov 2026** (the weekly session, from AWS's anomaly email): the DynamoDB cost rise of 18-19 Nov traced (the organisation's shared free allowance used up; two small tables now pay-per-request), the bill explained (StockIQ $0.47 of a $1.86 organisation bill), `trend-score` extended, registers tidied, watch list cut from 27 to 10 entries; the notes' bill rule: read StockIQ's own figure, not the budget's total.
+- **2 Dec 2026** (the weekly session): review `review-2026-12-02.txt`; the review's trade-causes part had used buy dates as sale dates since 23 Oct
+  (fixed: no picking edge); seven trials decided (patient-shares out); 21 of the daily review's 25 queued proposals built (WHERE THINGS STAND lists
+  them); the sign-up duplicate check found never to have run (now logs only). Website edits were set aside as a patch while the daily update ran.

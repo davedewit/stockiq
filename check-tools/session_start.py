@@ -97,6 +97,11 @@ try:
     if 'Traceback' in _t and os.path.getmtime(_wl) > os.path.getmtime(os.path.join(HERE, 'weekly_check.json')):
         _l = [l for l in _t.splitlines() if l.strip()][-1]
         finding(f'the last automatic full check CRASHED before writing a result ({_l[:150]}): see ~/stockiq-weekly-check.log')
+    # a log that stops with no result and no Traceback: the run was stopped from outside (2 Dec 2026, Admin #51: the scheduler ended it
+    # with the daily job; the log stopped at its first heading for 10 days)
+    elif ('== 1.' in _t and '== 4.' not in _t and os.path.getmtime(_wl) > os.path.getmtime(os.path.join(HERE, 'weekly_check.json'))
+          and time.time() - os.path.getmtime(_wl) > 3600):
+        finding('the last automatic full check STOPPED part way, with no error and no result (stopped from outside?): see ~/stockiq-weekly-check.log')
 except OSError:
     pass
 
