@@ -1,0 +1,26 @@
+aex: no such weeks
+asx200: 108 weeks with 12+ tied at the top (tied shares a week: 17)
+cac40: no such weeks
+dax40: no such weeks
+ftse100: no such weeks
+nikkei225: 72 weeks with 12+ tied at the top (tied shares a week: 25)
+smi: no such weeks
+sp400_600: 191 weeks with 12+ tied at the top (tied shares a week: 53)
+tsx60: no such weeks
+
+== over the next 5 trading days: the 10 chosen minus all the tied shares, in points (t-statistic); first half | second half of each list's weeks
+  alpha      first +0.14 (t +1.4, 185 wks) | second +0.10 (t +0.6, 186 wks) | ahead in both halves in 3 of 3 lists
+  rise       first +0.06 (t +0.5, 185 wks) | second +0.34 (t +1.6, 186 wks) | ahead in both halves in 1 of 3 lists
+  low        first +0.06 (t +0.5, 185 wks) | second +0.26 (t +1.1, 186 wks) | ahead in both halves in 3 of 3 lists
+  calm_rsi   first +0.01 (t +0.1, 185 wks) | second +0.09 (t +0.6, 186 wks) | ahead in both halves in 1 of 3 lists
+  not_chased first +0.03 (t +0.2, 185 wks) | second +0.10 (t +0.6, 186 wks) | ahead in both halves in 1 of 3 lists
+  calm       first +0.36 (t +2.9, 185 wks) | second -0.03 (t -0.1, 186 wks) | ahead in both halves in 2 of 3 lists
+
+== over the next 20 trading days: the 10 chosen minus all the tied shares, in points (t-statistic); first half | second half of each list's weeks
+  alpha      first +0.26 (t +1.4, 185 wks) | second -0.04 (t -0.1, 186 wks) | ahead in both halves in 2 of 3 lists
+  rise       first +0.65 (t +2.5, 185 wks) | second +0.93 (t +2.0, 186 wks) | ahead in both halves in 2 of 3 lists
+  low        first +0.17 (t +0.7, 185 wks) | second +0.90 (t +1.9, 186 wks) | ahead in both halves in 2 of 3 lists
+  calm_rsi   first -0.07 (t -0.2, 185 wks) | second +0.15 (t +0.4, 186 wks) | ahead in both halves in 1 of 3 lists
+  not_chased first -0.16 (t -0.6, 185 wks) | second +0.12 (t +0.3, 186 wks) | ahead in both halves in 0 of 3 lists
+  calm       first +1.23 (t +5.1, 185 wks) | second +0.21 (t +0.5, 186 wks) | ahead in both halves in 1 of 3 lists
+

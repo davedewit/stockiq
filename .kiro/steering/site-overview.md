@@ -233,8 +233,7 @@ warns about; one change at a time, measured, with its experiment entry.
   16 Dec **for the owner's GA4 figures**; new: `hero-start-free` (decide 30 Dec), ideas `no-rebuy-after-stop`, `duplicate-trial-guard`.
 - **Built 2 Dec from the daily review's queue:** #34 #35 #36 #37 #38 #39 #40 #41 #43 #44 #45 #46 #47 #48 #49 #51 #52 #54 #55, #42 stage 1, #53 except the
   owner's day drivers, #50 (in `~/stockiq-daily.sh`, not in git). **Found on the way:** the sign-up's duplicate-trial check had never run (a reserved
-  word); it now runs and only logs (`duplicate-trial-guard`). **Still open:** #33 (ties at the score's ceiling: replay a tie-break first), #42 stage 2
-  (running totals per screener in the record), #53's drivers by holding, #32 (a setting: his yes).
+  word); it now runs and only logs (`duplicate-trial-guard`). **Still open:** #42 stage 2 (running totals per screener in the record: a larger build across the function, the portfolio page and their tests), #32 (a setting: his yes). **Done later on 2 Dec:** #33 (the tie replay, question 69: no tie-break clears the bar, the alphabet is harmless to returns; the daily pages list ties by the year's rise and say how many share the top score, from the 3 Dec update), #53's drivers by holding (live 10:03 UTC), #56 (a Yahoo data fault: empty daily bars since 20 Nov; the page leaves the index about 10 Dec).
   Also open: the SNDK stock page has been stale since 19 Nov (a price of $93.87 now: a split?), the only stale indexed page.
   From the owner at the close of 26 Oct, still open: a failed search fetch says "could not load"; a Yahoo-style search; menu items like Yahoo Finance's.
 - **The bill:** StockIQ's own running cost $0.01 so far in December; the budget's total includes the owner's other accounts (read StockIQ's own figure).
@@ -249,7 +248,7 @@ warns about; one change at a time, measured, with its experiment entry.
   say what a searcher types and the day) starts after the 16 Dec decision on `market-panel-pages`, which measures the same pages.
 - **The free-analysis ceiling (2 Dec):** see section 6; read the daily usage email's "likely people" line, and lower or raise the limits on it.
 - **Next session, in order:** the opening check (its part 8 when the weekly review is due). (0) The Search Console export of 2 Dec is read (above); next one in about 4 weeks (Performance, 3 months, Export, Download CSV), through `gsc_read.py`. (1) See that the automatic full check finished after the
-  daily update (Admin #51: started in its own process session now). (2) #33's replay, then question 66 (ranks 4-10) and 64 (the gauge) on the wide prices.
+  daily update (Admin #51: started in its own process session now). (2) Question 66 (ranks 4-10: within a tie the rank is the alphabet's, so re-read it on the ranks that are not ties) and 64 (the gauge) on the wide prices; #42 stage 2.
   (3) The owner's GA4 and Search Console figures for `market-panel-pages`, `signup-simpler` (16 Dec), `hero-start-free` (30 Dec). (4) Decide
   `longer-holds` (29 Dec), `rank-pick` (6 Jan: the model -2.48% a trade against rank -1.59%), `trend-score` (12 Jan). (5) The month-3 verdict on 12 Jan.
 - **How the session works:** the routine at the top (steps 0 to 6, with 5b, 5c, 5d); "THE GOAL OF ALL OF IT" below; four entry points for checks

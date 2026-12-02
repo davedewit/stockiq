@@ -1938,6 +1938,17 @@ if hasattr(m, 'score_day'):
     m.score_day(dg2, {'AAA': 90000.0, 'cash': 10000.0}, 800.0, mon)
     r = m.score_day(dg2, {'AAA': 87860.0, 'cash': 10000.0}, 800.0 * (1 - 0.0441), tue)    # the account -2.14%, the fund -4.41%
     check('a down day that falls less than a falling fund adds points', r['pts'] > 22 and r['score'] > 72 and r['acct'] < 0 and r['fund'] < r['acct'], r)
+    # Admin #53 (2 Dec 2026): a share bought twice is two holdings; the second buy is not the share beating the fund
+    dg3 = {'days': [], 'last': None, 'owner': None}
+    m.score_day(dg3, {'AAA#1': 10000.0, 'cash': 90000.0}, 700.0, mon)
+    r3 = m.score_day(dg3, {'AAA#1': 10200.0, 'AAA#2': 5000.0, 'cash': 85000.0}, 707.0, tue)      # AAA#2 was bought in between; the fund +1%
+    check('a second buy of a share already held is not counted as the share beating the fund (its own +$100 is)', 'AAA +$100 against the fund' in r3['why'] and not any('$4,' in w or '$5,' in w for w in r3['why']), r3['why'])
+    check('and the holding shows by its symbol, without the id', all('#' not in w for w in r3['why']), r3['why'])
+    hv = m.holding_values({'holdings': [{'id': 'h1', 'symbol': 'AAA', 'qty': 10, 'currency': 'USD'}, {'id': 'h2', 'symbol': 'AAA', 'qty': 5, 'currency': 'USD'}], 'cash': 7.0}, lambda s: {'price': 20.0, 'currency': 'USD'})
+    check('holding_values keeps two buys of one share apart', hv.get('AAA#h1') == 200.0 and hv.get('AAA#h2') == 100.0 and hv.get('cash') == 7.0, hv)
+    dg4 = {'days': [], 'last': {'d': '2026-11-02', 'value': 100000.0, 'spy': 700.0, 'h': {'AAA': 10000.0, 'cash': 90000.0}}, 'owner': None}      # kept by symbol, as before 2 Dec
+    r4 = m.score_day(dg4, {'AAA#1': 10200.0, 'cash': 90000.0}, 707.0, tue)
+    check('the first day after the change, with the old symbol-keyed figures, names no driver rather than the cash alone', r4 and r4['why'] == [], r4)
     check('the 7-day total in the summary is the sum of the days', abs(sum(d['pts'] for d in dg2['days']) - (r['score'] - 50.0)) < 0.2, dg2['days'])
     if hasattr(m, 'left_text'):
         check('days left are worded right: 12 days, 1 day, the last day', (m.left_text(12), m.left_text(1), m.left_text(0)) == ('12 days left', '1 day left', 'the last day'), (m.left_text(12), m.left_text(1), m.left_text(0)))
@@ -1967,7 +1978,7 @@ if hasattr(m, 'score_day'):
     rec = m.load_item(U); rec['settings'].update(enabled=True, screeners=['3-100']); rec['state']['startedAt'] = m.iso(mon); m.save_item(U, rec)
     D.Table(m.PORTFOLIO_TABLE).rows[U] = {'userId': U, 'version': 1, 'data': json.dumps(dict(m.new_portfolio(mon - dt.timedelta(days=20)), cash=60000.0, holdings=[
         {'id': 'h1', 'symbol': 'S01', 'label': 'S01', 'qty': 400.0, 'buyPrice': 100.0, 'buyFx': 1, 'costUsd': 40000.0, 'currency': 'USD', 'by': 'ai', 'screener': '3-100', 'boughtAt': m.iso(mon - dt.timedelta(days=3))}]))}
-    m.save_digest({'days': [{'d': '2026-10-30', 'score': 40.0, 'pts': -2.0, 'acct': -1.0, 'fund': -0.8, 'why': []}], 'last': {'d': '2026-10-30', 'value': 100000.0, 'spy': 700.0, 'h': {'S01': 40000.0, 'cash': 60000.0}}, 'owner': None})
+    m.save_digest({'days': [{'d': '2026-10-30', 'score': 40.0, 'pts': -2.0, 'acct': -1.0, 'fund': -0.8, 'why': []}], 'last': {'d': '2026-10-30', 'value': 100000.0, 'spy': 700.0, 'h': {'S01': 40000.0, 'cash': 60000.0}, 'hk': 1}, 'owner': None})
     PRICES['S01'] = 105.0; spy_now = {'p': 707.0}
     def dquote(sym):
         if sym == 'SPY': return {'price': spy_now['p'], 'currency': 'USD', 'name': 'S&P 500 fund', 'time': int((m.datetime.utcnow() - dt.datetime(1970, 1, 1)).total_seconds())}

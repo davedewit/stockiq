@@ -129,3 +129,14 @@ Rules:
   page sends the browser's own UTC date, which now only matters for the browser's local count). Look at the usage email's "likely people" count.
 - **Undo:** `~/VSCODE/backup/stockiq-daily-usage-tracker-anonymous_before_anonceiling_20261202.zip`.
 - **Remove after:** 2026-12-16
+
+### 2026-12-02 · The owner's daily score drivers by holding (function), the daily pages' tie order (script)
+- **Changed:** `stockiq-ai-trader` `holding_values` keeps one entry for each holding (`SYMBOL#id`), so a second buy of a share already held is no longer shown as the share
+  beating the fund (Admin #53); the first night after the deploy has no drivers (the stored figures are by symbol; flag `hk`). `update_screener_pages.py` lists shares tied at
+  the top score by the year's rise without the last month, then by name, and says how many share the top score (Admin #33; `check-tools/screener_pages_test.py`).
+- **Could break:** the Admin page's day-by-day "what moved the score" empty for one day (expected); tomorrow's daily pages show "New in the top 10" and "Dropped out" for the
+  ten shares of every market with ties (the Russell 2000, S&P 500, S&P 400+600, ASX 200, Nikkei 225 and more): a one-off, not a fault; the hub's "leader" and days-in-top-10 counts
+  restart for those; the owner's daily summary line made up of two figures that disagree.
+- **Undo:** `~/VSCODE/backup/stockiq-ai-trader_before_driversbyholding_20261202.zip`; `git revert` the script's commit.
+- **Remove after:** 2026-12-16
+

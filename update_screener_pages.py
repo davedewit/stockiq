@@ -410,10 +410,29 @@ def same_session(old, sig, today, sday=None):
     return bool(old) and (old.get('sig') == sig or old.get('day') == today or bool(sday and old.get('sday') == sday))
 
 
+def rise(r):
+    """The year's rise without the last month, uncapped: the part of the trend score that its 60% cap cuts off (a share needs no more than
+    +60% for the full mark). Shares tied at the top score are listed by it, then by name (2 Dec 2026, Admin #33: they were listed by name
+    alone, so the Russell 2000's top 10 was ten A-names; `check-tools/scoring/tie_study.py`: no tie-break clears the bar for what to
+    BUY, and the alphabet does no harm to returns, so this is about what a page shows)."""
+    y, m = r.get('change_1yr'), r.get('change_30d')
+    if not isinstance(y, (int, float)): return -1e9
+    return ((1 + y / 100) / (1 + m / 100) - 1) * 100 if isinstance(m, (int, float)) and m > -100 else y
+
+
 def ranked(results):
     rows = [r for r in results if isinstance(r.get('score'), (int, float))]
-    rows.sort(key=lambda r: (-r['score'], r.get('symbol', '')))
+    rows.sort(key=lambda r: (-r['score'], -rise(r), r.get('symbol', '')))
     return rows
+
+
+def tie_note(rows):
+    """One sentence when more shares than the top 10 hold have the highest score: how many, and what orders them."""
+    if not rows: return ''
+    top = rows[0]['score']; tied = sum(1 for r in rows if r['score'] == top)
+    if tied <= 10: return ''
+    return (f'<p class="sp-muted">{tied} of the {len(rows)} shares share the highest score ({top:+.1f}); the score stops there, so they are listed '
+            f'by their rise over the year without the last month.</p>')
 
 
 def breadth(rows):
@@ -483,6 +502,7 @@ def page_for(key, data, names, pages, prev, today, made):
 
     # the top 10 with their reasons
     out.append(f'<h2>The top 10 by trend score</h2>')
+    out.append(tie_note(rows))
     out.append('<div class="sp-scroll"><table class="sp-table"><thead><tr><th>#</th><th>Share</th><th class="n">Price</th>'
                '<th class="n">Day</th><th class="n sp-hide">1 year</th><th class="n">Score</th><th class="sp-hide">Reading</th></tr></thead><tbody>')
     for i, r in enumerate(top, 1):

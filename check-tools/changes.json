@@ -3,6 +3,16 @@
  "changes": [
   {
    "at": "2026-12-02",
+   "what": "Shares tied at the top score (94 of the Russell 2000) were listed in alphabetical order; the daily pages now list them by the year's rise and say how many share the top score. Tested first on five years of prices: no tie-break picks better shares to buy, so the autopilot is unchanged",
+   "found": "check"
+  },
+  {
+   "at": "2026-12-02",
+   "what": "The daily summary's 'what moved the score' now counts each holding on its own: a second buy of a share you already hold was shown as that share beating the fund by the whole of the new buy",
+   "found": "check"
+  },
+  {
+   "at": "2026-12-02",
    "what": "Read your Search Console export: 96% of its impressions are one automated 'tencent<number>' rank checker, 135 of the 137 query clicks are brand searches, so search is not bringing strangers yet. Added a script that reads the export (gsc_read.py) so the next one takes a minute",
    "found": "session"
   },
@@ -292,16 +302,6 @@
    "at": "2026-10-31",
    "what": "Bing and Yandex were never told about new pages: the key file that proves the site is ours never existed, and the daily email's filter hid the refusal. New key, file on the site, the email now shows a refusal, and a nightly check that the file is there",
    "found": "session"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "The daily review by Claude now checks three numbers on the site each day: it recomputes them and asks whether they'd still be true at a weekend, on a holiday or after a re-run. The nightly site check also catches a count of days bigger than the thing is old",
-   "found": "session"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "Today's top 10s hub: 'Since last update' compares each market with its last trading day, so a weekend or holiday no longer shows 'no change' everywhere; 'days in the top 10' counts trading days (it had reached 28 on pages a week old)",
-   "found": "owner"
   }
  ]
 }
