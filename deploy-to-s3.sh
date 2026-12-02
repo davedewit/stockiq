@@ -479,7 +479,9 @@ fi
 # a report to the admin page ... or email me"). Called every day, it works only when the last full check is 7 days old. It runs in
 # the background (about 15 minutes) so the deploy finishes; its result goes onto the Admin page and to the owner by email.
 if [ "$DRY_RUN" != "true" ] && [ "$UPDATE_STOCK_NEWS" = "true" ]; then
-    (cd "/Users/dave/VSCODE/stockiq/check-tools" && nohup "$PYTHON" weekly_check.py --if-due --email > "$HOME/stockiq-weekly-check.log" 2>&1 &)
+    # in a process session of its own (os.setsid): the Mac's scheduler stops every process a job leaves in its group when the daily
+    # job ends, and nohup does not prevent that; its log stopped at the first heading (2 Dec 2026, Admin #51)
+    (cd "/Users/dave/VSCODE/stockiq/check-tools" && nohup "$PYTHON" -c 'import os, sys; os.setsid(); os.execvp(sys.argv[1], sys.argv[1:])' "$PYTHON" weekly_check.py --if-due --email > "$HOME/stockiq-weekly-check.log" 2>&1 &)
     echo "🧪 Full check of the site: started in the background if due (log: ~/stockiq-weekly-check.log)"
 fi
 
