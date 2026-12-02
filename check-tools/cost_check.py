@@ -172,6 +172,12 @@ def run():
             out.append(('problem', f"Lambda calls jumped to {s[-1]:,.0f} yesterday (usual about {statistics.median(s[:-1]):,.0f}): find which function"))
         if statistics.mean(s[-3:]) * 30 > 900000:
             out.append(('problem', f"Lambda calls on course for about {statistics.mean(s[-3:]) * 30:,.0f} a month, near the free million"))
+    # 3b. Free analyses run by bots (2 Dec 2026: the owner found a residential-proxy bot farm in his daily usage email before any check did:
+    # 166 and 179 anonymous analyses a day on 26-27 Nov against 1 to 13). The single-stock report runs a day, from CloudWatch (free).
+    r = daily(cw, 'AWS/Lambda', 'Invocations', [{'Name': 'FunctionName', 'Value': 'stockiq-option-1-1-custom-analysis'}], days=9)
+    if r and r[-1] >= 25:
+        out.append(('problem' if jumped(r, 25) else 'note', f"the single-stock report ran {r[-1]:,.0f} times yesterday (usual about {statistics.median(r[:-1] or [0]):,.0f}): "
+                    "bots running free analyses? The daily usage email marks bursts; the site-wide ceiling (8 in 10 minutes, 40 a day, stockiq-daily-usage-tracker-anonymous) should hold them"))
     # 4. CloudFront cache clears: 1,000 paths a month free, then $0.005 a path ("/*" is one). 25 Oct 2026: one path per file in the
     # one-off deploys cost $0.39. Listing and reading clears is free; a clear never changes, so its count is kept (audit/cf_paths.json)
     try:
