@@ -3,6 +3,11 @@
  "changes": [
   {
    "at": "2026-12-02",
+   "what": "Facebook sign-in: Meta restricted the app for not answering its review request; the review form is filled in and in review. The sign-up page no longer asks Facebook for an email we never get, and the privacy and data-deletion pages now say what is true (Facebook gives us name and ID only; removing the app in Facebook does not delete our data, so email us)",
+   "found": "owner"
+  },
+  {
+   "at": "2026-12-02",
    "what": "Shares tied at the top score (94 of the Russell 2000) were listed in alphabetical order; the daily pages now list them by the year's rise and say how many share the top score. Tested first on five years of prices: no tie-break picks better shares to buy, so the autopilot is unchanged",
    "found": "check"
   },
@@ -297,11 +302,6 @@
    "at": "2026-10-31",
    "what": "news.html titled 'Market and Stock News' again (the restore of 30 Oct had brought back 'Free Stock Analysis Guide & Investment Blog'); a nightly check keeps it",
    "found": "owner"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "Bing and Yandex were never told about new pages: the key file that proves the site is ours never existed, and the daily email's filter hid the refusal. New key, file on the site, the email now shows a refusal, and a nightly check that the file is there",
-   "found": "session"
   }
  ]
 }
