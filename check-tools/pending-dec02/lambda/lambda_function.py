@@ -4022,7 +4022,7 @@ def summarise_facts(facts, who, now, name=USUAL_MODEL, words=110):
                    "🔬 (what is being tested or was learned), 👉 (what comes next, or what needs the reader). Use only the facts below. Copy every "
                    "number exactly as it is written there; add none. Practice money, so never tell anyone to buy, sell or hold, never call "
                    "anything a pick or a recommendation, and do not promise profit. Be straight: being behind the S&P 500 fund or losing "
-                   "money goes under ⚠️, never ✅; no words that soften or talk up a figure (only, just, still, great, impressive); a quiet "
+                   "money goes under ⚠️, never ✅; a goal that is not met goes under ⚠️, never ✅; no words that soften or talk up a figure (only, just, still, great, impressive); a quiet "
                    "day with no trades on a weekend is not a problem; no filler, every line carries a fact.\n\nFacts:\n" + source,
            'tokens': 500}
     for attempt in (0, 1):
@@ -4032,6 +4032,9 @@ def summarise_facts(facts, who, now, name=USUAL_MODEL, words=110):
         lines = [re.sub(r'\s+', ' ', str(x)).strip()[:300] for x in ((answer or {}).get('lines') or []) if str(x).strip()][:6]
         text = ' '.join(lines)
         if lines and not (_numbers(text) - _numbers(source)) and not DIGEST_WORDS.search(text):
+            # a goal not met is never ticked (Admin #53, 1 Dec 2026: the owner's summary marked the unmet month-2 goal with ✅)
+            if 'not met' in source:
+                lines = [('⚠️' + l[1:]) if l.startswith('✅') and re.search(r'\bgoal\b', l, re.I) and not re.search(r'\bmet\b(?! yet)', l.replace('not met', '')) else l for l in lines]
             return lines, 'ai'
         ask['user'] += "\nYour last answer had a number not in the facts, or advice words: use fewer numbers, only the facts' own."
     return facts[:5], 'facts'

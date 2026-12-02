@@ -5,7 +5,7 @@
    "id": "home-hero",
    "part": "Home page: the top, its four numbers, the two buttons",
    "where": "index.html, top; symbol-news.js (the search boxes' latest news)",
-   "last": "2026-11-20",
+   "last": "2026-12-02",
    "log": [
     {
      "at": "2026-10-23",
@@ -20,6 +20,11 @@
      "at": "2026-11-20",
      "kind": "improved",
      "found": "Improved: The \"1,800+ stocks ranked\" number claimed more than the largest daily page ranks (1,787): now \"1,700+\" (Admin #29)"
+    },
+    {
+     "at": "2026-12-02",
+     "kind": "improved",
+     "found": "Improved: No way to sign up on the first screen (#41): signed-out visitors get 'Start free for 3 days' first; experiment hero-start-free decides it on GA4 sign-ups"
     }
    ]
   },
@@ -743,8 +748,14 @@
    "id": "pp-markets",
    "part": "Practice portfolio: the By market list (each market against the S&P 500 and its own index)",
    "where": "practice-portfolio.js marketResults",
-   "last": null,
-   "log": []
+   "last": "2026-12-02",
+   "log": [
+    {
+     "at": "2026-12-02",
+     "kind": "improved",
+     "found": "Improved: The rows covered only the latest 200 sales without saying so (#42): the summary now says which sales they cover and that older ones count in All markets only. Next stage: running totals per screener kept in the autopilot's record, so a sale leaves the list but not its row."
+    }
+   ]
   },
   {
    "id": "checks",
@@ -771,7 +782,7 @@
    "id": "screener-pages",
    "part": "Daily public screener pages: each market's top 10 by trend, the hub (for visitors from search)",
    "where": "screener-*.html, screeners-today.html; update_screener_pages.py (daily deploy); the link in index.html #features",
-   "last": "2026-11-08",
+   "last": "2026-12-02",
    "log": [
     {
      "at": "2026-10-24",
@@ -781,6 +792,11 @@
      "at": "2026-11-08",
      "kind": "idea",
      "found": "New idea to test: screener-pages: rising-trend wording overclaims (Taiwan 50 100% rising vs 29 of 50 above the 200-day average): proposal #22; Russell 2000 page 444 KB."
+    },
+    {
+     "at": "2026-12-02",
+     "kind": "improved",
+     "found": "Improved: Weekends counted Friday twice (#36: a market's trading day on its own clock), the hub said shares had risen over the year (#48) and called part-day prices the latest close (#55), the home page's Coming up listed announcements already out (#43); the site check now fails both claims"
     }
    ]
   },
