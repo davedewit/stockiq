@@ -42,9 +42,20 @@ def lambda_handler(event, context):
         sydney_tz = ZoneInfo('Australia/Sydney')
         sydney_time = target_date.astimezone(sydney_tz)
         
+        # Which anonymous rows look automated (2 Dec 2026): a search engine's own address, or one of 8 or more first analyses from
+        # different addresses in the same minute (a scripted browser behind a pool of home-internet addresses: 44 in one minute on 28 Nov)
+        from collections import Counter
+        CRAWLERS = ('66.249.', '116.179.', '43.172.', '43.173.', '43.119.', '47.82.')
+        per_min = Counter(str(i.get('updated_at', ''))[:16] for i in anon_items)
+        def kind(i):
+            ip = str(i.get('ip_address', ''))
+            return 'crawler' if ip.startswith(CRAWLERS) else 'burst' if per_min[str(i.get('updated_at', ''))[:16]] >= 8 else ''
+        people = [i for i in anon_items if not kind(i)]
+        people_total = sum(int(i.get('usage_count', 0)) for i in people)
         body = f"Daily Usage Report for {today_date}\n\n"
         body += f"=== SUMMARY ===\n"
         body += f"Anonymous: {anon_total} analyses ({len(anon_items)} users)\n"
+        body += f"  of which likely people: {people_total} ({len(people)}); automated (crawlers, or 8+ in one minute): {anon_total - people_total}\n"
         body += f"Logged-in: {user_total} analyses ({len(user_items)} users)\n"
         body += f"Total: {anon_total + user_total} analyses\n"
         
@@ -65,8 +76,8 @@ def lambda_handler(event, context):
         if anon_items:
             for item in sorted(anon_items, key=lambda x: x.get('updated_at', ''), reverse=True):
                 ip = item.get('ip_address', 'Unknown')
-                bot_ranges = ['66.249.', '43.172.', '43.173.', '43.119.', '47.82.']
-                bot_tag = ' 🤖 BOT' if isinstance(ip, str) and any(ip.startswith(r) for r in bot_ranges) else ''
+                k = kind(item)
+                bot_tag = ' 🤖 BOT (search crawler)' if k == 'crawler' else ' 🤖 BURST (8+ in one minute)' if k == 'burst' else ''
                 body += f"  {item.get('device_fingerprint', 'Unknown')} | IP: {ip}{bot_tag} | Usage: {item.get('usage_count', 0)} | {item.get('updated_at', 'Unknown')}\n"
         else:
             body += "  No anonymous usage\n"
