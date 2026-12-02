@@ -75,4 +75,15 @@ if hasattr(m, 'fix_stock_links'):
     check('a symbol listed in two markets is not guessed', 'ABC.html' not in out and 'stocks/ABC.' not in out, out)
     check('a bare address is corrected too', 'https://stockiq.tech/stocks/FPH.AX.html' in out.split(' ')[-1], out)
     check('with no list, a reply is left as it was', m.fix_stock_links('[x](https://stockiq.tech/stocks/X.html)', set()) == '[x](https://stockiq.tech/stocks/X.html)')
+if hasattr(m, 'CHAT_DAILY_CEILING'):          # Admin #35 (2 Dec 2026): a ceiling for the whole site and a limit per address
+    real_day, real_check = m.day_count, m.check_rate_limit
+    m.day_count = lambda add=False: m.CHAT_DAILY_CEILING
+    r = m.lambda_handler({'body': json.dumps({'message': 'hi', 'userId': 'anon_x', 'conversationHistory': []})}, None)
+    check('at the daily ceiling the chat answers 429 with a plain line, and asks no model', r['statusCode'] == 429 and 'opens again at 00:00 UTC' in r['body'])
+    m.day_count = lambda add=False: 0
+    seen = []
+    m.check_rate_limit = lambda key, limit=10: (seen.append((key, limit)) or (not key.startswith('ip#'), 99))
+    r = m.lambda_handler({'body': json.dumps({'message': 'hi', 'userId': 'anon_new_each_time', 'conversationHistory': []}), 'requestContext': {'http': {'sourceIp': '203.0.113.9'}}}, None)
+    check('a new anonymous id from an address over its limit is refused (the address is counted too)', r['statusCode'] == 429 and ('ip#203.0.113.9', m.IP_LIMIT_ANON) in seen, seen)
+    m.day_count, m.check_rate_limit = real_day, real_check
 print('ALL PASS' if ok else 'SOME FAILED')

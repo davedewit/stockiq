@@ -71,6 +71,30 @@ def fix_stock_links(text, pages=None):
     return re.sub(r'(?<![(\w/])https?://(?:www\.)?stockiq\.tech/stocks/([A-Za-z0-9.&-]+)\.html', bare, text)
 
 
+# A ceiling for the whole site (2 Dec 2026, Admin #35): the hourly limit is keyed on the id the browser sends, so a script that
+# changes it gets unlimited answers. A limit per real source address as well, and at most CHAT_DAILY_CEILING messages a day for
+# everyone together (well inside OpenAI's free daily tokens, which the autopilot and the news summaries share).
+CHAT_DAILY_CEILING = 500
+IP_LIMIT_ANON, IP_LIMIT = 6, 60      # messages an hour from one address: anonymous, and signed in
+
+
+def day_count(add=False):
+    """Messages answered today (UTC) by the chat for everyone; with add, counts one more (one small row a day, kept 2 days)."""
+    key = {'userId': {'S': f"_day#{datetime.utcnow().strftime('%Y-%m-%d')}"}}
+    try:
+        if add:
+            r = dynamodb.update_item(TableName=RATE_LIMIT_TABLE, Key=key, UpdateExpression='ADD #c :one SET #t = :ttl',
+                                     ExpressionAttributeNames={'#c': 'count', '#t': 'ttl'},
+                                     ExpressionAttributeValues={':one': {'N': '1'}, ':ttl': {'N': str(int((datetime.utcnow() + timedelta(days=2)).timestamp()))}},
+                                     ReturnValues='UPDATED_NEW')
+            return int(r['Attributes']['count']['N'])
+        item = dynamodb.get_item(TableName=RATE_LIMIT_TABLE, Key=key).get('Item')
+        return int(item['count']['N']) if item else 0
+    except Exception as e:
+        print(f"Daily count error: {e}")
+        return 0
+
+
 def check_rate_limit(user_id, limit=10):
     """Check if user has exceeded rate limit"""
     
@@ -216,6 +240,14 @@ def lambda_handler(event, context):
     else:
         limit = 10  # Logged-in trial/free: 10 messages/hour
     allowed, current_count = check_rate_limit(user_id, limit)
+    ip = ((event.get('requestContext') or {}).get('http') or {}).get('sourceIp') if isinstance(event, dict) else None
+    ip_limit = IP_LIMIT_ANON if user_id.startswith('anon_') else IP_LIMIT
+    if allowed and ip:
+        allowed, _ = check_rate_limit(f'ip#{ip}', ip_limit)
+    if day_count() >= CHAT_DAILY_CEILING:
+        print(f"CHAT CEILING REACHED: {CHAT_DAILY_CEILING} messages today")
+        return {'statusCode': 429, 'headers': {'Content-Type': 'application/json'},
+                'body': json.dumps({'error': 'Daily ceiling', 'response': 'The AI chat has answered as many questions as it can today. It opens again at 00:00 UTC.'})}
     if not allowed:
         # Different messages based on user type
         if user_id.startswith('anon_'):
@@ -233,9 +265,11 @@ def lambda_handler(event, context):
             })
         }
     
-    # Increment rate limit counter (exclude @dewit.com.au from rate limits)
-    if not user_id.endswith('@dewit.com.au'):
-        increment_rate_limit(user_id, limit)
+    # Count this message: the id, the address and the day (no account is exempt since 2 Dec 2026: a paid plan's 50 an hour is ample)
+    increment_rate_limit(user_id, limit)
+    if ip:
+        increment_rate_limit(f'ip#{ip}', ip_limit)
+    day_count(add=True)
     
     # Get OpenAI API key from environment
     api_key = os.environ.get('OPENAI_API_KEY')
