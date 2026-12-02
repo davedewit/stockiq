@@ -41,6 +41,9 @@ if '--recheck' in sys.argv:                # only what failed last time, where t
             _r = subprocess.run([sys.executable, '-c', "import sys,json;sys.path.insert(0,%r);import admin;u=(admin.load() or {}).get('usage') or {};"
                                  "print('OK' if u.get('costStockiq',9)<1.5 and (u.get('costStockiqForecast') or 0)<1.5 else 'FAIL', u.get('costStockiq'), u.get('costStockiqForecast'))" % HERE],
                                 capture_output=True, text=True, timeout=120, cwd=HERE); _last = (_r.stdout.strip().splitlines() or [''])[-1]; _ok = _last.startswith('OK '); print(' ', _last or _r.stderr.strip()[-200:])
+        elif _f['name'].startswith("the nightly site check's tests"):              # 2 Dec 2026: re-run the site check alone; it passes with no problem left
+            _r = subprocess.run(['python3', 'site_audit.py'], capture_output=True, text=True, timeout=900, cwd=HERE)
+            _ok = re.search(r'\b0 problems', _r.stdout) is not None and '[problem' not in _r.stdout
         elif _f['name'] in _alone:
             _cmd, _judge = _alone[_f['name']]
             _r = subprocess.run(_cmd, capture_output=True, text=True, timeout=1500, cwd=HERE); _ok = _judge(_r.stdout)
