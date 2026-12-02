@@ -3,6 +3,11 @@
  "changes": [
   {
    "at": "2026-12-02",
+   "what": "Checked that the free-analysis ceiling really stops the bot: a visitor's 1 a day counts each internet address, and the bot used a new address every time, so only a site-wide count can stop it. Replaying the real bursts gives 8 analyses run and the rest refused. Closed a way round it (a caller naming other dates got fresh counts)",
+   "found": "owner"
+  },
+  {
+   "at": "2026-12-02",
    "what": "The sign-up's duplicate-trial check had never run (a reserved word in its scan): it runs now and only logs what it would block",
    "found": "session"
   },
@@ -297,11 +302,6 @@
    "at": "2026-10-31",
    "what": "Two untrue lines gone: the autopilot no longer says 'the AI model may sell early again' (those sales have been off since 17 Oct), and the AI chat says 25 markets have a daily top-10 page, not 24",
    "found": "check"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "The Admin page no longer asks you to check in for October's bill: it was $1.57, 7 cents over your $1.50, from two faults of 23-26 Oct that are already fixed; it says so and goes red again only if the bill climbs past $1.65. The daily cost check stopped counting known costs and a few cents of page refreshes as problems",
-   "found": "owner"
   }
  ]
 }

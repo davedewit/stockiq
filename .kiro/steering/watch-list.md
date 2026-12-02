@@ -115,9 +115,17 @@ Rules:
 
 ### 2026-12-02 · A site-wide ceiling on free analyses (visitors not signed in)
 - **Changed:** `stockiq-daily-usage-tracker-anonymous`: past 8 free analyses site-wide in 10 minutes, or 40 in a day, a visitor not signed in is told
-  the free analysis is used and offered the trial (a residential-proxy bot farm ran 44 in one minute). Its full debug logging of every request went too.
+  the free analysis is used and offered the trial (a residential-proxy bot farm ran 44 in one minute). (Its debug prints did not go that day: they stayed until the entry below; the function has no log group, so they wrote nowhere.)
 - **Could break:** real visitors refused on a normal day (the daily usage email's "likely people" count near 8 in one window, or a sign-up drop);
   the counters not expiring (rows `anonwin@`, `anonday@` with `ttl`).
 - **Undo:** `~/VSCODE/backup/stockiq-daily-usage-tracker-anonymous_before_dec02_20261202.zip`, or raise `ANON_WINDOW_LIMIT` / `ANON_DAY_LIMIT`.
 - **Remove after:** 2026-12-16
 
+### 2026-12-02 · The anonymous tracker keys its counts on the server's own day
+- **Changed:** `stockiq-daily-usage-tracker-anonymous`: the date of the per-address count, the network count and the site-wide ceiling is the server's UTC
+  day, not the `date` the request names (a caller sending a new date each time had a fresh count every time: the ceiling could be walked round). Three
+  `DEBUG:` prints out. `check-tools/anon_tracker_test.py` has a date check and a burst check (it failed on the old code).
+- **Could break:** a real visitor told their free analysis is used when it is not, or given a second: only across midnight UTC, or with a clock far out (the
+  page sends the browser's own UTC date, which now only matters for the browser's local count). Look at the usage email's "likely people" count.
+- **Undo:** `~/VSCODE/backup/stockiq-daily-usage-tracker-anonymous_before_anonceiling_20261202.zip`.
+- **Remove after:** 2026-12-16

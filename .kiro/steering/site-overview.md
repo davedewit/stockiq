@@ -597,6 +597,13 @@ git pull --rebase && git push
   days); signed-in visitors are not affected. Cost of the bots: about $0 (inside Lambda's free calls; the table's provisioned units), but each
   burst throttled real visitors' usage reads and spent the shared Yahoo and Finnhub allowances. The daily usage email marks crawlers and
   bursts (8+ first analyses in one minute) and gives a "likely people" count. Test: `check-tools/anon_tracker_test.py`.
+  **Why a ceiling, when a visitor "can only run 1 analysis a day" (the owner asked, 2 Dec 2026):** the 1 is per internet address
+  (`fp_<hash of the address>#date`), and the bot had a new address for every analysis (166 and 179 addresses on 26-27 Nov, each counted once), so the per-address
+  rule never touched it; only a count for the whole site can. Replaying the real bursts (44 on 28 Nov, 42 on 1 Dec, about one a second) through the
+  tracker's code gives 8 analyses run and the rest refused; the bursts match the analysis function's calls (37 and 34), so the bot does go through the page.
+  The counts are the server's own UTC day (the request's `date` is ignored; before 2 Dec a caller could name a new date and get a fresh count).
+  **Not stopped, by design of this site:** a caller that skips the page and calls the analysis function's open address directly; the page asks before it
+  counts, so a burst can overshoot the limit by one or two.
 - Registration abuse is handled separately by `stockiq-ip-blocking-service` (5 attempts/hour,
   one account per IP per 4 days).
 - Daily usage email: `stockiq-usage-report-emailed` (03:00 AEST).
