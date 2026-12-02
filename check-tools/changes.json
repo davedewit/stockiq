@@ -2,6 +2,32 @@
  "about": "What the sessions changed on the site, newest first, in plain words for the owner's Admin page ('What changed lately'). Add with: python3 check-tools/admin.py change \"<what>\". Nothing private: both repositories are public.",
  "changes": [
   {
+   "at": "2026-12-02",
+   "what": "The sign-up's duplicate-trial check had never run (a reserved word in its scan): it runs now and only logs what it would block",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-02",
+   "what": "The patient-shares trial ended, not kept (both kinds lost 1.28% a trade); the stop watch kept",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-02",
+   "what": "21 fixes from the daily review: typed company names, a Start free button, the sign-up link with +, the chat's ceiling, the daily pages' weekend count and wording, stock pages never going back a day, the bill on the 1st",
+   "found": "check",
+   "link": "https://stockiq.tech/"
+  },
+  {
+   "at": "2026-12-02",
+   "what": "The weekly review's 'why each trade ended' read buy dates as sale dates: corrected, the picks show no edge against their own markets",
+   "found": "check"
+  },
+  {
+   "at": "2026-12-02",
+   "what": "Free analyses for visitors not signed in now have a site-wide ceiling: a bot network ran 44 in one minute through home-internet addresses (now at most 8 in 10 minutes and 40 a day; real use was 1 to 13 a day)",
+   "found": "owner"
+  },
+  {
    "at": "2026-11-22",
    "what": "Cleared seven stale ideas (each now has a start condition), closed question 24, parked 56, and made the screener list check treat an empty source as a failed read (it had said Mexico's whole index left). Found by the full list check: 10 live US/AEX shares (e.g. ROKU, KVUE) have only 1-10 days of prices at the source, so the screeners skip them until it recovers",
    "found": "check"
@@ -275,31 +301,6 @@
   {
    "at": "2026-10-31",
    "what": "The Admin page no longer asks you to check in for October's bill: it was $1.57, 7 cents over your $1.50, from two faults of 23-26 Oct that are already fixed; it says so and goes red again only if the bill climbs past $1.65. The daily cost check stopped counting known costs and a few cents of page refreshes as problems",
-   "found": "owner"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "Market figures: a new trade flashes within a second of a refresh, a row's price and % always flash the same colour, the figure changes a moment after the colour",
-   "found": "owner"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "Home page index cards: the name opens that index's daily top-10 page, Run screener runs the screener; both underline on hover; a new Russell 2000 daily page",
-   "found": "owner"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "Market figures flash like a broker's screen: only on a new trade, in the order trades happened, only the part that changed, a softer colour first then the figure; closed markets no longer flash on refresh; updates keep going 5 min while you watch without moving",
-   "found": "owner"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "Market panel figures were wrong for a few seconds on every page load (Bitcoin -0.83% for -0.09%, XRP up for down, Brent oil $117.64 for $113.43): its seven data functions now work the day's change out as the live updates do",
-   "found": "owner"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "Market figures on the home page, dashboard and daily pages now flash the moment the new price arrives (they waited up to 2.5 s); update_interval.sh tested on every kind of page",
    "found": "owner"
   }
  ]

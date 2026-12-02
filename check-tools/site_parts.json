@@ -44,7 +44,7 @@
    "id": "home-pricing",
    "part": "Home page: pricing and the plans",
    "where": "index.html #pricing",
-   "last": "2026-11-20",
+   "last": "2026-12-02",
    "log": [
     {
      "at": "2026-10-30",
@@ -65,6 +65,11 @@
      "at": "2026-11-20",
      "kind": "improved",
      "found": "Improved: Plan cards and pricing re-read: true (Starter $4.99, Pro $14.99, Elite $49.99, the autopilot in every plan and the trial); the open payments item is a plan-change fix, not a wording one; no change needed beyond what #15 finished"
+    },
+    {
+     "at": "2026-12-02",
+     "kind": "question",
+     "found": "New question: Does the pricing section show the trial's autopilot inclusion above the plan cards? Needs GA4 sign-up counts to judge"
     }
    ]
   },
@@ -591,7 +596,7 @@
    "id": "funnel",
    "part": "From first visit to sign-up and to a paid plan: where visitors come from (GA4, Search Console), what they do, where they leave",
    "where": "GA4, Search Console; index.html, stock pages, analysis.html, signup.html, the plans",
-   "last": "2026-11-23",
+   "last": "2026-12-02",
    "log": [
     {
      "at": "2026-10-30",
@@ -612,6 +617,11 @@
      "at": "2026-11-23",
      "kind": "question",
      "found": "New question: Sign-up activation: + addresses and Cognito's real messages (proposal #39); GA4 counts still unread"
+    },
+    {
+     "at": "2026-12-02",
+     "kind": "question",
+     "found": "New question: Needs the owner's Search Console Performance export and GA4 sign-up counts; nothing more can be read from here"
     }
    ]
   },
@@ -761,8 +771,14 @@
    "id": "checks",
    "part": "The checks themselves: do they find problems before the owner does? (Improvements tab: how many he pointed out)",
    "where": "session_start.py, site_audit.py, weekly_check.py, clarity_check.py, registers_check.py",
-   "last": null,
-   "log": []
+   "last": "2026-12-02",
+   "log": [
+    {
+     "at": "2026-12-02",
+     "kind": "fine",
+     "found": "Fine as it is: Checks found the stale page and log faults; one gap noted in the report: nothing says a weekly full check failed to start"
+    }
+   ]
   },
   {
    "id": "jobs",
