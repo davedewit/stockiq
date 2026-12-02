@@ -2378,7 +2378,7 @@ ORDER_GIVE_UP_DAYS = 90
 # takes every second share. There is no verdict in the code: the weekly review compares the two groups
 # (check-tools/autopilot_review.py) and decides with the owner.
 PATIENT_DAYS = 0                 # 0: no holding time of its own (see above)
-PATIENT = True                   # the trial's switch
+PATIENT = False                  # the trial's switch: ended 2 Dec 2026, not kept (patient -1.28% a trade, 135; ordinary -1.28%, 158)
 # Headlines for each candidate on the shortlist, shown to the model when it chooses (experiment `headlines`, decided 12 Nov 2026: 91 buys with a
 # headline averaged -1.85% a trade, 138 with none -0.92%: no better, so the per-share fetch and the lines in the prompt are off). The market's
 # own calendar and general headlines (market_heads) are separate and stay. True brings it back; `heads` is then recorded as before.
@@ -3094,6 +3094,7 @@ def run_user(user_id, record, now, snapshot=None, quote=None, model=None, manual
                 early = False
                 entries.append({'t': iso(now), 'type': 'note', 'symbol': '', 'usd': 0, 'text': 'You pressed "Check in now", so the next part of the budget was released ahead of its time.'})
             by = ('bought as the share furthest above its 52-week low' + (', as part of a trial of that order' if (state.get('order') or {}).get('mode') == 'trial' else '')) if facts.get('chosen') == 'order' \
+                else 'taken by rank for the trial' if c.get('_rp') \
                 else (f"chosen by the AI model ({facts['mdl']})" if facts.get('mdl') else 'chosen by the AI model') if source == 'ai' else 'chosen by rank'
             entries.append({'t': iso(now), 'type': 'buy', 'symbol': c['label'], 'name': (live.get('name') or '')[:60], 'usd': round(amount, 2),
                             'text': f"{reason} ({SCREENERS[c['screener']][0]} rank {c['rank']}, score {c['score']:+.1f}; {by})",
@@ -3533,7 +3534,7 @@ def coming(record, portfolio, now, plans=()):
                                 f"(${free:,.0f} until then; ${invested:,.0f} is invested now). The budget is released in steps; a check-in is when it can be spent, in markets that are open."})
     # the latest each holding is kept
     for p in plans:
-        if p.get('sellBy'):
+        if p.get('sellBy') and p.get('screener') != 'themes' and not p.get('theme'):
             out.append({'at': p['sellBy'], 'kind': 'sell', 'text': f"{p.get('label')} is sold at the latest: by then it has been kept {span_text(p.get('holdDays') or settings['maxHoldDays'])}, the longest allowed{' for a patient share' if p.get('patient') else ''}"
                                                                    + (f" (counted to when the {p['market']} market is open)." if p.get('market') and p['market'] != 'coin' else '.')})
     # rests that end
@@ -3626,7 +3627,9 @@ def needs(record, portfolio, now):
     if late and not fail:
         out.append({'kind': 'missed', 'at': iso(late), 'text': 'A scheduled check-in was due and has not happened. Press "Check in now"; if that works, the schedule itself may be stopped and needs a look.'})
     mail = state.get('mail')
-    if mail and mail.get('ok') is False and settings.get('emails', True):
+    # SES is in the sandbox: only verified addresses receive. A refusal for that reason is not something a member can put right, so it
+    # is not a "Needs you" item (Admin #40, 2 Dec 2026: every trial member was shown a warning they could not clear)
+    if mail and mail.get('ok') is False and settings.get('emails', True) and 'not verified' not in str(mail.get('why') or '').lower():
         out.append({'kind': 'mail', 'at': mail.get('t'), 'text': f"Its last email could not be sent ({mail.get('why') or 'no reason given'}). What it would have said is under \"What it has done\"."})
     return out
 
@@ -4112,9 +4115,11 @@ def user_facts(record, portfolio, now, value, vs, day):
                  f", {len(sells)} sold" + (f" ({sold})" if sells else '') + '.')
     if not buys and not sells and now.weekday() >= 5:
         facts.append("A weekend: the share markets are shut, so no trades is normal.")
-    facts.append(f"It holds {len(ai_holdings(portfolio))} shares or funds.")
+    funds = len(ai_holdings(portfolio, themes=True)) - len(ai_holdings(portfolio))
+    facts.append(f"It holds {plural(len(ai_holdings(portfolio)), 'share')}" + (f" and {plural(funds, 'sector fund')}." if funds else '.'))
     try:
-        nxt = [r['text'] for r in coming(record, portfolio, now) if r.get('text')][:2]
+        # written once a night: the next check-in or opening would be stale by morning (Admin #52), so only what keeps its date
+        nxt = [r['text'] for r in coming(record, portfolio, now) if r.get('text') and r.get('kind') not in ('check', 'open', 'release')][:2]
         facts += [f"Next: {cut(t, 180)}" for t in nxt]
         need = [n.get('text') for n in needs(record, portfolio, now) if n.get('text')][:2]
         facts += [f"Needs you: {cut(t, 180)}" for t in need] or ['Nothing needs you.']
@@ -4151,7 +4156,7 @@ def write_digests(rows, now, quote=None):
             if last.get('value') and last.get('spy') and spy:
                 day = ((value / last['value'] - 1) * 100, (spy / last['spy'] - 1) * 100)
             lines, how = summarise_facts(user_facts(record, portfolio, now, value, vs, day), 'a user of the site, about their own practice account and AI autopilot', now, words=70)
-            record['state']['digest'] = {'at': iso(now), 'lines': lines, 'how': how, 'value': value, 'spy': spy or last.get('spy')}
+            record['state']['digest'] = {'at': iso(now), 'lines': lines, 'how': how, 'value': value if spy else last.get('value', value), 'spy': spy or last.get('spy')}
             save_item(user_id, record)
         except Exception as e:
             print(f'daily summary not written for {user_id[:3]}…: {type(e).__name__}: {e}')

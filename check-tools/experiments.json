@@ -34,7 +34,7 @@
    "what": "Patient shares: every second pair not sold on the signal nor by the AI review (since 12 Oct 2026)",
    "angle": "profit",
    "measure": "patient against ordinary shares, sold and still held, 30 finished each way",
-   "status": "running",
+   "status": "removed",
    "started": "2026-10-12",
    "decide": "2026-11-26",
    "public": true,
@@ -42,7 +42,9 @@
    "added": "2026-10-17",
    "notes": [
     "2026-11-12: extended: 12 Nov 2026: patient shares -0.73% a trade (103 sold, +-0.79) against ordinary -1.82% (111, +-0.60): ahead by 1.09, about 1.1 margins of error, short of the twice-the-margin bar; what is still held points the same way (patient +2.71% on paper, ordinary +1.04%) as the October replay said (selling on the signal cuts winners). Extended once, 14 days: about 100 more trades will say. If it stays this far ahead beyond twice the margin: make it the rule for shares; if it falls back inside, switch PATIENT off."
-   ]
+   ],
+   "decided": "2026-12-02",
+   "result": "2 Dec 2026: patient shares -1.28% a trade (135 sold) against ordinary -1.28% (158): no difference at all after an extension (on 12 Nov patient led by 1.09 points; that lead has gone). The signal and the ranking slip sold only 4 trades in all, so the two groups are nearly the same rule. Switched off (PATIENT = False): one rule for every share, simpler."
   },
   {
    "id": "headlines",
@@ -75,11 +77,13 @@
    "what": "Record profit margin, debt and growth with every share bought, then split the record by them",
    "angle": "analysis, profit",
    "measure": "the review splits finished share trades by profit margin, debt and revenue growth when bought; 30 a group before reading anything; then whether they could replace the screeners' empty \"financial\" factors",
-   "status": "running",
+   "status": "kept",
    "order": 2,
    "started": "2026-10-19",
    "decide": "2026-11-30",
-   "added": "2026-10-17"
+   "added": "2026-10-17",
+   "decided": "2026-12-02",
+   "result": "2 Dec 2026: recording kept (costs nothing). 76 share trades carry the figures; the one group that stands out: revenue growing 15%+ lost 4.11% a trade (49, clearly down) against -0.51% for slower growers (24, under 30). Not yet a rule: question 60 decides at 30 in the slower group. Margin and debt show no pattern."
   },
   {
    "id": "market-mood",
@@ -278,10 +282,12 @@
    "what": "The stop watch: between check-ins, holdings whose trailing stop has started are priced every half hour and sold at their floor",
    "angle": "profit, realism",
    "measure": "of trailing-stop sales, the share of the best gain kept and the average result, sales marked w against those at check-ins; the 8 of 54 trades that had been up 2% and ended down",
-   "status": "running",
+   "status": "kept",
    "started": "2026-10-19",
    "decide": "2026-11-30",
-   "added": "2026-10-19"
+   "added": "2026-10-19",
+   "decided": "2026-12-02",
+   "result": "2 Dec 2026: trailing-stop sales between check-ins +1.81% a trade (34, se 0.60) against +0.72% at check-ins (39, se 0.41) and +0.36% before the watch (14); they keep 18% of the best gain against -3%; trades up 2%+ that ended down fell from 15% (8 of 54) to 11% (29 of 264). Ahead on every measure, about 1.5 margins of error: kept because it only sells by the existing stop sooner and costs nothing (no screener run, no AI call)."
   },
   {
    "id": "gap-wait",
@@ -474,7 +480,10 @@
    "status": "running",
    "added": "2026-10-24",
    "started": "2026-10-24",
-   "decide": "2026-11-21"
+   "decide": "2026-12-16",
+   "notes": [
+    "2026-12-02: extended: 2 Dec 2026: no GA4 figures yet (the owner sends them); extended once to 16 Dec, then decided on whatever figures there are."
+   ]
   },
   {
    "id": "signup-simpler",
@@ -484,7 +493,10 @@
    "status": "running",
    "added": "2026-10-24",
    "started": "2026-10-24",
-   "decide": "2026-11-21"
+   "decide": "2026-12-16",
+   "notes": [
+    "2026-12-02: extended: 2 Dec 2026: no GA4 figures yet; extended once to 16 Dec. Cross-check from the Admin page's registrations meanwhile."
+   ]
   },
   {
    "id": "paper-trading-words",
@@ -625,34 +637,40 @@
    "what": "The progress score and the daily AI summaries (Admin page, autopilot tab), live 1 Nov 2026",
    "angle": "ease of use, AI use",
    "measure": "does the owner read them first and find them right? Are users' summaries accurate (read a sample)? Keep, fold, backend only, merge or remove each part; on the autopilot tab, merge 'Your day in short' with 'How it is doing' if they say the same (the owner asked on 1 Nov whether they were the same thing)",
-   "status": "running",
+   "status": "kept",
    "added": "2026-11-01",
    "started": "2026-11-01",
-   "decide": "2026-11-22"
+   "decide": "2026-11-22",
+   "decided": "2026-12-02",
+   "result": "2 Dec 2026: kept. The daily review found three faults in them (Admin #49, #52, #53: wrong days against the fund, a funds count, a stale next check-in); those are fixed rather than the summaries removed. The owner raised no complaint in a month."
   },
   {
    "id": "portfolio-top-nov",
    "what": "The Practice portfolio's top from 1 Nov 2026: the leader tag, no 'since the start' lines, cash and holdings under the heading",
    "angle": "ease of use, appearance",
    "measure": "the owner finds the top clear; nothing he misses; decide keep or adjust",
-   "status": "running",
+   "status": "kept",
    "added": "2026-11-01",
    "started": "2026-11-01",
-   "decide": "2026-11-22"
+   "decide": "2026-11-22",
+   "decided": "2026-12-02",
+   "result": "2 Dec 2026: kept; a month live with no complaint from the owner and nothing he missed."
   },
   {
    "id": "review-skip-session",
    "what": "The daily Claude review shares the owner's Claude usage allowance (on 1 Nov 2026 it started after a long session and stopped at the usage limit, writing no report). Skip it on a day a session already ran (a line in What changed lately that day) and say so in its log, so his allowance goes to the sessions; the scripted daily site check still runs",
    "angle": "cost",
    "measure": "Days the review stops at the usage limit (2 of 6 so far) against its reports' useful findings",
-   "status": "idea",
-   "added": "2026-11-02"
+   "status": "removed",
+   "added": "2026-11-02",
+   "decided": "2026-12-02",
+   "result": "2 Dec 2026: dropped. The daily review wrote 25 proposals in three weeks (Admin #33 to #55), most of them real faults no script caught; its findings are worth its share of the allowance, and sessions are weekly, so skipping on session days saves little."
   },
   {
    "id": "capture-ratio",
    "what": "Capture ratio: the account has taken most of the S&P 500's falls and none of its rises since the start (down days -0.91% against -1.10%, up days -0.05% against +0.57%; the 3 sector funds -14% in the week of 30 Oct). Track it every week from the graph's daily sums and, if the ratio stays that bad after 30 trading days, replay a cap on the high-flyer sleeve (sector funds plus the S&P 500 screener's momentum shares) and a share of the budget in the plain S&P 500 fund as the floor",
    "angle": "profit",
-   "measure": "up-capture and down-capture against the S&P 500 fund, daily, 30 trading days; then replay on the wide set, both halves",
+   "measure": "up-capture and down-capture against the S&P 500 fund, daily, 30 trading days; then replay on the wide set, both halves. Reading on 2 Dec 2026 (36 trading days): down days -0.72% against -1.09% (66% of the falls), up days +0.25% against +1.06% (24% of the rises): still lopsided. Starts when the 12 Jan 2027 month-3 verdict is written: the replay of a core S&P 500 part is one of the options that verdict weighs",
    "status": "idea",
    "added": "2026-11-06"
   },
@@ -660,7 +678,7 @@
    "id": "signup-one-password",
    "what": "Sign-up form with one password field and a show-password toggle instead of password plus confirm (one field fewer). Starts after signup-simpler is decided on 21 Nov 2026, so the two changes are not mixed (the form is under test now)",
    "angle": "sign-ups",
-   "measure": "GA4: accounts created per visit to signup.html, 4 weeks against the 4 before",
+   "measure": "GA4: accounts created per visit to signup.html, 4 weeks against the 4 before. Starts when signup-simpler is decided (16 Dec 2026), so the two changes to the form are not mixed",
    "status": "idea",
    "added": "2026-11-06"
   },
@@ -669,8 +687,10 @@
    "what": "Written down on 6 Nov 2026, before more data: the sector funds (20% of the budget, 3 funds, bought 19 Oct; $19,642 put in, $16,935 worth on 6 Nov, -13.8%) are checked on 3 Dec 2026, 30 trading days in. Rule: if they are then behind an S&P 500 fund over the same days by more than 8 points AND the AI's calls are not clearly right (under 60% of 30+ scored), the sector funds are unticked (the 'themes' setting) and the 20% goes back to the shares; the theme-sleeve trial stays on record as not kept. If they are within 8 points or ahead they stay to the year. The year-long bar of theme-sleeve is not changed for a pass",
    "angle": "profit",
    "measure": "the funds' result against SPY over the same days (the review's part 6b), the AI's scored calls; decided 3 Dec 2026",
-   "status": "idea",
-   "added": "2026-11-06"
+   "status": "kept",
+   "added": "2026-11-06",
+   "decided": "2026-12-02",
+   "result": "2 Dec 2026 (one day early, last closes): the funds -11.33% against an S&P 500 fund -3.71% over the same days since 19 Oct: 7.62 points behind, inside the 8-point line written down on 6 Nov, so by the rule they stay to the year-long verdict (theme-sleeve, 19 Oct 2027). The AI's calls: 37 of 78 right (47%)."
   },
   {
    "id": "core-sleeve",
@@ -687,6 +707,24 @@
    "measure": "Replay first (question 59): buys after such a fall against the rest, both halves of five years, beyond twice the margin; then a live trial every second market-day. Starts when the replay passes both halves.",
    "status": "idea",
    "added": "2026-11-20"
+  },
+  {
+   "id": "no-rebuy-after-stop",
+   "what": "A share sold at its loss limit is not bought again for 30 days (live: MPC, AMD, 6752.T bought again after a loss-limit sale and lost 12-15% again)",
+   "angle": "profit",
+   "measure": "Question 67: re-buys within 30 days of a loss-limit sale against all other buys, 30 needed in the live record and a replay on the wide prices, both halves. Starts when question 67 has 30 re-buys or the replay passes",
+   "status": "idea",
+   "added": "2026-12-02"
+  },
+  {
+   "id": "hero-start-free",
+   "what": "Home page, first screen (Admin #41): a 'Start free for 3 days' button first for visitors who are not signed in (Analyze becomes the second button for them); signed-in visitors see what they saw",
+   "angle": "sign-ups",
+   "measure": "GA4 sign_up events and accounts created (the Admin page's registrations as a cross-check), 4 weeks against the 4 before; the owner sends the GA4 figures",
+   "status": "running",
+   "added": "2026-12-02",
+   "started": "2026-12-02",
+   "decide": "2026-12-30"
   }
  ]
 }

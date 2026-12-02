@@ -508,7 +508,7 @@ def main():
         with open(args.indexable_file) as f:
             indexable = {line.strip() for line in f if line.strip()} - set(symbols)
 
-    stats = {'written': 0, 'unchanged': 0, 'no_markers': 0, 'no_data': 0, 'kept_old': 0, 'indexed': 0, 'no_mcap': 0}
+    stats = {'written': 0, 'unchanged': 0, 'no_markers': 0, 'no_data': 0, 'kept_old': 0, 'kept_newer': 0, 'indexed': 0, 'no_mcap': 0}
     today = datetime.now().date()
     for stock in stocks:
         sym = stock['symbol']
@@ -533,7 +533,12 @@ def main():
             if entry and entry.get('currency') and mcap is None:
                 stats['no_mcap'] += 1
             index = mcap is not None and mcap >= INDEX_MIN_MARKET_CAP_USD
-            if index:
+            newer = existing_block_date(page)
+            if index and newer and asof < newer:
+                # 2 Dec 2026 (Admin #47): an evening run once wrote Japan's 25 Nov close over the 26 Nov close the morning run had written,
+                # because the price source answered a session behind. A page never goes back: it keeps its newer snapshot.
+                stats['kept_newer'] += 1
+            elif index:
                 a = compute_analysis(closes, highs, lows, volumes, to_model_fundamentals(entry))
                 block = render_block(stock, a, entry, mcap, asof)
                 new = re.sub(re.escape(START) + r'.*?' + re.escape(END), lambda m: block, new, count=1, flags=re.S)
@@ -573,7 +578,7 @@ def main():
     print(f"\n✅ Pages written: {stats['written']}, unchanged: {stats['unchanged']}"
           f"{' (dry run - nothing written)' if args.dry_run else ''}")
     print(f"   Indexable (market cap >= $10B): {stats['indexed']} this run, {len(indexable)} total in list")
-    print(f"   No price data: {stats['no_data']}, kept yesterday's snapshot: {stats['kept_old']}, "
+    print(f"   No price data: {stats['no_data']}, kept yesterday's snapshot: {stats['kept_old']}, kept a newer snapshot than the prices given: {stats['kept_newer']}, "
           f"no market cap (ETF or missing FX): {stats['no_mcap']}, missing ANALYSIS markers: {stats['no_markers']}")
     if stats['no_markers']:
         print("   ⚠️  Run generate-stock-pages.py to add ANALYSIS markers to those pages")

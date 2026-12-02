@@ -229,9 +229,12 @@ def main():
 
     say("\n4b. WHY EACH TRADE ENDED AS IT DID: its market, one event, or the share itself; and each against its own index (trade_causes.py)")
     try:
-        import subprocess
+        import subprocess, re
         r = subprocess.run([sys.executable, '-W', 'ignore', os.path.join(HERE, 'trade_causes.py'), '--days', str(int(a.days)), '--account', account], capture_output=True, text=True, timeout=300)
         for l in (r.stdout or r.stderr).splitlines(): say('  ' + l)
+        got = re.search(r'Finished trades of the last \d+ days: (\d+)', r.stdout or '')
+        if got and int(got.group(1)) != len(inside):     # Admin #45: it once read the buy date as the sale date and counted 2 of 30
+            say(f'  !! THIS PART DOES NOT MATCH PART 2: {got.group(1)} trades here, {len(inside)} there. Do not read its findings until the cause is fixed.')
     except Exception as e:
         say(f'  not worked out: {type(e).__name__}: {e}')
     say("\n5. WHAT IT DID AND DID NOT DO (activity lines in the period)")

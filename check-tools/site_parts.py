@@ -8,7 +8,7 @@ LENSES below, fixes what is plainly wrong, and brings the rest as numbered impro
 
     python3 check-tools/site_parts.py                    the parts, oldest review first
     python3 check-tools/site_parts.py next [n]           the n (3) to look at now
-    python3 check-tools/site_parts.py done <id> fixed|improved|simplified|idea|question "<what>"     record a look: it must end in an
+    python3 check-tools/site_parts.py done <id> fixed|improved|simplified|idea|question|proposed "<what>"     record a look: it must end in an
             improvement (23 Oct 2026, the owner: "each time around you have to find an improvement, not say ok i did a check its ok
             done"). fixed: a fault put right; improved: clearer, faster or more useful; simplified: something removed or merged (often
             the best one: the site must not just grow); idea: a profit idea in experiments.py (give its id); question: a new question in
@@ -50,7 +50,8 @@ def save(d):
 # The parts that matter most for profit and sign-ups come up sooner (the priority since 19 Oct 2026: visitors and sign-ups first).
 PROFIT = {'funnel', 'screener-pages', 'home-hero', 'home-pricing', 'plans', 'signup-login', 'usage-chip', 'seo', 'stock-pages', 'screener-score',
           'ap-buying', 'ap-selling', 'ap-learning', 'ap-themes', 'speed'}
-KINDS = {'fixed': 'Fixed', 'improved': 'Improved', 'simplified': 'Simplified', 'idea': 'New idea to test', 'question': 'New question', 'fine': 'Fine as it is'}
+KINDS = {'fixed': 'Fixed', 'improved': 'Improved', 'simplified': 'Simplified', 'idea': 'New idea to test', 'question': 'New question', 'fine': 'Fine as it is',
+         'proposed': 'Proposed on the Admin page'}   # 2 Dec 2026 (Admin #38): the daily review can write proposals, not code; naming one counts as a look
 ROOT = os.path.dirname(HERE); WEB = os.path.join(os.path.dirname(ROOT), 'website')
 
 def files_of(part):
@@ -145,6 +146,15 @@ if __name__ == '__main__':
         if a[2] == 'question':
             nums = set(re.findall(r'^\| (\d+) \|', open(os.path.join(HERE, 'reviews', 'questions.md'), encoding='utf-8').read(), re.M))
             if not any(n in nums for n in re.findall(r'\d+', a[3])): sys.exit('Name the question\'s number in reviews/questions.md (add it first)')
+        if a[2] == 'proposed':                   # an open proposal on the Admin page, named as #<n>: the session that builds it records the outcome
+            nums = re.findall(r'#(\d+)', a[3])
+            try:
+                import boto3                     # the Admin record (admin.py's KEY); admin.py itself is not imported: it runs its command line
+                item = boto3.resource('dynamodb', region_name='us-east-1').Table('stockiq-ai-trader').get_item(Key={'userId': '_admin'}).get('Item')
+                open_ids = {str(x['id']) for x in (json.loads(item['data']) if item else {}).get('proposals', []) if x.get('status') == 'open'}
+            except Exception as e:
+                sys.exit(f'The Admin record could not be read ({type(e).__name__}): record the part later')
+            if not any(n in open_ids for n in nums): sys.exit('Name an open proposal on the Admin page as #<number> (admin.py lists them)')
         p = next(x for x in d['parts'] if x['id'] == a[1])
         p['last'] = datetime.date.today().isoformat(); p.setdefault('log', []).append({'at': p['last'], 'kind': a[2], 'found': f"{KINDS[a[2]]}: {a[3]}"}); p['log'] = p['log'][-10:]
         save(d); print(f"{a[1]}: recorded")

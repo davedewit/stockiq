@@ -43,7 +43,9 @@ Do this, in order (about 30 minutes at most):
    `python3 check-tools/admin.py recommend <id> yes|no "<one plain sentence: why, and what it does for profit>"`.
    Profit comes first (the owner: the site will be closed if it does not make money within 6 to 12 months): rank what improves the
    autopilot's results against an S&P 500 fund, then what brings visitors and paying sign-ups, before tidying the site.
-7. For each part you reviewed: `python3 check-tools/site_parts.py done <id> "<what you found, in one line>"`.
+7. For each part you reviewed: `python3 check-tools/site_parts.py done <id> proposed "#<the proposal's number>: <what you found, in one line>"`
+   when you put a proposal on the Admin page for it (you cannot change code, so this is how your look is counted and the part moves on),
+   or `... done <id> fine "<why nothing needs changing>"` for a part that is not a profit part.
 
 Rules that stand (from the notes, `.kiro/steering/site-overview.md`): describe, do not advise (no buy or sell calls, no "picks");
 fake money only; nothing that costs money; never Cost Explorer; a trading idea is replayed on past prices before it is proposed.

@@ -445,7 +445,7 @@ def page_for(key, data, names, pages, prev, today, made):
 
     # how the whole list stands, in words
     s = [f'<strong>{pos} of {n}</strong> shares have a positive trend score (above zero)',
-         f'{above200} trade above their 200-day average', f'{near_high} are within 5% of their 52-week high',
+         f'{above200} trade above their 200-day average', f'{near_high} ' + ('is within 5% of its' if near_high == 1 else 'are within 5% of their') + ' 52-week high',
          f'{up_day} rose on the latest trading day']
     if med is not None:
         s.append(f'the typical share is {pct(med)} over the past year')
@@ -542,16 +542,15 @@ def hub(results, names, today, made, pages=frozenset(), before=None, before_date
     since = f' (compared with {esc(before_date)})' if before_date else ''
     # say what the prices are (31 Oct 2026): the daily update runs about 17:00 UTC, when Asia and Europe have closed and the Americas
     # are partway through their day; "latest close" was untrue for them then
-    t = datetime.now(timezone.utc)
-    americas_open = t.weekday() < 5 and (13, 30) <= (t.hour, t.minute) < (21, 0)
-    basis = ("Asia's and Europe's closing prices, and the Americas' prices partway through their trading day" if americas_open
-             else "each market's latest close")
+    # 2 Dec 2026 (Admin #55): the update runs whenever the Mac is on, so no fixed hour tells which markets are trading: say what is
+    # true at any hour
+    basis = "each market's latest available prices (a market still trading at the time shows part-day prices)"
     out.append(f'<p style="margin:0 0 8px;font-size:1.02rem;">📅 <strong>Updated {esc(today)}</strong>, from {basis}{since}.</p>')
     out.append(f'<p class="sp-muted">Each index\'s shares ranked by StockIQ\'s trend score: '
-               'what stands above its lowest price of the year, has risen over the year and holds above its long average. '
+               'points for standing well above its lowest price of the year, for its rise over the year (leaving out the latest month) and for holding above its long average. '
                'Open a market for its top 10, why each ranks there and the full list.</p>')
     out.append('<p class="sp-muted" style="font-size:.9rem;">"Positive trend score" counts the shares whose trend score is above zero: they stand '
-               'above their lowest price of the year and have risen over the year. It describes the year\'s trend, not today\'s price move, '
+               'well above their lowest price of the year, and a share can have one while it is lower than a year ago. It describes the year\'s trend, not today\'s price move, '
                'so a market can have many of them on a day its leaders fall.</p>')
     for region in REGIONS:
         out.append(f'<h2>{esc(region)}</h2><div class="sp-scroll"><table class="sp-table sp-hub"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>'
@@ -637,13 +636,12 @@ def home_section(summary, events, now, today, names=None, overall=None):
         return f"<li><time datetime=\"{e['t'].strftime('%Y-%m-%dT%H:%M:%SZ')}\">{esc(when)}</time> · <strong>{where}: {esc(what)}</strong>{figs}</li>"
     ahead = [e for e in events if now <= e['t'] <= now + timedelta(days=8)][:6]
     past = [e for e in events if now - timedelta(days=4) <= e['t'] < now][-4:]
-    if ahead:
-        cal = f"<h3>Coming up</h3><ul class=\"mw-list\">{''.join(ev_line(e) for e in ahead)}</ul>"
-    elif past:
-        cal = (f"<h3>Out this week</h3><ul class=\"mw-list\">{''.join(ev_line(e) for e in past)}</ul>"
-               "<p class=\"sp-muted\" style=\"font-size:.85rem;\">Next week's calendar is published at the weekend.</p>")
-    else:
-        cal = '<h3>Coming up</h3><p class="sp-muted">No high-impact announcement in the calendar for the next few days.</p>'
+    # Both lists are written; the page's own script moves an announcement more than an hour past into "Just out" when it is read
+    # (Admin #43, 2 Dec 2026: written at the update, it said "Coming up" for figures already out by the next morning, or days later
+    # when the Mac was off). With nothing ahead it says so and points to the weekend's new calendar.
+    cal = (f"<h3 class=\"mw-ahead-h\">Coming up</h3><ul class=\"mw-list mw-ahead\">{''.join(ev_line(e) for e in ahead)}</ul>"
+           f"<p class=\"sp-muted mw-none\" style=\"font-size:.85rem;{'' if not ahead else 'display:none;'}\">No more high-impact announcements in this week's calendar; next week's is published at the weekend.</p>"
+           f"<h3 class=\"mw-past-h\" style=\"{'' if past else 'display:none;'}\">Just out</h3><ul class=\"mw-list mw-past sp-muted\">{''.join(ev_line(e) for e in past)}</ul>")
     rows = [(k, v) for k, v in summary.items() if isinstance(v, dict) and v.get('n') and k in SCREENERS]
     total_pos, total_n = sum(v['pos'] for _, v in rows), sum(v['n'] for _, v in rows)
     rows.sort(key=lambda kv: -kv[1]['pos'] / kv[1]['n'])
@@ -665,7 +663,7 @@ def home_section(summary, events, now, today, names=None, overall=None):
 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;"><h2>This week in the markets</h2><a href="screeners-today.html" style="display:inline-block;background:#007bff;color:#fff;padding:9px 16px;border-radius:8px;font-weight:700;font-size:.92rem;">See every market&rsquo;s top 10 today &rarr;</a></div>
 <p class="sp-muted" style="margin:0 0 6px;font-size:.88rem;">Updated {esc(today)}: the scheduled announcements that can move whole markets, and where the trend stands in {len(SCREENERS)} markets today. General information, not advice.</p>
 <div class="mw-grid"><div>{cal}</div><div><h3>Today across the markets</h3>{breadth}{strong}{weak}</div></div>
-<script>(function(){{try{{document.querySelectorAll('#market-week time[datetime]').forEach(function(t){{var d=new Date(t.getAttribute('datetime'));if(!isNaN(d))t.textContent=d.toLocaleString(undefined,{{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}});}});}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var W=document.getElementById('market-week'),A=W.querySelector('.mw-ahead'),P=W.querySelector('.mw-past'),now=Date.now();W.querySelectorAll('time[datetime]').forEach(function(t){{var d=new Date(t.getAttribute('datetime'));if(isNaN(d))return;t.textContent=d.toLocaleString(undefined,{{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}});var li=t.closest('li');if(A&&P&&li&&li.parentNode===A&&d.getTime()+36e5<now)P.appendChild(li);}});if(A&&P){{var a=A.querySelectorAll('li').length,ps=P.querySelectorAll('li');for(var i=0;i<ps.length-4;i++)ps[i].style.display='none';W.querySelector('.mw-ahead-h').style.display=a?'':'none';W.querySelector('.mw-none').style.display=a?'none':'';W.querySelector('.mw-past-h').style.display=ps.length?'':'none';}}}}catch(e){{}}}})();</script>
 </section>
 {HOME_END}'''
 

@@ -1,0 +1,232 @@
+diff --git a/admin-panel.js b/admin-panel.js
+index 5a2a29c3..b265803e 100644
+--- a/admin-panel.js
++++ b/admin-panel.js
+@@ -350,7 +350,13 @@
+                 AmazonCloudFront: 'CloudFront (serving the site)', AWSDataTransfer: 'data transfer out', AmazonSES: 'SES (email)', AmazonSNS: 'SNS', AmazonCognito: 'Cognito (sign-in)',
+                 awskms: 'KMS (keys)', AWSEvents: 'EventBridge (schedules)', AWSGlue: 'Glue', AWSMarketplace: 'Marketplace' };
+             const stockiqAll = (u.costStockiq || 0) + (u.costExplorer || 0);
+-            if (u.cost !== undefined) chips.push(`<span class="ad-pill ${tone(u.cost)}">Your whole AWS bill this month so far: ${money(u.cost)} <span style="font-weight:400;">(your AWS budget warns at $1 and $1.50)</span></span>`);
++            // 2 Dec 2026 (Admin #54): on the 1st AWS's budget still holds the month before, while StockIQ's own figure has started again;
++            // a bill dated in an earlier month is named as that month and not split against this month's figures
++            const billMonth = String(u.costAt || '').slice(0, 7), oldBill = billMonth && String(u.at || '').slice(0, 7) > billMonth;
++            const billName = oldBill ? new Date(billMonth + '-15T00:00:00Z').toLocaleString('en-US', { month: 'long', timeZone: 'UTC' }) : '';
++            if (u.cost !== undefined) chips.push(oldBill
++                ? `<span class="ad-pill ${tone(u.cost)}">Your whole AWS bill for ${billName}: ${money(u.cost)} <span style="font-weight:400;">(AWS has not updated this month's yet)</span></span>`
++                : `<span class="ad-pill ${tone(u.cost)}">Your whole AWS bill this month so far: ${money(u.cost)} <span style="font-weight:400;">(your AWS budget warns at $1 and $1.50)</span></span>`);
+             chips.push(`<span class="ad-pill info">StockIQ's part of it: ${money(stockiqAll)}</span>`);
+             chips.push(`<span class="ad-pill ${tone(u.costStockiq)}">StockIQ's running cost: ${money(u.costStockiq)}${u.costStockiqForecast ? `, on course for about ${money(u.costStockiqForecast)} for the month` : ''} <span style="font-weight:400;">(the cost rule: under $1 a month)</span></span>`);
+             const extra = (u.costExplorer || 0) - (u.costExplorerKnown || 0);
+@@ -359,7 +365,7 @@
+             const paid = svc.filter(([, v]) => v >= 0.01).map(([k, v]) => `${svcName[k] || k} ${money(v)}`);
+             const free = svc.filter(([, v]) => v < 0.01).map(([k]) => (svcName[k] || k).replace(/ \(.*\)$/, ''));
+             const lines = [];
+-            if (u.cost !== undefined) lines.push(`<b>Whole bill ${money(u.cost)}</b> = StockIQ ${money(stockiqAll)} + your other projects ${money(u.costOther || 0)}${u.costOther >= 0.01 ? ' (their storage, on another AWS account)' : ''}.`);
++            if (u.cost !== undefined && !oldBill) lines.push(`<b>Whole bill ${money(u.cost)}</b> = StockIQ ${money(stockiqAll)} + your other projects ${money(u.costOther || 0)}${u.costOther >= 0.01 ? ' (their storage, on another AWS account)' : ''}.`);
+             if (u.costExplorer >= 0.01) lines.push(`<b>StockIQ ${money(stockiqAll)}</b> = ${money(u.costExplorer)} for Cost Explorer${u.costExplorerKnown ? ' (a one-off: about 265 questions at $0.01 each on 17 Oct, nearly all from a session\'s test runs; stopped that evening, nothing asks it now)' : ''} + ${money(u.costStockiq)} to run the site.`);
+             lines.push(`<b>Running the site ${money(u.costStockiq)}</b>: ${paid.length ? paid.join(', ') : 'nothing yet'}${free.length ? `; still inside the free allowances: ${free.join(', ')}` : ''}.`);
+             billNote = `<div class="ad-sub" style="margin-top: 6px; line-height: 1.5;">${lines.join('<br>')}</div>`;
+diff --git a/analysis-functions.js b/analysis-functions.js
+index fcbc72b2..593482f1 100644
+--- a/analysis-functions.js
++++ b/analysis-functions.js
+@@ -926,6 +926,24 @@ async function runAnalysis(option, subOption, event) {
+                 return;
+             }
+             symbolCount = symbols.split(',').map(s => s.trim()).filter(s => s.length > 0).length;
++            // A company name or a code that is not one (Admin #46, 2 Dec 2026): "Apple" was sent as APPLE, the free analysis was
++            // counted, and the page showed "API Error: 404". The site's own lookup turns a name into its code; a term it cannot
++            // place stops here, before anything is counted.
++            const checked = await resolveTypedSymbols(symbols);
++            if (checked.unknown.length) {
++                document.getElementById('loading').style.display = 'none';
++                jobRunning = false;
++                window.analysisInProgress = false;
++                window.analysisActivelyRunning = false;
++                if (window.activeAnalysisButton) window.activeAnalysisButton.classList.remove("active");
++                const res = document.getElementById('results');
++                if (res) res.innerHTML = `<div style="padding: 16px; border: 1px solid var(--border-color); border-radius: 8px;">No stock or fund was found for <strong>${checked.unknown.map(reportText).join(', ')}</strong>. Type its code (for example AAPL, BHP.AX or 7203.T) or start typing the company's name and pick it from the list. Nothing was counted from your analyses.</div>`;
++                return;
++            }
++            if (checked.renamed.length) {
++                document.getElementById('symbols-input').value = checked.symbols.join(', ');
++                console.log('Read as: ' + checked.renamed.join(', '));
++            }
+         }
+         
+         // Check if user has enough remaining analyses for all symbols
+@@ -3119,6 +3137,28 @@ function showComingSoonPopup() {
+ }
+ 
+ 
++// What was typed in the report's box, as codes (Admin #46): a code with an exchange suffix is taken as it is; anything else is put to the
++// site's lookup, which answers a company name with its code (APPLE gives AAPL). A term the lookup cannot place is returned as unknown.
++// If the lookup itself cannot be reached, everything is taken as typed (as before).
++async function resolveTypedSymbols(text) {
++    const terms = String(text || '').split(',').map(s => s.trim().toUpperCase()).filter(Boolean);
++    const out = { symbols: [], renamed: [], unknown: [] };
++    for (const term of terms) {
++        if (/[.=^-]/.test(term) || term.length > 25) { out.symbols.push(term); continue; }
++        try {
++            const r = await fetch('https://3oaokynmssanpzz7bwomt7ft6i0qrwhk.lambda-url.us-east-1.on.aws/', {
++                method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ symbol: term }) });
++            const list = ((await r.json()) || {}).suggestions || [];
++            if (!list.length) { out.unknown.push(term); continue; }
++            if (list.some(x => x.symbol === term)) { out.symbols.push(term); continue; }
++            out.symbols.push(list[0].symbol); out.renamed.push(`${term} as ${list[0].symbol}`);
++        } catch (e) {
++            out.symbols.push(term);
++        }
++    }
++    return out;
++}
++
+ // Symbol suggestions with exchange suffixes
+ document.addEventListener('DOMContentLoaded', function() {
+     const symbolsInput = document.getElementById('symbols-input');
+diff --git a/dashboard.html b/dashboard.html
+index 22e817a2..1e9de740 100644
+--- a/dashboard.html
++++ b/dashboard.html
+@@ -4311,11 +4311,11 @@ ${analysis.report}
+         }
+     </style>
+     <script src="news.js"></script>
+-    <script src="practice-portfolio.js?v=83"></script>
++    <script src="practice-portfolio.js?v=84"></script>
+     <!-- the AI autopilot's buys and sells in the notification bell (other pages get this script through theme.js) -->
+     <script>(function(){try{if(!window.autopilotBell){var s=document.createElement('script');s.src='autopilot-bell.js?h='+Math.floor(Date.now()/36e5);s.async=true;document.head.appendChild(s);}}catch(e){}})();</script>
+-    <script src="practice-autopilot.js?v=79"></script>
+-    <script src="admin-panel.js?v=58"></script>      <!-- the owner's Admin page: shown only when the autopilot's function answers "admin" for this account -->
++    <script src="practice-autopilot.js?v=80"></script>
++    <script src="admin-panel.js?v=59"></script>      <!-- the owner's Admin page: shown only when the autopilot's function answers "admin" for this account -->
+     <script src="ai-chat.js?v=3"></script>
+     <script src="js/timezone-converter.js"></script>
+     <script>
+diff --git a/index.html b/index.html
+index 059764ac..32697e7b 100644
+--- a/index.html
++++ b/index.html
+@@ -776,7 +776,9 @@ setInterval(continuousScroll, 50);
+ <p class="hero-title" style="font-size: 2rem; font-weight: 700; margin-bottom: 1rem;">Research tools for individual investors</p>
+ <p class="hero-subtitle">Get a 0-100 score for any stock, ETF or coin, with every point that makes it up explained. Rank a whole index in one run. Ask the AI chat what the data shows. Then try it out with $100,000 of practice money, by hand or with the AI autopilot (Beta). Free for 3 days, then from $4.99 a month.</p>
+ <div class="hero-buttons">
+-<a href="analysis.html?option=1" class="cta-primary">📊 Analyze a stock or ETF</a>
++<a href="signup.html" class="cta-primary only-signed-out">🚀 Start free for 3 days</a>
++<a href="analysis.html?option=1" class="cta-secondary only-signed-out">📊 Analyze a stock or ETF</a>
++<a href="analysis.html?option=1" class="cta-primary only-signed-in">📊 Analyze a stock or ETF</a>
+ <a href="screeners-today.html" class="cta-secondary">📈 Today&rsquo;s top 10s</a>
+ <a href="#pricing" class="cta-secondary">View Pricing Plans</a>
+ </div>
+diff --git a/practice-autopilot.js b/practice-autopilot.js
+index a783fa5d..2e70a5ee 100644
+--- a/practice-autopilot.js
++++ b/practice-autopilot.js
+@@ -436,7 +436,7 @@
+         const late = d.maxHoldDays * 24 < d.everyHours - 1e-9, quick = d.everyHours < 3 || d.maxHoldDays < 1;
+         const shares = d.screeners.some(k => (data.options.screeners[k] || {}).kind !== 'crypto');
+         return `It sells a holding once it has had it for ${holdText(d.maxHoldDays)}, whatever the price, and sooner at ${r.stop}% or +${r.take}%${TRAILS[trailOf(d)].says ? ', ' + TRAILS[trailOf(d)].says + ',' : ''} or when its screener signal turns negative or it slips far down the ranking. The money is then free for the next buy.${d.aiSell === true ? ' At every check-in the AI model also reviews each holding against the latest screener figures and recent headlines, and may sell it earlier than these rules.' : ''}`
+-            + (shares && d.selfTune !== false ? ' One exception, for as long as "Try changes to its own rules" is on: every second pair of shares it buys is a "patient" share in a trial. A patient share is sold only by the limits and the time above, not when its signal turns or it slips down the ranking' + (d.aiSell === true ? ', and the AI model does not review it.' : '.') : '')
++            + (shares && d.selfTune !== false && (data.plans || []).some(p => p.patient) ? ' One exception: holdings bought as "patient" shares in a trial that ended on 2 Dec 2026 are sold only by the limits and the time above.' : '')
+             // the longer-holds trial (30 Oct 2026): while the holding time is automatic, two of every four shares bought are kept up to 20 days
+             + (shares && d.selfTune !== false && (d.auto || []).includes('maxHoldDays') && (data.improvements || []).some(e => e.status === 'running' && /^Keeping some shares longer/.test(e.publicText || ''))
+                 ? ' Another trial, while the holding time is automatic: two of every four shares it buys are kept up to 20 days instead, to see whether longer holds do better after costs; each holding\'s own plan gives its date.' : '')
+@@ -801,10 +801,11 @@
+     // The patient-shares trial (the function tags every second pair of shares; there is no verdict in its code: the two groups are compared at a review)
+     function patientHtml() {
+         const s = data.settings, shares = (s.screeners || []).some(k => (data.options.screeners[k] || {}).kind !== 'crypto');
+-        const live = (data.plans || []).some(p => typeof p.patient === 'boolean');       // an older function does not send it: say nothing then
++        // the trial ended on 2 Dec 2026, not kept (both kinds lost 1.28% a trade): shown only while a holding still carries the tag
++        const live = (data.plans || []).some(p => p.patient === true);
+         if (!live || s.selfTune === false || !shares) return '';
+         const n = (data.plans || []).filter(p => p.patient).length;
+-        return `<div style="margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--border-color); border-radius: 8px; font-size: 0.85rem; color: var(--text-secondary);"><strong style="color: var(--text-primary);">Also trying, for shares:</strong> every second pair of shares it buys is a &ldquo;patient&rdquo; share. A patient share is sold only by its loss limit, its gain mark, the stop that follows a rise, or at the end of its holding time: never because its screener signal turned or it slipped down the ranking, and the AI model does not review it. The other shares are sold as before, so the two groups can be compared. Why: on four years of past prices, selling on the signal cut rising shares short. It holds ${n} patient share${n === 1 ? '' : 's'} now. Nothing is decided by itself here: the two groups are compared when the results are reviewed.</div>`;
++        return `<div style="margin-top: 10px; padding: 10px 12px; border: 1px dashed var(--border-color); border-radius: 8px; font-size: 0.85rem; color: var(--text-secondary);"><strong style="color: var(--text-primary);">Ended, not kept: the patient-shares trial.</strong> From 12 Oct to 2 Dec 2026 every second pair of shares was a &ldquo;patient&rdquo; share, not sold when its screener signal turned or it slipped down the ranking. Both kinds lost the same (1.28% a trade, 135 and 158 trades), so new shares all follow one rule again. The ${n} patient share${n === 1 ? '' : 's'} still held ${n === 1 ? 'keeps its' : 'keep their'} rule until sold.</div>`;
+     }
+     function orderHtml() {
+         const o = data.order;
+diff --git a/practice-portfolio.js b/practice-portfolio.js
+index d68870b5..04bfb14f 100644
+--- a/practice-portfolio.js
++++ b/practice-portfolio.js
+@@ -1351,7 +1351,7 @@
+             return `<div class="pp-mkt${mktOpen ? ' open' : ''}" id="pp-mkt">
+                 <button type="button" class="pp-mkt-btn" data-pp="mkt-toggle" aria-expanded="${mktOpen}">By market: <strong>${now ? esc(now.label) : chartKey === 'own' ? 'Your own buys' : 'All markets'}</strong> <span aria-hidden="true">▾</span></button>
+                 <div class="pp-mkt-panel"${mktOpen ? '' : ' hidden'}>
+-                    <div class="pp-mkt-sum">Of the ${up.length + down.length} screeners it has bought from (not only those ticked now): <span class="pp-vs up">${up.length} did better than their own index</span>, <span class="pp-vs down">${down.length} did worse</span>.${few ? ` <strong>Under 30 holdings is too few to tell skill from luck.</strong>` : ''} <details class="pp-mkt-how"><summary>How it is worked out</summary>"If in its own index" is what the same money would have made in that market's index, put in the day each holding was bought and taken out the day it was sold (or now): a Dow 30 buy in the Dow, an ASX share in the ASX 200, in that market's own currency, so a currency's move is left out. Your own buys and the sector funds go in the S&amp;P 500; coins have no index, so they count at their own result. Sold and still held together, those that did better than their index first; no trading cost is taken off the index. "Result" is what sold holdings made or lost for good plus what those still held are up or down on paper at today's price (a holding's result is only fixed when it is sold; until then it moves with the price). The index column is worked out the same way, so the two can be set side by side at any moment. An index's price at the moment of a buy or a sale is read between its daily closes, so these figures are an approximation.</details></div>
++                    <div class="pp-mkt-sum">Of the ${up.length + down.length} screeners it has bought from (not only those ticked now): <span class="pp-vs up">${up.length} did better than their own index</span>, <span class="pp-vs down">${down.length} did worse</span>.${earlier ? ` These rows cover what it holds and its latest ${state.closed.length} sales; older sales have left the list and are counted in All markets only (${moved(earlier)}), so a row can change when an old sale drops out.` : ''}${few ? ` <strong>Under 30 holdings is too few to tell skill from luck.</strong>` : ''} <details class="pp-mkt-how"><summary>How it is worked out</summary>"If in its own index" is what the same money would have made in that market's index, put in the day each holding was bought and taken out the day it was sold (or now): a Dow 30 buy in the Dow, an ASX share in the ASX 200, in that market's own currency, so a currency's move is left out. Your own buys and the sector funds go in the S&amp;P 500; coins have no index, so they count at their own result. Sold and still held together, those that did better than their index first; no trading cost is taken off the index. "Result" is what sold holdings made or lost for good plus what those still held are up or down on paper at today's price (a holding's result is only fixed when it is sold; until then it moves with the price). The index column is worked out the same way, so the two can be set side by side at any moment. An index's price at the moment of a buy or a sale is read between its daily closes, so these figures are an approximation.</details></div>
+                     <div class="pp-mkt-head" aria-hidden="true"><span>Market and screener</span><span>Result</span><span>If in its own index</span></div>
+                     ${allRow}
+                     ${groups.map(g => row(g, false) + (subs(g).length > 1 ? subs(g).map(r => row(r, true)).join('') : '')).join('')}
+diff --git a/signup.html b/signup.html
+index 4475057b..16d03f82 100644
+--- a/signup.html
++++ b/signup.html
+@@ -871,7 +871,7 @@
+                     alert('Account verified successfully! You will now be redirected to login.');
+                     window.location.href = `login.html?email=${encodeURIComponent(email)}&pwd=clear`;
+                 } else {
+-                    alert('Verification failed: ' + result.error);
++                    alert(activationWords(result.error).text);
+                 }
+             });
+         }
+@@ -882,7 +882,7 @@
+             const urlParams = new URLSearchParams(window.location.search);
+             if (urlParams.get('activate') === 'true') {
+                 const code = urlParams.get('code');
+-                const email = urlParams.get('email');
++                const email = linkEmail(urlParams.get('email'));
+                 if (code && email) {
+                     // Wait for authManager to load
+                     const checkAuth = setInterval(() => {
+@@ -910,7 +910,7 @@
+         
+         function showActivationModal(code) {
+             const urlParams = new URLSearchParams(window.location.search);
+-            const email = urlParams.get('email');
++            const email = linkEmail(urlParams.get('email'));
+             
+             // If email is in URL, auto-activate
+             if (email && code) {
+@@ -943,6 +943,22 @@
+             });
+         }
+         
++        // The address in an activation link (Admin #39, 2 Dec 2026): a link reads "+" as a space, so name+shop@gmail.com arrived as
++        // "name shop@gmail.com" and Cognito answered that the account does not exist. An address never holds a space: put the + back.
++        function linkEmail(v) { return v ? String(v).trim().replace(/ /g, '+') : v; }
++
++        // Cognito's own messages, put in plain words with what to do next (it never says "already confirmed" or "Invalid code" as
++        // such: an account already active reads "Current status is CONFIRMED", a wrong code "Invalid verification code provided")
++        function activationWords(err) {
++            const e = String(err || '');
++            if (/status is CONFIRMED|already confirmed/i.test(e)) return { done: true, text: 'This account is already activated. Please log in.' };
++            if (/Invalid verification code|CodeMismatch/i.test(e)) return { text: 'That code does not match the one in your email. Use the newest email we sent (each new one replaces the code before), or type its 6-digit code.' };
++            if (/request a code again|expired/i.test(e)) return { text: 'That code has expired. Sign up again with the same email address and we will send a new one.' };
++            if (/not found|does not exist/i.test(e)) return { text: 'No account was found for that email address. Check it, or sign up again.' };
++            if (/attempts|LimitExceeded|TooManyRequests/i.test(e)) return { text: 'Too many tries in a short time. Please wait a few minutes and try again.' };
++            return { text: 'The account could not be activated just now (' + e + '). Please try the link again in a moment, or contact us from the Contact page.' };
++        }
++
+         async function activateAccount(email, code) {
+             const result = await authManager.confirmSignUp(email, code);
+             if (result.success) {
+@@ -950,13 +966,13 @@
+                 alert('Account activated successfully! You can now log in.');
+                 window.location.href = `login.html?email=${encodeURIComponent(email)}&pwd=clear`;
+             } else {
+-                // Check if error is because user is already confirmed
+-                if (result.error && (result.error.includes('already confirmed') || result.error.includes('Invalid code'))) {
++                const w = activationWords(result.error);
++                if (w.done) {
+                     window.history.replaceState({}, '', 'signup.html');
+-                    alert('This account is already activated. Please log in.');
++                    alert(w.text);
+                     window.location.href = `login.html?email=${encodeURIComponent(email)}&pwd=clear`;
+                 } else {
+-                    alert('Activation failed: ' + result.error);
++                    alert(w.text);
+                 }
+             }
+         }

@@ -1,0 +1,7 @@
+#!/bin/bash
+# 2 Dec 2026, the weekly session: the patient-shares trial ended (PATIENT = False); Admin #37 (a buy taken by rank no longer says "chosen by
+# the AI model"), #40 (an email SES refuses for an unverified address is not a Needs-you item), #52 (the sector funds are not listed as sold at
+# a holding time; the nightly summary names no stale next check-in), #49 (the summary counts the funds), #53 members' part (value and fund
+# price kept as a pair); #39 the sign-up email's link encodes the address; the chat's guide: GPT-5.6 Luna chooses the buys, and the patient trial ended.
+FUNCS="stockiq-ai-trader:lambda:lambda_function.py:cS7Fo/A8ycYSIEphNBG98hI/9//yN8R3c5IfQIXEX5s=:e5948906f6ae4efaebca3a48840af5ea274ac49fcc60c216da9fb4be95f43bf6:608d9f7b7d83f72320eb539a217e842274f85ace47ba8a98e5c473a7ffe8a8f9:before_dec02_20261202 stockiq-ai-chat:chat:lambda_function.py:taRfaYzuLmgdKHAG9hxQhOtRUw3Izb/oulp6CuU4aTc=:46bda96497ad1024a8410111e823c58b0228a246c0526d539cb2efc77e3d7d15:0041b3e0401dfc0abe08c42fda81cc02ec2eecfa6a8dfb7ba6eb1809cea3c377:before_dec02_20261202 stockiq-cognito-email-sender:cognito:lambda_function.py:+piHxG/yJ4x/9cPTo82WWQEcpSF2zQnr+18PR00NHQI=:53150587ae84c02bfb378a9e6109957893c6c442145454ea62290c284b2141b6:568f9f10e2ee17b7369abb6625ac72d25c65dd678e61d33189e60522ae9e2199:before_dec02_20261202" \
+  exec bash /Users/dave/VSCODE/stockiq/check-tools/lambda_deploy.sh "$(cd "$(dirname "$0")" && pwd)"

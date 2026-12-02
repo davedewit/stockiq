@@ -101,6 +101,10 @@ async function page(status, uid) {
       && /StockIQ's running cost: \$0\.48, on course for about \$0\.77 for the month/.test(bill) && /the cost rule: under \$1 a month/.test(bill) && bill.indexOf('whole AWS bill') < bill.indexOf("StockIQ's part"), bill);
     check('and each figure is explained: the whole bill split, the one-off Cost Explorer charge, every service with its cost and the free ones named', /Whole bill \$3\.24 = StockIQ \$3\.13 \+ your other projects \$0\.11/.test(bill)
       && /StockIQ \$3\.13 = \$2\.65 for Cost Explorer \(a one-off: about 265/.test(bill) && /DynamoDB \(the database\) \$0\.28, S3 \(file storage\) \$0\.18, CloudWatch \(logs\) \$0\.02/.test(bill) && /still inside the free allowances: (Lambda, CloudFront|CloudFront, Lambda)/.test(bill), bill);
+    { const was = ADMIN.usage; ADMIN.usage = Object.assign({}, was, { at: '2026-12-01T21:40:04Z', costAt: '2026-11-30T19:05:00Z', cost: 3.39, costStockiq: 0.0, costExplorer: 0, costOther: 3.39 });
+      const q1 = await page(200, 'dave@x.com'); const p1 = q1.panel.innerHTML.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      check('on the 1st a bill AWS last updated in the month before is named as that month and not split (Admin #54)', /Your whole AWS bill for November: \$3\.39/.test(p1) && !/Whole bill \$3\.39 = StockIQ/.test(p1), p1.slice(p1.indexOf('AWS this month'), p1.indexOf('AWS this month') + 300));
+      ADMIN.usage = was; }
     ADMIN.usage = Object.assign({}, ADMIN.usage, { costExplorer: 3.10 });
     q = await page(200, 'dave@x.com'); h = q.panel.innerHTML; pl = h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     check('a Cost Explorer charge beyond the known one is shown in red', /ad-pill bad">Cost Explorer is being asked again: \$0\.45 more/.test(h), pl.slice(pl.indexOf('AWS this month'), pl.indexOf('AWS this month') + 400));

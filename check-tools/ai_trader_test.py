@@ -2038,3 +2038,21 @@ if CARD_REAL is not None:
     txt29 = m.memory_text(m.scorecard([dict(base, t='2026-10-20T15:00:00Z')] * 29), None)
     txt30 = m.memory_text(m.scorecard([dict(base, t='2026-10-20T15:00:00Z')] * 30), None)
     check('a line of the record needs 30 trades before the model sees it', ' trades, average' in txt30.split('\n', 1)[-1] and '- ' not in txt29 and 'Fewer than 30 trades' in txt29, (txt29, txt30))
+
+# 2 Dec 2026: the daily review's proposals #37, #40, #52 and the end of the patient-shares trial
+import copy as _cp, re as _re
+_src = open(sys.argv[1]).read()
+check('the patient-shares trial is switched off in the code (ended 2 Dec 2026, not kept)', _re.search(r'^PATIENT = False', _src, _re.M) is not None)
+check('a buy taken by rank for the trial is never called chosen by the AI model (#37)', "'taken by rank for the trial' if c.get('_rp')" in _src)
+_now = dt.datetime(2026, 12, 2, 12, 0)
+_pf = m.new_portfolio(_now)
+_r = _cp.deepcopy(rec); _r['settings'] = dict(_r['settings'], enabled=True, screeners=['3-100'], emails=True); _r['state'] = dict(_r.get('state') or {})
+_r['state'].pop('fail', None); _r['state']['startedAt'] = m.iso(_now - dt.timedelta(days=10))
+_r['state']['mail'] = {'t': m.iso(_now), 'ok': False, 'subject': 'x', 'why': 'MessageRejected: Email address is not verified. The following identities failed the check'}
+check('an email refused because SES has not verified the address is not a Needs-you item (#40)', 'mail' not in [n['kind'] for n in m.needs(_r, _pf, _now)])
+_r['state']['mail']['why'] = 'Throttling'
+check('any other refused email still is', 'mail' in [n['kind'] for n in m.needs(_r, _pf, _now)])
+_rows = m.coming(_r, _pf, _now, [{'label': 'SMH', 'sellBy': m.iso(_now + dt.timedelta(days=3)), 'theme': True, 'id': 'f1'},
+                                 {'label': 'AAPL', 'sellBy': m.iso(_now + dt.timedelta(days=3)), 'id': 's1', 'market': 'us'}])
+check('a sector fund has no "sold at the latest" row; a share has (#52)', not any('SMH is sold' in (r.get('text') or '') for r in _rows) and any('AAPL is sold' in (r.get('text') or '') for r in _rows), [r.get('text') for r in _rows])
+print('ALL PASS' if ok else 'SOME FAILED')

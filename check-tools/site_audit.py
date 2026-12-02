@@ -305,7 +305,9 @@ def main():
         where_r = STAGE if STAGE and _g2.glob(os.path.join(STAGE, 'screener-*.html')) else WEB
         texts = [(os.path.basename(f), open(f, encoding='utf-8').read()) for f in _g2.glob(os.path.join(where_r, 'screener*.html'))]
         texts.append(('index.html', src.get('index.html', '')))
-        bad = [n for n, t in texts if re.search(r'in a rising trend|\d+% rising|Shares in a rising', t)]
+        # also (2 Dec 2026, Admin #48 and #55): "have risen over the year" for a positive score (many are lower than a year ago), and
+        # "latest close" for prices the update may have read while a market was trading
+        bad = [n for n, t in texts if re.search(r'in a rising trend|\d+% rising|Shares in a rising|and have risen over the year|from each market.s latest close', t)]
         if bad:
             find('rising-claim', 'problem', f'{len(bad)} page(s) call shares with a positive trend score "rising" ({", ".join(bad[:3])}…): say "positive trend score" '
                  '(update_screener_pages.py)', 'screener-*.html')

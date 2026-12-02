@@ -45,7 +45,9 @@ def main():
     import trader_record
     rec = trader_record.load(boto3.resource('dynamodb', region_name='us-east-1').Table('stockiq-ai-trader').get_item(Key={'userId': acct})['Item'])
     now = datetime.datetime.utcnow(); since = now - datetime.timedelta(days=days)
-    hist = [t for t in rec.get('history') or [] if m.parse_time(t.get('t')) and m.parse_time(t['t']) >= since]
+    # a finished trade's 't' is when it was BOUGHT; 'sold' is when it was sold (Admin #45: until 2 Dec 2026 this read 't' as the sale)
+    sold_at = lambda t: m.parse_time(t.get('sold')) or (m.parse_time(t.get('t')) + datetime.timedelta(days=float(t.get('days') or 0)) if m.parse_time(t.get('t')) else None)
+    hist = [t for t in rec.get('history') or [] if sold_at(t) and sold_at(t) >= since]
     ix = home_index()
     region = lambda t: m.SCREENERS[t['screener']][5] if t.get('screener') in m.SCREENERS else ('Sector funds' if t.get('screener') == 'themes' else 'other')
     outcome = lambda t: 'up' if t['pct'] > 0.5 else 'down' if t['pct'] < -0.5 else 'flat'
@@ -59,12 +61,12 @@ def main():
     event = set()
     for t in hist:
         if outcome(t) == 'flat' or t.get('exit') not in BY_PRICE: continue
-        s = m.parse_time(t['t'])
-        near = [u for u in hist if u.get('exit') in BY_PRICE and outcome(u) == outcome(t) and region(u) == region(t) and abs((m.parse_time(u['t']) - s).total_seconds()) <= 86400]
+        s = sold_at(t)
+        near = [u for u in hist if u.get('exit') in BY_PRICE and outcome(u) == outcome(t) and region(u) == region(t) and abs((sold_at(u) - s).total_seconds()) <= 86400]
         if len(near) >= 3: event |= {id(u) for u in near}
     rows = []
     for t in hist:
-        sold = m.parse_time(t['t']); bought = sold - datetime.timedelta(days=float(t.get('days') or 0))
+        sold = sold_at(t); bought = m.parse_time(t.get('t')) or sold - datetime.timedelta(days=float(t.get('days') or 0))
         k = ix.get(t.get('screener')); move = None
         if k:
             sr = closes(k[0]); a, b = at(sr, bought), at(sr, sold)
