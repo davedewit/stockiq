@@ -3,6 +3,11 @@
  "changes": [
   {
    "at": "2026-12-03",
+   "what": "Two live-record worries tested on five years of prices and put to rest: buying in calm markets and buying the top-3 ranked shares are not standing weaknesses (the top 3 actually led ranks 4-10 in 13 of 14 list-halves); nothing changed",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-03",
    "what": "Core-in-the-fund replay: a core would have narrowed the gap but the whole gap was made in the first 18 days; in the last 19 the account is ahead of the fund, so it fails its test (decided again on 12 Jan)",
    "found": "session"
   },
@@ -297,11 +302,6 @@
   {
    "at": "2026-11-01",
    "what": "Stock news reads the real article on every page: your OpenAI account has free daily tokens (data sharing on), so it costs nothing",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "Stock news reads the real article (first set to the ~960 pages Google lists; the same day widened to every page, as OpenAI's tokens are free)",
    "found": "owner"
   }
  ]

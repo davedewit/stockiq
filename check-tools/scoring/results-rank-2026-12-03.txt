@@ -1,0 +1,17 @@
+RANK STUDY 2026-12-03: lead over the whole list, 20 days, ranks 1-3 against ranks 4-10 (trend score)
+  sp400_600  first: 1-3 +2.03, 4-10 +0.47 (74 wk) | second: 1-3 +3.17, 4-10 +1.31 (121 wk)
+  ftse100    first: 1-3 +1.77, 4-10 +0.57 (74 wk) | second: 1-3 +1.82, 4-10 +1.30 (122 wk)
+  dax40      first: 1-3 +0.58, 4-10 -0.32 (76 wk) | second: 1-3 +2.93, 4-10 +1.48 (123 wk)
+  cac40      first: 1-3 -0.30, 4-10 -0.51 (76 wk) | second: 1-3 +1.45, 4-10 +0.23 (124 wk)
+  nikkei225  first: 1-3 +0.48, 4-10 +0.23 (70 wk) | second: 1-3 +3.98, 4-10 +1.77 (118 wk)
+  asx200     first: 1-3 -0.04, 4-10 +0.53 (75 wk) | second: 1-3 +4.37, 4-10 +2.21 (122 wk)
+  tsx60      first: 1-3 +0.92, 4-10 -0.38 (74 wk) | second: 1-3 +3.54, 4-10 +0.25 (121 wk)
+
+Pooled (points over the list):
+  first  ranks 1-3: +0.77 +- 0.33 (519 weeks)
+  first  ranks 4-10: +0.08 +- 0.18 (519 weeks)
+  second ranks 1-3: +3.03 +- 0.43 (851 weeks)
+  second ranks 4-10: +1.22 +- 0.19 (851 weeks)
+
+Ranks 4-10 ahead of 1-3 in 1 of 7 lists (first half) and 0 of 7 (second half); needed 6 in both
+RESULT: does not pass: no sign the very top is a ceiling
