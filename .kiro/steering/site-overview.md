@@ -217,7 +217,7 @@ about what the "Still never" list keeps for him (real money, costs above the rul
 settings while he is on the page). Do not change one idea after another on thin evidence either: that is the "mixed ideas" he
 warns about; one change at a time, measured, with its experiment entry.
 
-**WHERE THINGS STAND (rewrite this block at the end of every session; last: 2 Dec 2026, the weekly session; the next weekly one is about 9 Dec)**
+**WHERE THINGS STAND (rewrite this block at the end of every session; last: 3 Dec 2026, a short session on the owner's usage-report question; the next weekly one is about 9 Dec)**
 - **The stance (the owner, 30 Oct 2026):** "we are just going to give this a shot ... with future AI updates over the next 6 or so months we will
   continue to find improvements - more profit". Profit first; one tested change at a time; each newer AI model looks again at what failed; a plain
   verdict at month 3 (12 Jan 2027). Visitors and sign-ups stay the priority for the site itself.
@@ -228,6 +228,7 @@ warns about; one change at a time, measured, with its experiment entry.
   stop that follows a rise +$1,838 (87). Leads (questions 64-67): buys when the risk gauge read "low" -3.38% a trade (106), within 24 h of a big
   announcement -3.59% (68), ranks 1-3 -1.58% against 4-10 -0.50%, shares bought again after a loss-limit sale. Month 2 (12 Dec: $102,500) out of reach.
   The sector funds -11.3% against the fund's -3.7% since 19 Oct: inside the 8-point line, so they stay to the year. Claude's forecast **4%** (was 5%).
+- **3 Dec 2026 (short session, the owner's question about the chat's cost and the usage email):** the account was $4,711 behind the S&P 500 fund (it was $5,152 on 2 Dec); month 2 (12 Dec) will be missed. Done: the daily usage email shows bots as one line a kind; the new-user email's scan paged (it saw only the table's first 1 MB); the research-tools page fits a phone (it was never in `phone_check.js`'s list: nine pages added); the chat's cost notes corrected (a dashboard question is about 5,300 tokens, $0.0011, free pool). The trader's table write spike of 2 Dec (11,000 units in two hours while deploying) is explained (`FIXED_UNTIL`). **Still open: #42 stage 2** (waits for the weekly session: it changes how the live record is stored), and the weekly session's own list. The ceiling holds: 2 free analyses on 2 Dec, none yet on 3 Dec.
 - **Decided 2 Dec:** `patient-shares` removed (no difference: -1.28% both ways; PATIENT off), `stop-watch` kept, `company-figures`, `digest-and-score`,
   `portfolio-top-nov` kept, `sector-early-stop` checked (stay), `review-skip-session` dropped; `market-panel-pages` and `signup-simpler` extended to
   16 Dec **for the owner's GA4 figures**; new: `hero-start-free` (decide 30 Dec), ideas `no-rebuy-after-stop`, `duplicate-trial-guard`.
@@ -5801,3 +5802,4 @@ browser page, copy-of-the-live-record check, deploy script, verification).
 - **2 Dec 2026** (the weekly session): review `review-2026-12-02.txt`; the review's trade-causes part had used buy dates as sale dates since 23 Oct
   (fixed: no picking edge); seven trials decided (patient-shares out); 21 of the daily review's 25 queued proposals built (WHERE THINGS STAND lists
   them); the sign-up duplicate check found never to have run (now logs only). Website edits were set aside as a patch while the daily update ran.
+- **3 Dec 2026** (short; the owner asked why a chat message cost what it did, then "fix everything"): the chat's dashboard guide is ~4,250 tokens of every dashboard message (5,300 in all, $0.0011: not money; ideas `chat-guide-slice`, `elite-value`); the usage email collapses bots; the new-user email pages its scan; `investment-research-tools.html` fixed for phones and `phone_check.js` now lists every public page. **Why no check found the page:** the phone check's page list was typed by hand and had left nine pages out; when a new page is added, add it there (the gap is closed for these nine, not for future pages). Each is in `watch-list.md`.
