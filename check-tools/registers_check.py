@@ -98,6 +98,13 @@ def main():
     loose = [f for f in files if f.lower() not in named and not any(fnmatch.fnmatch(f.lower(), w) for w in patterns)]
     for f in loose: problem(f'{f} belongs to no part of site_parts.json: add it to a part\'s "where" (or a new part), so that it is reviewed in turn')
     out.append(f'OK {len(files) - len(loose)} of {len(files)} pages and scripts of the site belong to a part ({len(parts)} parts)')
+    # 6. every public page is in the phone check's list (3 Dec 2026: investment-research-tools.html stuck out past a phone's edge for months
+    # because the list, typed by hand, had left nine pages out). Daily screener pages are covered by two samples; the rest must be named.
+    pc = open(os.path.join(HERE, 'phone_check.js')).read()
+    skip = ('dashboard.html', 'clear-cache.html', 'screeners-today.html')
+    unphoned = [f for f in files if f.endswith('.html') and not fnmatch.fnmatch(f, 'screener-*.html') and f not in skip and f"'{f}'" not in pc]
+    for f in unphoned: problem(f'{f} is not in phone_check.js\'s page list: add it, so that a phone layout fault on it is found')
+    out.append(f'OK {len([f for f in files if f.endswith(".html")]) - len(unphoned)} public pages are in the phone check\'s list' if not unphoned else f'{len(unphoned)} page(s) missing from the phone check')
     print('\n'.join(out))
     return sum(1 for l in out if l.startswith('PROBLEM'))
 
