@@ -741,6 +741,22 @@
    "measure": "Search Console, Pages: clicks and click rate of the daily screener pages (the Russell 2000 page: 3,042 impressions at position 8.1 and 5 clicks over 3 months), 4 weeks before and after; gsc_read.py reads the export",
    "status": "idea",
    "added": "2026-12-02"
+  },
+  {
+   "id": "elite-value",
+   "what": "Elite (.99) is Pro plus 'unlimited analyses' and three coming-soon lines; nobody needs 50+ a day, so it may read as poor value. Test a one-line reason to choose it, or two plans, once there are visitors reaching the plans",
+   "angle": "profit",
+   "measure": "plan-card clicks and checkouts by plan once there are 30+ checkouts; until then a question only",
+   "status": "idea",
+   "added": "2026-12-03"
+  },
+  {
+   "id": "chat-guide-slice",
+   "what": "Send the AI chat only the part of the dashboard guide a question touches (it sends all 17,000 characters, 4,250 tokens, with every dashboard question)",
+   "angle": "cost",
+   "measure": "tokens a dashboard message (5,300 now); answers read the same on ten test questions",
+   "status": "idea",
+   "added": "2026-12-03"
   }
  ]
 }

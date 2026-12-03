@@ -245,8 +245,8 @@ aws s3 rm s3://stockiq-option-1-1-custom-analysis/charts/email@example.com/ --re
 - **Positioning:** bottom-right, 20px from the edge on every page. Only on pages that have the `#news-panel` sidebar (home page) and only from 1401px wide, it moves to right 370px to clear the panel (`body.has-news-panel`, set in ai-chat.js)
 - **UI:** 380x600px desktop, gradient header, message bubbles with tails, input font-size 16px (prevents mobile zoom)
 - **Conversation history:** Last 6 messages (3 exchanges) sent as context, stored in sessionStorage
-- **Token usage:** ~650 tokens/message average (system prompt + history + current)
-- **Cost per message:** ~$0.00015 (0.015 cents) | 100 msgs/month = $0.015
+- **Token usage:** about 1,300 tokens a message off the dashboard (system prompt + history + current) and about 5,300 on it (the dashboard guide adds about 4,250; measured 3 Dec 2026)
+- **Cost per message:** about $0.0003 off the dashboard, $0.0011 on it (Luna, $0.20 / $1.20 a million tokens; 3 Dec 2026) | 100 msgs a month is under a dime, and the tokens come from OpenAI's free small-model pool
 - **Reports:** `stockiq-ai-chat-reporter` emails daily at 5pm UTC to `openai-usage@stockiq.tech`
 - **Tables:** `stockiq-ai-chat-limits` (rate limiting, TTL 2h), `stockiq-ai-chat-stats` (usage tracking, TTL 90d)
 

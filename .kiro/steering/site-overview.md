@@ -240,7 +240,7 @@ warns about; one change at a time, measured, with its experiment entry.
 - **Payments (#15): pushed back by the owner on 20 Nov; do not raise until the first customer is near.**
 - **Visitors (2 Dec 2026, the owner's Search Console export of the last 3 months, read by `check-tools/gsc_read.py <the zip>`):** 204 clicks on pages, 137
   on queries, **135 of them brand searches** ("stockiq", "stock iq", "login"); real non-brand search clicks: 2. **96% of the impressions are junk:** 977
-  queries of the form "tencent<5 digits>" (167,000 impressions, 0 clicks; an automated rank checker) put `/stocks/0700.HK.html` at 199,000 impressions and
+  queries of the form "tencent<5 digits>" (167,000 impressions, 0 clicks; an automated rank checker) put Tencent's stock page (`0700.HK.html` in `stocks/`) at 199,000 impressions and
   `news.html` (noindex now) at 91,000; the totals Search Console shows say nothing about people, so never read them without the script. What is real:
   "investment research platform / tools" queries (about 2,000 impressions at positions 33-60; `investment-research-tools.html` at 41.5), "rea group" (205
   impressions at 7.6, REA.AX's page at 11.6), the Russell 2000 daily page (3,042 impressions at 8.1, 5 clicks: the queries are hidden by Google), the
@@ -2753,7 +2753,7 @@ there. Setting things up for the user by chat was judged too much for now and is
   answers after any change to the guide.
 - When a dashboard feature changes, **update `DASHBOARD_GUIDE` and the two `summary()` functions**,
   or the chat will describe the old dashboard.
-- Cost: about 1,600 tokens a dashboard question instead of 650 elsewhere, roughly $0.0003 each.
+- Cost (measured 3 Dec 2026 from the daily usage report): a dashboard question is about 5,300 tokens in (the guide alone is about 4,250 and grows with every dashboard feature; the fixed prompt about 1,300; with the user's own summary up to about 5,900), $0.0011 at Luna's $0.20 a million: not money (the chat answers a handful a month, from OpenAI's free small-model tokens, and the 500 a day ceiling caps the worst day near $0.56), but the old "1,600" was wrong. If the chat ever gets busy, send only the part of the guide the question touches.
 - **A reply types itself out** over 0.5 to 1.4 seconds (`typeOut` in `ai-chat.js`, 24 Oct 2026; the owner: all at once "feels cheap"):
   the whole reply has arrived, only its text is revealed. Real streaming would need the function rewritten for Lambda's streaming
   (Node): not worth it for a chat used about once a month.

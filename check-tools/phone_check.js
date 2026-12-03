@@ -16,7 +16,9 @@ const { spawn } = require('child_process'); const os = require('os'), fs = requi
 const SITE = path.join(__dirname, '..', '..', 'website'), WEB = process.env.WEB || '', PORT = 9355, HTTP = 8795;
 const [W, H] = (process.env.SIZE || '390x844').split('x').map(Number);
 const PAGES = process.argv.slice(2).length ? process.argv.slice(2) : ['index.html', 'analysis.html', 'screeners-today.html', 'screener-asx-200.html',
-  'about.html', 'faq.html', 'blog.html', 'news.html', 'signup.html', 'login.html', 'stock-screener-guide.html', 'stocks/AAPL.html', 'contact.html', 'terms.html', 'screener-dax-40.html'];
+  'about.html', 'faq.html', 'blog.html', 'news.html', 'signup.html', 'login.html', 'stock-screener-guide.html', 'stocks/AAPL.html', 'contact.html', 'terms.html', 'screener-dax-40.html',
+  // the pages the list had left out until 3 Dec 2026 (investment-research-tools.html stuck out past a phone's edge for months, unseen)
+  'investment-research-tools.html', 'stock-analysis-guide.html', 'technical-analysis-guide.html', 'stock-pages.html', 'support.html', 'refunds.html', 'privacy-policy.html', 'data-deletion.html', 'unsubscribe.html'];
 const BASE = WEB ? `http://127.0.0.1:${HTTP}/` : 'https://stockiq.tech/';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));

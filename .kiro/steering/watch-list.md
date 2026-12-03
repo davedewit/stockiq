@@ -140,3 +140,12 @@ Rules:
 - **Undo:** `~/VSCODE/backup/stockiq-ai-trader_before_driversbyholding_20261202.zip`; `git revert` the script's commit.
 - **Remove after:** 2026-12-16
 
+
+### 2026-12-03 · The daily usage email lists automated rows as one line each kind; the new-user email reads the whole table
+- **Changed:** `stockiq-usage-report-emailed` (people one line each; crawlers and bursts one line per kind with their time span; a line for the site-wide ceiling's count);
+  `stockiq-daily-user-notification` (its table scan pages, 300 rows at a time, 0.8 s apart: one unpaged scan saw only the table's first 1 MB, so a social-login sign-up
+  beyond it would never have been mentioned); `investment-research-tools.html` (no "Professional" in its title and description; its two-column box fits a phone: it
+  stuck out to 419px); `phone_check.js` lists nine more pages.
+- **Could break:** the 17:00 UTC emails missing or empty (look at both functions' logs and the inbox); a new-user email naming nobody on a day with a sign-up.
+- **Undo:** `~/VSCODE/backup/stockiq-usage-report-emailed_before_shortlist_20261203.zip`, `stockiq-daily-user-notification_before_paged_20261203.zip`; the page from git.
+- **Remove after:** 2026-12-17

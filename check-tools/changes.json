@@ -2,6 +2,21 @@
  "about": "What the sessions changed on the site, newest first, in plain words for the owner's Admin page ('What changed lately'). Add with: python3 check-tools/admin.py change \"<what>\". Nothing private: both repositories are public.",
  "changes": [
   {
+   "at": "2026-12-03",
+   "what": "Investment research tools page: fits a phone (it stuck out past the edge) and no longer calls itself professional; nine more pages are in the phone check",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-03",
+   "what": "The daily new-user email reads the whole user table (it saw only the first 1 MB, so a sign-up past it would have gone unmentioned)",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-03",
+   "what": "The daily usage email now shows the people one by one and the bots as one line each (46 rows had been 43 bot rows)",
+   "found": "owner"
+  },
+  {
    "at": "2026-12-02",
    "what": "Facebook sign-in: Meta restricted the app for not answering its review request; the review form is filled in and in review. The sign-up page no longer asks Facebook for an email we never get, and the privacy and data-deletion pages now say what is true (Facebook gives us name and ID only; removing the app in Facebook does not delete our data, so email us)",
    "found": "owner"
@@ -286,21 +301,6 @@
   {
    "at": "2026-11-01",
    "what": "The daily email explains the 'no fresh price' count: those are smaller pages that show no figures and are not in Google; the bigger shares get their prices through AWS",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "Market news: on Fed-heavy days every summary was thrown out for quoting a percentage; the AI is now told not to use figures and gets one more try, so general news keeps coming (the no-percentages rule stays)",
-   "found": "owner"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "Google check: all 1,001 pages crawled as Google sees them and clean. Fixed: a page listing all 960 stock pages by market (23 had no link from any page), true 'last changed' dates in the sitemap for about 95 pages, and Bing's key",
-   "found": "session"
-  },
-  {
-   "at": "2026-10-31",
-   "what": "news.html titled 'Market and Stock News' again (the restore of 30 Oct had brought back 'Free Stock Analysis Guide & Investment Blog'); a nightly check keeps it",
    "found": "owner"
   }
  ]

@@ -232,7 +232,7 @@
    "id": "plans",
    "part": "Plans, upgrade and manage subscription",
    "where": "dashboard.html plan sections, Stripe",
-   "last": "2026-11-10",
+   "last": "2026-12-03",
    "log": [
     {
      "at": "2026-10-30",
@@ -248,6 +248,11 @@
      "at": "2026-11-10",
      "kind": "improved",
      "found": "Improved: Limits, 33 screeners and the Coming-soon items are true; the three support tiers on the cards contradict the FAQ and cannot be delivered (proposal #25)"
+    },
+    {
+     "at": "2026-12-03",
+     "kind": "idea",
+     "found": "New idea to test: Plan cards already say 'Coming soon' truthfully (12 Nov); the open question is value: Elite is Pro plus 'unlimited' (experiment idea elite-value, measured once there are checkouts)"
     }
    ]
   },
@@ -566,11 +571,16 @@
    "id": "seo",
    "part": "Search: indexed pages, sitemap, titles, descriptions",
    "where": "sitemap.xml, update_stock_analysis.py; Search Console (owner)",
-   "last": "2026-10-18",
+   "last": "2026-12-03",
    "log": [
     {
      "at": "2026-10-18",
      "found": "18 Oct 2026: 958 indexed stock pages, the sitemap 975 entries; it was written with an ns0: prefix on every tag (valid, not the usual form): update_sitemap.py and generate_sitemap.py now write plain tags (live at the next daily run); news.html's title and description said 'Free Stock Analysis Guide & Investment Blog', now 'Market and Stock News'. Search Console review still due about 6 Nov"
+    },
+    {
+     "at": "2026-12-03",
+     "kind": "fixed",
+     "found": "Fixed: investment-research-tools.html (the page Search Console shows at position 41 for 'investment research tools'): no 'Professional' claim in title or description, and its box stuck out to 419px on a phone (never in the phone check's list; nine pages added, all others pass). Sitemap 992 pages, 949 indexed; Search Console is brand-only (gsc_read, 2 Dec)"
     }
    ]
   },
@@ -784,8 +794,14 @@
    "id": "jobs",
    "part": "What runs by itself: the daily update, the daily review by Claude, the weekly check, the schedules",
    "where": "deploy-to-s3.sh, daily_review.sh, launchd, EventBridge",
-   "last": null,
-   "log": []
+   "last": "2026-12-03",
+   "log": [
+    {
+     "at": "2026-12-03",
+     "kind": "fixed",
+     "found": "Fixed: 17:00 UTC jobs read: five different functions, no duplicates; the new-user email's table scan was unpaged (a sign-up past the first 1 MB would have gone unmentioned): now paged and live; the usage email lists bursts as one line"
+    }
+   ]
   },
   {
    "id": "backups",
