@@ -1,0 +1,25 @@
+core-sleeve replay: 37 trading days 2026-10-12 to 2026-12-02; halves 2026-10-12..2026-11-04 and 2026-11-05..2026-12-02
+
+whole period (37 days)
+  core in fund   blend return   S&P 500 fund   gap to fund (on $100k)   captures: up days / down days   worst fall
+      0%            -9.93%         -5.10%                  -$4,829         22% / 65%          -14.85%
+     20%            -8.95%         -5.10%                  -$3,849         38% / 72%          -14.14%
+     30%            -8.46%         -5.10%                  -$3,362         46% / 75%          -13.80%
+     50%            -7.49%         -5.10%                  -$2,392         61% / 82%          -13.10%
+
+first half (18 days)
+  core in fund   blend return   S&P 500 fund   gap to fund (on $100k)   captures: up days / down days   worst fall
+      0%            -7.22%         -1.51%                  -$5,706        -48% / 76%          -7.22%
+     20%            -6.09%         -1.51%                  -$4,579        -18% / 81%          -6.09%
+     30%            -5.52%         -1.51%                  -$4,012         -3% / 83%          -5.52%
+     50%            -4.39%         -1.51%                  -$2,875         26% / 88%          -4.77%
+
+second half (19 days)
+  core in fund   blend return   S&P 500 fund   gap to fund (on $100k)   captures: up days / down days   worst fall
+      0%            -2.92%         -3.64%                    +$721         53% / 60%          -8.22%
+     20%            -3.05%         -3.64%                    +$599         62% / 68%          -8.58%
+     30%            -3.11%         -3.64%                    +$534         67% / 72%          -8.76%
+     50%            -3.25%         -3.64%                    +$395         76% / 80%          -9.12%
+
+The written-down test (the gap to the fund narrower than the account as it is, in BOTH halves): 20%: no, 30%: no, 50%: no
+A core only moves the account toward the fund. It cannot put the account ahead of the fund, and 5% a year ahead (the owner's bar) is out of its reach.

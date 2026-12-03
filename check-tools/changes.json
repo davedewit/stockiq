@@ -3,6 +3,22 @@
  "changes": [
   {
    "at": "2026-12-03",
+   "what": "Core-in-the-fund replay: a core would have narrowed the gap but the whole gap was made in the first 18 days; in the last 19 the account is ahead of the fund, so it fails its test (decided again on 12 Jan)",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-03",
+   "what": "A paying member can no longer be told 'Trial expired - Upgrade' when the trial function merely fails to answer: it now says 'Status unavailable'; the owner's personal address is out of the public auth.js and dashboard.html",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-03",
+   "what": "Visitors no longer see a Facebook sign-in button that cannot work while Meta has the app restricted (log-in and sign-up pages); the research-tools page's date is right",
+   "found": "session",
+   "link": "https://stockiq.tech/login.html"
+  },
+  {
+   "at": "2026-12-03",
    "what": "Investment research tools page: fits a phone (it stuck out past the edge) and no longer calls itself professional; nine more pages are in the phone check",
    "found": "session"
   },
@@ -286,21 +302,6 @@
   {
    "at": "2026-11-01",
    "what": "Stock news reads the real article (first set to the ~960 pages Google lists; the same day widened to every page, as OpenAI's tokens are free)",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "News summaries are now written from the real article, not guessed from its headline: general news comes from CNBC first and stock news from its own article, and every figure must be in the article (stories whose page can't be opened stay general, as before)",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The cost checks no longer read last month's explained bill as new problems in the first hours of a month",
-   "found": "session"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The daily email explains the 'no fresh price' count: those are smaller pages that show no figures and are not in Google; the bigger shares get their prices through AWS",
    "found": "owner"
   }
  ]

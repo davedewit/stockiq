@@ -203,11 +203,16 @@
    "id": "usage-chip",
    "part": "The usage chip, trial, sign-up prompts and round buttons",
    "where": "visitor-bar.js, auth.js",
-   "last": "2026-10-18",
+   "last": "2026-12-03",
    "log": [
     {
      "at": "2026-10-18",
      "found": "visitor-bar.js reads every text auth.js writes; owner's address still in auth.js; custom:tier branch is dead (never set); any success:false from the trial function shows 'Trial expired' even to a paid member (unchecked without a real account)"
+    },
+    {
+     "at": "2026-12-03",
+     "kind": "improved",
+     "found": "Improved: auth.js: a failed trial-status call no longer reads as 'Trial expired' (a paying member could be told to upgrade); owner's address removed from auth.js and dashboard.html, site_audit owner-address check added; visitor test 1906/1906"
     }
    ]
   },
@@ -215,7 +220,7 @@
    "id": "signup-login",
    "part": "Sign up, log in, activation",
    "where": "signup.html, login.html",
-   "last": "2026-11-06",
+   "last": "2026-12-03",
    "log": [
     {
      "at": "2026-10-23",
@@ -225,6 +230,11 @@
      "at": "2026-11-06",
      "kind": "idea",
      "found": "New idea to test: Confirm-password field is the next fewer-fields step but the form is under test (signup-simpler, decided 21 Nov): registered as idea signup-one-password to start after it, so two changes are not mixed"
+    },
+    {
+     "at": "2026-12-03",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #58: log-in page still offers Facebook while Meta has the app restricted; sign-up form left alone while signup-simpler is under test"
     }
    ]
   },
@@ -745,7 +755,7 @@
    "id": "ap-themes",
    "part": "Autopilot: the sector funds (the themes part) and the AI read of the headlines",
    "where": "practice-autopilot.js themesHtml; stockiq-ai-trader run_themes",
-   "last": "2026-11-12",
+   "last": "2026-12-03",
    "log": [
     {
      "at": "2026-10-31",
@@ -761,6 +771,11 @@
      "at": "2026-11-12",
      "kind": "question",
      "found": "New question: The funds are down 7.2% (-1,418 dollars) and the AI's calls are 19 of 34 right, not beyond chance with overlapping weeks; the monthly change is due about 16 Nov. Proposal 27."
+    },
+    {
+     "at": "2026-12-03",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #57: the sector funds' 20% belongs in the core-sleeve replay (funds -12.0% against the fund's -3.7%); AI calls 39 of 82 right, question 68 already decides at 100"
     }
    ]
   },
@@ -807,8 +822,14 @@
    "id": "backups",
    "part": "Backups, the ways back, and what is in git",
    "where": "~/VSCODE/backup/, rollback zips, both repositories",
-   "last": null,
-   "log": []
+   "last": "2026-12-03",
+   "log": [
+    {
+     "at": "2026-12-03",
+     "kind": "fine",
+     "found": "Fine as it is: Daily copies and the full-Lambda copy of 11 Oct are present; this run could only list the folder (over 320,000 files), not read its size or free disk space, so nothing is claimed about either"
+    }
+   ]
   },
   {
    "id": "screener-pages",

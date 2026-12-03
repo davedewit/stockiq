@@ -698,7 +698,8 @@
    "angle": "profit",
    "measure": "up-capture and down-capture against the S&P 500 fund over the same days, and the gap in dollars, for the account as it is against the account with a core, 30 trading days. Starts when capture-ratio reaches 30 trading days (about 26 Nov 2026); the owner's bar for real money is ahead of the fund by 5% a year, which a core cannot give: it only narrows the gap, so say so",
    "status": "idea",
-   "added": "2026-11-13"
+   "added": "2026-11-13",
+   "replay": "Replayed 3 Dec 2026 (37 trading days, `core_sleeve_replay.js`, `replay/results-core-sleeve-2026-12-03.txt`): the gap to the fund is -$4,829 as it is, -$3,849 / -$3,362 / -$2,392 with 20 / 30 / 50% in the fund. But the whole gap was made in the first 18 days (12 Oct - 4 Nov: -$5,706); in the last 19 days the account is $721 AHEAD of the fund, and a core would have cut that lead ($599 / $534 / $395). It fails its written test (narrower gap in both halves). A core only moves toward the fund, so it is no edge; decide at the 12 Jan verdict with the longer record, not before."
   },
   {
    "id": "index-fall-skip",
@@ -755,6 +756,14 @@
    "what": "Send the AI chat only the part of the dashboard guide a question touches (it sends all 17,000 characters, 4,250 tokens, with every dashboard question)",
    "angle": "cost",
    "measure": "tokens a dashboard message (5,300 now); answers read the same on ten test questions",
+   "status": "idea",
+   "added": "2026-12-03"
+  },
+  {
+   "id": "fb-login-restore",
+   "what": "Bring the Facebook button back on the log-in and sign-up pages once Meta lifts the restriction (marker FACEBOOK_OFF in both pages)",
+   "angle": "sign-ups",
+   "measure": "the Facebook button works for a real login again (try it once by hand); until then it stays hidden",
    "status": "idea",
    "added": "2026-12-03"
   }

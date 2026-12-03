@@ -30,6 +30,7 @@ scripts, the sitemap, a sample of stock pages) and tests concrete things a sessi
   stale-counts    the home page's count of screeners against screeners.js
   seo-basics      an indexed page without a title, a description or a canonical link; two pages with one title
   ga4-missing     an indexed page without the Google Analytics tag
+  owner-address   the owner's personal address written in a public page or script
   sitemap         the sitemap's form, and every page in it present and indexable
   structured-data JSON-LD that does not parse
   console-noise   console.log lines left in the pages' scripts
@@ -362,6 +363,11 @@ def main():
             find('seo-basics', 'problem', 'no canonical link', p)
         if 'G-WVETNMPF8V' not in src[p]:          # 30 Oct 2026: four indexed pages had none, so their visits and sign-ups went uncounted
             find('ga4-missing', 'problem', 'no Google Analytics tag: its visits, sign-ups and payments are not counted', p)
+    # owner-address (3 Dec 2026: auth.js and dashboard.html carried the owner's address for a rule about "Unlimited": both repositories are
+    # public, and nothing personal belongs in a page or script)
+    for f in sorted(glob.glob(os.path.join(WEB, '*.html')) + glob.glob(os.path.join(WEB, '*.js'))):
+        if '@dewit.com.au' in read(f):
+            find('owner-address', 'problem', "the owner's personal address is written in a public file", os.path.basename(f))
     for t, ps in titles.items():
         if len(ps) > 1:
             find('seo-basics', 'problem', f'{len(ps)} pages share the title "{t[:60]}"', ', '.join(ps))

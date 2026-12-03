@@ -149,3 +149,12 @@ Rules:
 - **Could break:** the 17:00 UTC emails missing or empty (look at both functions' logs and the inbox); a new-user email naming nobody on a day with a sign-up.
 - **Undo:** `~/VSCODE/backup/stockiq-usage-report-emailed_before_shortlist_20261203.zip`, `stockiq-daily-user-notification_before_paged_20261203.zip`; the page from git.
 - **Remove after:** 2026-12-17
+
+### 2026-12-03 · Facebook sign-in hidden; a failed trial-status call is not "Trial expired"
+- **Changed:** `login.html` and `signup.html` (Facebook button `display:none`, SDK tag commented out, both marked `FACEBOOK_OFF`); `auth.js` (`data.success !== true` gives
+  "Status unavailable", not "Trial expired"; the owner's address out of it and `dashboard.html`); `site_audit.py` `owner-address`.
+- **Could break:** a real Facebook login no longer reachable (by design until Meta lifts the restriction: idea `fb-login-restore`); a member shown "Status unavailable" (and not
+  allowed an analysis) when the trial function errs, where before they were shown "Trial expired" (look at `check_trial_status` errors in `stockiq-user-trial-manager`'s log).
+- **Undo:** `git revert` the website commit of 3 Dec 2026.
+- **Remove after:** 2026-12-17
+
