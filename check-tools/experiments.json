@@ -766,6 +766,14 @@
    "measure": "the Facebook button works for a real login again (try it once by hand); until then it stays hidden",
    "status": "idea",
    "added": "2026-12-03"
+  },
+  {
+   "id": "lazy-admin-panel",
+   "what": "The dashboard loads admin-panel.js (93 KB, about 22 KB over the wire) for every signed-in visitor, though only the owner's account ever shows it: load it only once the autopilot's function has answered 'admin' for the account",
+   "angle": "speed",
+   "measure": "bytes and requests of a member's dashboard visit before and after (live_practice_check.js TIME=1); the owner's Admin tab still appears; small gain, do it with the next change to admin-panel.js",
+   "status": "idea",
+   "added": "2026-12-03"
   }
  ]
 }
