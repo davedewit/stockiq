@@ -247,6 +247,14 @@ except Exception as e:
 
 # AWS cost and usage day by day: the daily site check's cost part (cost_check.py); its findings are shown with the site check's
 
+# The report function's anonymous gate (Admin #59, 4 Dec 2026): what runs with no account looked like, from its free log
+head('4b. Free analyses with no counted use behind them (the report function\'s gate)')
+try:
+    _r = subprocess.run([sys.executable, os.path.join(HERE, 'anon_gate_report.py'), '3'], capture_output=True, text=True, timeout=120)
+    print(_r.stdout.rstrip() or '  (no output)')
+except Exception as e:
+    print(f'  not read ({type(e).__name__}): python3 check-tools/anon_gate_report.py')
+
 # 5. drift
 head('5. Live against local')
 lam = boto3.client('lambda')

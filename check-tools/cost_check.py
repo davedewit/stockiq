@@ -151,6 +151,17 @@ def run():
     elif now.day >= 7 and on_course > LIMIT * 1.1:
         out.append(('idea', f"StockIQ's running AWS cost is on course for about ${on_course:.2f} this month (${running:.2f} so far), over the owner's ${LIMIT:.2f}"))
 
+    # AWS's own forecast (the budget's free figure, what its "forecast over $1.50" email quotes) against what has really been spent (4 Dec 2026: the
+    # email said $4.17 for a month with $0.09 spent in four days; AWS's forecast is a statistical guess early in the month, so say so here)
+    try:
+        b = boto3.Session(profile_name='default', region_name='us-east-1').client('budgets').describe_budget(AccountId='114366766218', BudgetName='stockiq-monthly')['Budget']
+        fc, sp = float(b['CalculatedSpend'].get('ForecastedSpend', {}).get('Amount', 0)), float(b['CalculatedSpend']['ActualSpend']['Amount'])
+        if fc > HARD and sp / max(days_now := (now.day + now.hour / 24), 1) * 30 < HARD:
+            out.append(('idea', f"AWS's budget forecast is ${fc:.2f} (its email says so), but only ${sp:.2f} has been spent in {days_now:.0f} days, about "
+                                f"${sp / max(days_now, 1) * 30:.2f} for the month at that rate: AWS's forecast is a guess early in a month; watch the spent figure"))
+    except Exception:
+        pass
+
     # 2. the database, table by table
     for t in TABLES:
         for metric, word in (('ConsumedReadCapacityUnits', 'read'), ('ConsumedWriteCapacityUnits', 'write')):
@@ -178,7 +189,8 @@ def run():
     r = daily(cw, 'AWS/Lambda', 'Invocations', [{'Name': 'FunctionName', 'Value': 'stockiq-option-1-1-custom-analysis'}], days=9)
     if r and r[-1] >= 25:
         out.append(('problem' if jumped(r, 25) else 'note', f"the single-stock report ran {r[-1]:,.0f} times yesterday (usual about {statistics.median(r[:-1] or [0]):,.0f}): "
-                    "bots running free analyses? The daily usage email marks bursts; the site-wide ceiling (8 in 10 minutes, 40 a day, stockiq-daily-usage-tracker-anonymous) should hold them"))
+                    "bots running free analyses? On 3 Dec the 304 runs carried no account, a UTC+8 clock and no counted use at the tracker (it counted 1): they call the function's open address, not the page. "
+                    "Since 4 Dec the function logs each such run (python3 check-tools/anon_gate_report.py); experiment anon-gate decides when it refuses them. The cost is about $0: the harm is the shared Yahoo and Finnhub allowances"))
     # 4. CloudFront cache clears: 1,000 paths a month free, then $0.005 a path ("/*" is one). 25 Oct 2026: one path per file in the
     # one-off deploys cost $0.39. Listing and reading clears is free; a clear never changes, so its count is kept (audit/cf_paths.json)
     try:
