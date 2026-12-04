@@ -3,6 +3,11 @@
  "changes": [
   {
    "at": "2026-12-04",
+   "what": "Checked the proposal that report links wait 3 seconds: measured in a browser, they start in about half a second, so nothing was changed; the check now guards it every week",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-04",
    "what": "The cost check now explains AWS's forecast email (a $4.17 forecast against $0.09 spent in four days) and says what the 304 report runs were",
    "found": "owner"
   },
@@ -296,11 +301,6 @@
   {
    "at": "2026-11-01",
    "what": "Practice portfolio: the highest of the three cards is tagged 🏆 Leading, the 'since the start' lines are gone (one line says all three started with $100,000), and cash and holdings sit under the heading",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "A progress score (50 when the account began; a point for each 0.1% a day the account beats the S&P 500, one off for each 0.1% behind) and a 30-second AI summary of the day, at the top of the Admin page; each user gets a short summary of their day on the AI autopilot tab. Written every day after the US close",
    "found": "owner"
   }
  ]

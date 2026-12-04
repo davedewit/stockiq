@@ -293,6 +293,8 @@ if not QUICK:
     note('4. Background run and visitors', 'the usage chip and the sign-up buttons, for every kind of visitor, at four widths', ('ALL PASS' in out or re.search(r'all \d+ checks passed', out)) and 'FAIL' not in out, [l for l in out.splitlines() if 'FAIL' in l][:3] or out.strip().splitlines()[-1:])
     code, out = run(['node', 'pricing_link_check.js'], 300)
     note('4. Background run and visitors', "the home page's \"View Pricing Plans\" lands on the plans, clear of the header", code == 0 and 'FAIL' not in out, out.strip().splitlines()[-2:])
+    code, out = run(['node', 'autorun_check.js'], 120)
+    note('4. Background run and visitors', 'a link that starts a report (from a daily page or the dashboard) starts it within a second of the page opening and asks for it once', code == 0 and 'PASS' in out, out.strip().splitlines()[-2:])
     code, out = run(['node', 'live_practice_check.js'], 300, env={'REAL_USER': OWNER})
     note('4. Background run and visitors', 'your Practice portfolio tab, opened as your account (read-only): it draws, with your holdings', '"shown": true' in out and 'Holding (' in out and 'Error' not in out, out.strip().splitlines()[-3:])
     # the graph's view buttons move nothing (24 Oct 2026, the owner: "when i click your own buys or AI autopilot ... things move alot")

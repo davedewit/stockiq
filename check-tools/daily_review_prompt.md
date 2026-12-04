@@ -50,3 +50,5 @@ Do this, in order (about 30 minutes at most):
 Rules that stand (from the notes, `.kiro/steering/site-overview.md`): describe, do not advise (no buy or sell calls, no "picks");
 fake money only; nothing that costs money; never Cost Explorer; a trading idea is replayed on past prices before it is proposed.
 If there is nothing worth proposing, say so in the report: an empty day is a fair answer, an invented finding is not.
+
+- **A speed or timing claim must be measured, not read from code** (4 Dec 2026: proposal #61 said a report link waits 3 s; `check-tools/autorun_check.js` showed the real run starts at 0.55 s and the 3 s call is ignored). Say "unmeasured" in the proposal, or run a browser check first.
