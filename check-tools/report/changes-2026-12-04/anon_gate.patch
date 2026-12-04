@@ -1,0 +1,82 @@
+@@ -473,6 +473,67 @@
+         _finnhub_failures += 1
+         track_data_source('finnhub', 'call', success=False)
+         return None
++
++# A run with no account must follow a free analysis the visitor's page counted (4 Dec 2026, Admin #59). The page asks the anonymous tracker to count
++# a use before it asks for the report; the tracker keeps one row per address and day (`fp_<sha256 of the address, 16 characters>#<UTC date>`, its
++# `usage_count` and `updated_at`). From 25 Nov bots ran the report 150 to 300 times a day through the function's open address and never visited the
++# tracker (3 Dec: 304 runs, the tracker counted 1), so its site-wide ceiling never saw them. A run with no account is now matched to that row:
++# counted in the last 30 minutes and at most 3 runs a counted use (a run of several symbols is one). Log-only until ANON_GATE_ENFORCE is True:
++# every such run prints one "ANON-GATE <verdict>" line, so that the real visitors' match rate is read before anything is refused.
++ANON_GATE_ENFORCE = False
++ANON_GATE_MINUTES, ANON_GATE_RUNS_PER_USE = 30, 3
++
++def anon_gate(event, body, table=None, now=None):
++    """'skip' (an account, a background run, no source address), 'ok', or a reason a run with no account has no counted use:
++    'no-row', 'stale', 'over', 'error' (a failed read is never a reason to refuse)."""
++    try:
++        if body.get('userId') or body.get('isBackgroundTask'):
++            return 'skip'
++        ip = (event.get('requestContext') or {}).get('http', {}).get('sourceIp') if isinstance(event, dict) else None
++        if not ip:
++            return 'skip'
++        import hashlib
++        from datetime import timezone
++        now = now or datetime.now(timezone.utc)
++        if table is None:
++            import boto3
++            table = boto3.resource('dynamodb', region_name='us-east-1').Table('stockiq-user-tracking')
++        fp = hashlib.sha256(ip.encode()).hexdigest()[:16]
++        days = [now.strftime('%Y-%m-%d')] + ([(now - timedelta(days=1)).strftime('%Y-%m-%d')] if now.hour == 0 and now.minute < ANON_GATE_MINUTES else [])
++        verdict = 'no-row'
++        for day in days:
++            key = {'user_date': f'fp_{fp}#{day}'}
++            item = table.get_item(Key=key).get('Item')
++            if not item or int(item.get('usage_count', 0)) < 1:
++                continue
++            try:
++                age = (now - datetime.fromisoformat(str(item.get('updated_at')))).total_seconds() / 60
++            except Exception:
++                age = 0
++            if age > ANON_GATE_MINUTES:
++                verdict = 'stale'
++                continue
++            runs = int(item.get('runs', 0))
++            if runs >= ANON_GATE_RUNS_PER_USE * int(item['usage_count']):
++                verdict = 'over'
++                continue
++            try:
++                if 'runs' in item:
++                    table.update_item(Key=key, UpdateExpression='SET runs = :n', ConditionExpression='runs = :r',
++                                      ExpressionAttributeValues={':n': runs + 1, ':r': runs})
++                else:
++                    table.update_item(Key=key, UpdateExpression='SET runs = :n', ConditionExpression='attribute_not_exists(runs)',
++                                      ExpressionAttributeValues={':n': 1})
++            except Exception as e:
++                if 'ConditionalCheckFailed' not in str(e):
++                    return 'error'
++                verdict = 'over'
++                continue
++            return 'ok'
++        return verdict
++    except Exception as e:
++        print(f"ANON-GATE not read: {str(e)[:80]}")
++        return 'error'
+ 
+ def lambda_handler(event, context):
+     """Enhanced Custom Stock Analysis with Full Feature Set"""
+@@ -539,6 +600,13 @@
+         timezone_offset = body.get('timezone_offset', None)  # Hours from UTC
+         skip_history_save = body.get('skipHistorySave', False)  # Web UI sets this to prevent duplicates
+         is_background_task = body.get('isBackgroundTask', False)  # Dashboard background task flag
++
++        gate = anon_gate(event, body)
++        if gate != 'skip':
++            print(f"ANON-GATE {gate} tz={timezone_offset} symbols={len(symbols) if isinstance(symbols, list) else 0}")
++            if ANON_GATE_ENFORCE and gate in ('no-row', 'stale', 'over'):
++                return {'statusCode': 429, 'headers': {'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*'},
++                        'body': json.dumps({'error': 'This free analysis was not counted. Reload the page and try again.', 'gate': gate})}
+         
+         # Debug logging to stderr
+         import sys

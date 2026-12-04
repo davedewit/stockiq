@@ -125,5 +125,6 @@ Rules:
   than the function (IPv4 against IPv6, a phone changing address between two requests); an extra read of `stockiq-user-tracking` for each run with no account (about 30 a day). In log-only
   mode nothing can break but the log line.
 - **Undo:** `~/VSCODE/backup/stockiq-option-1-1-custom-analysis_before_anongate_20261204.zip`; or leave it log-only.
+- **The code** is not in git (the function holds the Finnhub key): the change is `check-tools/report/changes-2026-12-04/anon_gate.patch` (applies to the rollback zip's file and rebuilds the live one). A staged copy of the whole function must never be committed: the commit check refused it.
 - **Remove after:** 2026-12-18
 
