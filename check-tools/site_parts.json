@@ -137,11 +137,16 @@
    "id": "screeners-us",
    "part": "US screeners: reports, CSV, labels",
    "where": "analysis.html US markets; screeners.js; the coordinator",
-   "last": "2026-10-17",
+   "last": "2026-12-04",
    "log": [
     {
      "at": "2026-10-17",
      "found": "Summary: the average score and the scored count in plain words; Nikkei size 210 -> 225; lists_check.py built."
+    },
+    {
+     "at": "2026-12-04",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #61: top-10 lines say 'YTD' for a 1-year change (+0.0% under 200 days of prices); report sizes and lists right (877, 1,829 real); summary reads right"
     }
    ]
   },
@@ -616,7 +621,7 @@
    "id": "funnel",
    "part": "From first visit to sign-up and to a paid plan: where visitors come from (GA4, Search Console), what they do, where they leave",
    "where": "GA4, Search Console; index.html, stock pages, analysis.html, signup.html, the plans",
-   "last": "2026-12-02",
+   "last": "2026-12-04",
    "log": [
     {
      "at": "2026-10-30",
@@ -642,6 +647,11 @@
      "at": "2026-12-02",
      "kind": "question",
      "found": "New question: Needs the owner's Search Console Performance export and GA4 sign-up counts; nothing more can be read from here"
+    },
+    {
+     "at": "2026-12-04",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #59: 304 single-stock reports on 3 Dec, past what the free ceiling lets through the page (back door?); #61: daily-page clicks wait 3 s for a free report"
     }
    ]
   },
@@ -706,7 +716,7 @@
    "id": "speed",
    "part": "How fast the main pages and the dashboard tabs load and update",
    "where": "live_practice_check.js TIME=1; page weight in site_audit.py",
-   "last": "2026-11-13",
+   "last": "2026-12-04",
    "log": [
     {
      "at": "2026-10-31",
@@ -722,6 +732,11 @@
      "at": "2026-11-13",
      "kind": "improved",
      "found": "Improved: Russell 2000 daily page 453 KB -> 107 KB: the folded ranking shows the top 250 and lowest 50 of 1,794 and says how many sit between (update_screener_pages.py BIG_LIST); the S&P 500 page (148 KB) and the other 23 are untouched. Left: auth.js blocking in the home page head (defer needs the visitor test), the 187 console.log lines."
+    },
+    {
+     "at": "2026-12-04",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #61: an autorun link fires runAnalysis three times (0.1 s, 0.5 s empty, then 3 s): about 2.5 s wasted on every click from the daily pages; lazy-admin-panel already in the register"
     }
    ]
   },
@@ -729,12 +744,17 @@
    "id": "security",
    "part": "Security and abuse: the open function addresses, the userId the browser sends, scrapers, keys, the public repositories",
    "where": "the Lambda function URLs, auth.js, the anonymous usage tracker, GitHub",
-   "last": "2026-11-22",
+   "last": "2026-12-04",
    "log": [
     {
      "at": "2026-11-22",
      "kind": "fine",
      "found": "Fine as it is: Looked again a day after proposal #35 (the chat's limit keyed on the browser's id): no key or secret in either public repository (searched for OpenAI, Stripe, webhook and AWS key patterns; one false match in news.html), the chat now names its real model; the known weak spots (userId from the browser, the owner's address in auth.js, the webhook signature not yet enforced) are recorded and waiting on #35 and the payments work, nothing new to change today."
+    },
+    {
+     "at": "2026-12-04",
+     "kind": "improved",
+     "found": "Improved: The report function's open address was the back door round the free-analysis ceiling (304 runs on 3 Dec, the tracker counted 1): it now matches each run with no account to a counted use and logs the verdict; refusing them is experiment anon-gate (11 Dec)"
     }
    ]
   },
