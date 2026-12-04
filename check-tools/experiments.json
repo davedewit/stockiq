@@ -774,6 +774,16 @@
    "measure": "bytes and requests of a member's dashboard visit before and after (live_practice_check.js TIME=1); the owner's Admin tab still appears; small gain, do it with the next change to admin-panel.js",
    "status": "idea",
    "added": "2026-12-03"
+  },
+  {
+   "id": "anon-gate",
+   "what": "The single-stock report refuses a run with no account unless the same address had a free analysis counted in the last 30 minutes (log-only first; ANON_GATE_ENFORCE)",
+   "angle": "cost and abuse: stop the bots that call the report's open address (304 runs on 3 Dec, the tracker counted 1)",
+   "measure": "python3 check-tools/anon_gate_report.py: the share of runs with no account that are ok (a counted use behind them): real visitors 95% or more ok, bot runs (tz 8, bursts) not ok; then enforce and watch the daily count of reports and the sign-up path",
+   "status": "running",
+   "added": "2026-12-04",
+   "started": "2026-12-04",
+   "decide": "2026-12-11"
   }
  ]
 }

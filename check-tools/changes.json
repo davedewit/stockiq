@@ -2,6 +2,16 @@
  "about": "What the sessions changed on the site, newest first, in plain words for the owner's Admin page ('What changed lately'). Add with: python3 check-tools/admin.py change \"<what>\". Nothing private: both repositories are public.",
  "changes": [
   {
+   "at": "2026-12-04",
+   "what": "The cost check now explains AWS's forecast email (a $4.17 forecast against $0.09 spent in four days) and says what the 304 report runs were",
+   "found": "owner"
+  },
+  {
+   "at": "2026-12-04",
+   "what": "Free analyses: found that the 304 runs of 3 Dec skipped the page (the counter saw 1); the report now logs every run with no counted free analysis behind it, to refuse them once real visitors are shown to pass",
+   "found": "check"
+  },
+  {
    "at": "2026-12-03",
    "what": "Two live-record worries tested on five years of prices and put to rest: buying in calm markets and buying the top-3 ranked shares are not standing weaknesses (the top 3 actually led ranks 4-10 in 13 of 14 list-halves); nothing changed",
    "found": "session"
@@ -291,17 +301,6 @@
   {
    "at": "2026-11-01",
    "what": "A progress score (50 when the account began; a point for each 0.1% a day the account beats the S&P 500, one off for each 0.1% behind) and a 30-second AI summary of the day, at the top of the Admin page; each user gets a short summary of their day on the AI autopilot tab. Written every day after the US close",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "Privacy policy now says the AI chat's messages go to OpenAI (which may use them to improve its models), and names Stripe and AWS",
-   "found": "session",
-   "link": "https://stockiq.tech/privacy-policy.html"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "Stock news reads the real article on every page: your OpenAI account has free daily tokens (data sharing on), so it costs nothing",
    "found": "owner"
   }
  ]
