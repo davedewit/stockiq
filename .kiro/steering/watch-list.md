@@ -22,49 +22,6 @@ Rules:
 - **Undo:** the zips `~/VSCODE/backup/stockiq-{payment-handler,dashboard}_before_payments_20261112.zip`; the pages from git.
 - **Remove after:** 2026-12-14
 
-### 2026-11-20 · The two coin-history tables are pay-per-request
-- **Changed:** `stockiq-coinspot-predictions` (was 23 read / 2 write units provisioned) and `stockiq-coinspot-prediction-status` (2 / 2) switched to on-demand. Reason: on 18-19 Nov StockIQ's DynamoDB bill rose $0.15 with flat usage while another account in the organisation rose $0.09: the shared free provisioned allowance (25 units for the whole organisation) is gone, so those 25 read units began to bill (about $0.08 a day).
-- **Could break:** the coin top-10 history (orchestrator's 30-minute run) failing on a throttle (it cannot: on demand); the DynamoDB cost not falling by 22 Nov (look at the Admin page's bill and `cost_check.py`).
-- **Undo:** `aws dynamodb update-table --table-name <t> --billing-mode PROVISIONED --provisioned-throughput ReadCapacityUnits=23,WriteCapacityUnits=2` (once a day at most).
-- **Remove after:** 2026-12-04
-
-
-### 2026-11-20 · The news summaries use GPT-5.4 mini (small models: 2.5 million free tokens a day; Luna 250,000)
-- **Changed:** `update_news.py` (two calls) and `update_stock_news.py` (one call) on this Mac: model `gpt-5.4-mini` (same parameters; tested). The chat and the autopilot stay on Luna.
-- **Could break:** more "Rejected (" lines in the daily email (summaries with figures not in the article); a summary that reads worse.
-- **Undo:** put `gpt-5.6-luna` back in those three places.
-- **Remove after:** 2026-12-04
-
-### 2026-11-20 · GPT-6 Luna replaces GPT-5.6 Luna (chat, autopilot's usual model and the buys' choosing)
-- **Changed:** `stockiq-ai-chat` (`CHAT_MODEL`) and `stockiq-ai-trader` (`USUAL_MODEL`, so `CHOOSE_MODELS` is GPT-6 Luna and GPT-5). The comparison of the two restarts; never pool trades from before 20 Nov 14:00 UTC with after. The price in `AI_PRICES` for GPT-6 Luna is a copy of 5.6's (unknown).
-- **Could break:** "AI model gpt-6-luna not used" in the trader's log (check after the 15:10 and 15:40 UTC runs); an empty chat reply (the live chat answered after the deploy); a charge on OpenAI's usage page (Luna's free pool is 250,000 a day).
-- **Undo:** the zips `~/VSCODE/backup/stockiq-{ai-trader,ai-chat}_before_luna6_20261120.zip`.
-- **Remove after:** 2026-12-04
-
-### 2026-11-20 · The autopilot's usual model is GPT-5.4 mini (was GPT-6 Luna the same day)
-- **Changed:** `stockiq-ai-trader` `USUAL_MODEL = 'gpt-5.4-mini'` (small pool: 2.5 million free tokens a day; Luna 250,000). The chat stays on GPT-6 Luna (few tokens). `CHOOSE_MODELS` is now GPT-5.4 mini and GPT-5: a new comparison; never pool with Luna's trades (GPT-5.6 Luna to 20 Nov 14:00 UTC, GPT-6 Luna to the deploy of this entry). AI_PRICES for it is a guess ($0.25/$2.00).
-- **Could break:** "AI model gpt-5.4-mini not used" in the trader's log after the 15:10 UTC run; worse choices (watch `choose-models`, decide 20 Dec); an OpenAI charge.
-- **Undo:** `~/VSCODE/backup/stockiq-ai-trader_before_mini_20261120.zip`.
-- **Remove after:** 2026-12-04
-
-### 2026-11-20 · Every AI job on GPT-5.4 mini (chat, the autopilot's choosing and its daily summary, the news summaries)
-- **Changed:** `stockiq-ai-chat` `CHAT_MODEL`, `stockiq-ai-trader` `CHOOSE_MODELS` (one model, no GPT-5 turns) and `DIGEST_MODEL`; the news scripts were already on it. The owner's rule: one model, 2.5 million free tokens a day; **use `gpt-5.4-mini` for any new AI job unless a test shows it cannot do it**. Experiment `choose-models` removed.
-- **Could break:** the chat's answers thinner or cut (read a few), the daily summary rejected by the figure check (it then shows the facts: `how: 'facts'`), "AI model gpt-5.4-mini not used" in the trader's log, an OpenAI charge.
-- **Undo:** `~/VSCODE/backup/stockiq-{ai-trader,ai-chat}_before_allmini_20261120.zip`.
-- **Remove after:** 2026-12-04
-
-### 2026-11-20 · Three StockIQ tables use the free provisioned units (13 read / 13 write of the organisation's shared 25)
-- **Changed:** `stockiq-ai-trader` 6/6, `stockiq-paper-portfolios` 4/4, `stockiq-user-tracking` 2/2 plus its `ipAddress-index` 1/1 (the owner's other account uses 12/12; all other StockIQ tables, the two coin tables included, are pay-per-request). `cost_check.py` flags more than `POOL_MINE` (13) or any throttled request on the three.
-- **Could break:** the autopilot or the dashboard slowed or failing on a throttle (a 69 KB record write is 69 units: it lives on burst credit): look for "ProvisionedThroughputExceeded" in the trader's and portfolio function's logs and `ReadThrottleEvents` / `WriteThrottleEvents` in CloudWatch; the cost check's throttle line.
-- **Undo (one switch per table per 24 h):** `aws dynamodb update-table --table-name <t> --billing-mode PAY_PER_REQUEST`.
-- **Remove after:** 2026-12-04
-
-### 2026-11-20 · Patient retries on a throttled table (autopilot and portfolio functions)
-- **Changed:** environment `AWS_MAX_ATTEMPTS=20`, `AWS_RETRY_MODE=adaptive` on `stockiq-ai-trader` and `stockiq-paper-portfolio` (the owner: a delay of seconds is fine, a skipped job is not). A throttled DynamoDB call now waits and retries instead of failing; the other functions keep boto3's default of 10 retries.
-- **Could break:** nothing known; a function that always waits long would show as longer run times (the trader has 300 s).
-- **Undo:** remove the two variables (`aws lambda update-function-configuration`, keep the others: the trader also has `OPENAI_API_KEY` and `AI_TRADER_USERS`).
-- **Remove after:** 2026-12-04
-
 ### 2026-11-22 · StockIQ now uses all 25/25 free provisioned units (the owner's other account gave back its 12)
 - **Changed:** `stockiq-ai-trader` 6/6 to 11 read / 15 write, `stockiq-paper-portfolios` 4/4 to 6/6, `stockiq-user-tracking` 2/2 to 7/3 (index stays 1/1): 25 read / 25 write in all. Reason: user-tracking throttled 3 reads at about 17:00 UTC on 20 and 21 Nov; the trader's 69 KB record writes burst. `cost_check.py` `POOL_MINE` is 25.
 - **Could break:** the free pool is organisation-wide: if the owner's other account raises its units again, StockIQ's tables bill (look at the cost check's capacity line and DynamoDB on the Admin bill); throttles at 17:00 UTC returning.
@@ -157,4 +114,16 @@ Rules:
   allowed an analysis) when the trial function errs, where before they were shown "Trial expired" (look at `check_trial_status` errors in `stockiq-user-trial-manager`'s log).
 - **Undo:** `git revert` the website commit of 3 Dec 2026.
 - **Remove after:** 2026-12-17
+
+### 2026-12-04 · The report function logs every run with no account against a counted free analysis (Admin #59, log-only)
+- **Changed:** `stockiq-option-1-1-custom-analysis` (`anon_gate`, `ANON_GATE_ENFORCE = False`): a run with no account (no `userId`, not a background run) is matched to the
+  anonymous tracker's row for its source address (`fp_<sha256 of the address, 16>#<UTC date>`, counted in the last 30 minutes, at most 3 runs a counted use) and prints
+  `ANON-GATE ok|no-row|stale|over|error tz=… symbols=…`; nothing is refused yet. Found because on 3 Dec all 304 runs had no account, a UTC+8 clock and no counted use (the tracker
+  counted 1): bots call the function's open address, skipping the page. New tools: `check-tools/anon_gate_report.py` (free log read; part 4b of `session_start.py`),
+  `check-tools/report/anon_gate_test.py` (18 checks), experiment `anon-gate` (decide 11 Dec).
+- **Could break:** once enforced (a deploy that sets `ANON_GATE_ENFORCE = True`): a real visitor refused with "This free analysis was not counted" because the tracker saw another address
+  than the function (IPv4 against IPv6, a phone changing address between two requests); an extra read of `stockiq-user-tracking` for each run with no account (about 30 a day). In log-only
+  mode nothing can break but the log line.
+- **Undo:** `~/VSCODE/backup/stockiq-option-1-1-custom-analysis_before_anongate_20261204.zip`; or leave it log-only.
+- **Remove after:** 2026-12-18
 
