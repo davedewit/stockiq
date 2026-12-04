@@ -3829,6 +3829,7 @@ more finished trades than there are, and would chase noise before then.
 - **A Lambda function's address speaks HTTP/1.1, so a browser sends it only six requests at a time** (23 Oct 2026: 60 single
   price calls took 15 seconds). A page that needs many answers from one function should ask for them in a few requests
   (the price function's `?symbols=`), never one request each.
+- **A staged copy of `stockiq-option-1-1-custom-analysis` (the report function) must never be committed** (4 Dec 2026): it holds the Finnhub key and both repositories are public. The commit check refused it ("Sensitive Information Leakage"), rightly. Commit the change as a patch against the rollback zip's file (`check-tools/report/changes-2026-12-04/anon_gate.patch` is the model), then delete the `pending-` folder. Before committing any staged function, `grep -n -i "api_key\|token" <file>`.
 - **Lambda code is not in git** (`lambda-sync/` is a gitignored mirror; the one exception since 11 Oct 2026 is the
   share-screener workers' code, which lives in `stockiq/workers/`). The only history of a
   Lambda is whatever zip you keep before changing it.
