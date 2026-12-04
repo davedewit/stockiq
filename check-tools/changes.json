@@ -3,6 +3,11 @@
  "changes": [
   {
    "at": "2026-12-04",
+   "what": "The autopilot tab now says when \"The 30 days before\" leaves out the oldest finished trades (29 today), which had made the last month look as bad as the one before it",
+   "found": "check"
+  },
+  {
+   "at": "2026-12-04",
    "what": "Checked the proposal that report links wait 3 seconds: measured in a browser, they start in about half a second, so nothing was changed; the check now guards it every week",
    "found": "session"
   },
@@ -296,11 +301,6 @@
   {
    "at": "2026-11-01",
    "what": "The AI model that chooses the autopilot's buys now takes turns: GPT-4o-mini and GPT-5, 50/50, each buy remembering which, inside the free daily tokens; compared after 30 finished trades each (experiment choose-models)",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "Practice portfolio: the highest of the three cards is tagged 🏆 Leading, the 'since the start' lines are gone (one line says all three started with $100,000), and cash and holdings sit under the heading",
    "found": "owner"
   }
  ]

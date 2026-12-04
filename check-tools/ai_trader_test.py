@@ -735,6 +735,9 @@ f_out = m.remember_buy(st, {'id': 'h2', 'boughtAt': m.iso(t0)}, {'symbol': 'B', 
 check('and the extra buys are the group that is compared with the usual ones', f_in['v'] == 'old' and f_out['v'] == 'new' and f_out['x'] == 7, (f_in, f_out))
 month = m.month_figures([{'usd': 100.0, 'sold': m.iso(t0 - dt.timedelta(days=3))}, {'usd': -40.0, 'sold': m.iso(t0 - dt.timedelta(days=10))}, {'usd': 25.0, 'sold': m.iso(t0 - dt.timedelta(days=45))}, {'sold': m.iso(t0)}], 10000.0, t0)
 check('the last 30 days and the 30 before, in dollars and as a share of the budget', month == {'last30': {'n': 2, 'up': 1, 'usd': 60.0, 'pct': 0.6, 'afterCosts': 59.94}, 'before30': {'n': 1, 'up': 1, 'usd': 25.0, 'pct': 0.25, 'afterCosts': 24.98}}, month)
+_h = [{'usd': 100.0, 'sold': m.iso(t0 - dt.timedelta(days=3))}, {'usd': 25.0, 'sold': m.iso(t0 - dt.timedelta(days=45))}]
+check('trades no longer kept are counted when the oldest one kept is inside the two windows (Admin #60)', m.month_figures(_h, 10000.0, t0, 28).get('leftOut') == 28)
+check('and nothing is said when none was dropped, or when the oldest one kept is older than the two windows', 'leftOut' not in m.month_figures(_h, 10000.0, t0, 0) and 'leftOut' not in m.month_figures(_h + [{'usd': 1.0, 'sold': m.iso(t0 - dt.timedelta(days=80))}], 10000.0, t0, 28))
 PRICES.clear(); SNAP['3-100'] = rows(); SNAP['7-1'] = rows('crypto', '7-1'); D.t.clear()
 
 # scheduled event end to end (with the stand-ins patched in)
