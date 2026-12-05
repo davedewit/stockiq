@@ -235,6 +235,12 @@ warns about; one change at a time, measured, with its experiment entry.
   (it counted 1), so they called the report function's open address and skipped the page and its site-wide ceiling. **Built: the function matches each run with no account to a counted free analysis of the same
   address and logs the verdict (log-only, live 08:30 UTC; `ANON_GATE_ENFORCE`); read `python3 check-tools/anon_gate_report.py` (part 4b of the opening check) and decide enforcement by 11 Dec (experiment `anon-gate`;
   watch-list entry).** Seven expired watch-list entries removed (nothing broke: no throttles, no "model not used"). Still open: #42 stage 2 (with #60), #61 (the analysis link that fires three times).
+- **5 Dec 2026 (short; the owner: "make sure these don't happen if they drive up cost", from the daily email's "report ran 119 times"):** measured: a no-account run costs about
+  $0.0000078 at full price (3.5 s at 128 MB for the report plus 0.07 s for the chart function, 2 requests), and **saves nothing** (the bots run the page's own script, which sets
+  `skipHistorySave`; the history table holds 2 rows), so 119 runs = about 3 cents a month and nothing inside the free allowance; it would take about 430 runs a day to reach 10 cents. The harm
+  is the shared Yahoo and Finnhub allowances, not dollars; AWS's budget emails at $1 and $1.50 as the backstop. `cost_check.py` now says the dollars and calls the owner in only from
+  10 cents a month. **The gate has too little real traffic to judge (4 real anonymous visitors counted on 4 Dec, 1 "ok" run, the only non-UTC+8 runs were the owner's own tests): its
+  rule of 10+ "ok" runs in 3 days will not be met by traffic alone, so on 11 Dec decide on that fact: refuse only runs that are unmatched AND from tz 8 (78 of 80 on 4 Dec), or wait.**
 - **Decided 2 Dec:** `patient-shares` removed (no difference: -1.28% both ways; PATIENT off), `stop-watch` kept, `company-figures`, `digest-and-score`,
   `portfolio-top-nov` kept, `sector-early-stop` checked (stay), `review-skip-session` dropped; `market-panel-pages` and `signup-simpler` extended to
   16 Dec **for the owner's GA4 figures**; new: `hero-start-free` (decide 30 Dec), ideas `no-rebuy-after-stop`, `duplicate-trial-guard`.

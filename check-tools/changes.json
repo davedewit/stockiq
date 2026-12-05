@@ -2,6 +2,11 @@
  "about": "What the sessions changed on the site, newest first, in plain words for the owner's Admin page ('What changed lately'). Add with: python3 check-tools/admin.py change \"<what>\". Nothing private: both repositories are public.",
  "changes": [
   {
+   "at": "2026-12-05",
+   "what": "The daily cost check now puts a dollar figure on a day of extra free analyses (119 runs = about 3 cents a month at full price, nothing inside the free allowance) and only calls you in when it would reach 10 cents a month (about 430 runs a day)",
+   "found": "owner"
+  },
+  {
    "at": "2026-12-04",
    "what": "The autopilot tab now says when \"The 30 days before\" leaves out the oldest finished trades (29 today), which had made the last month look as bad as the one before it",
    "found": "check"
@@ -296,11 +301,6 @@
   {
    "at": "2026-11-01",
    "what": "Autopilot tab: the market-risk gauge now says what made its reading without a click (today: 1 of 4, the S&P 500 below its 50-day average; the VIX at 19.4, close to 20)",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The AI model that chooses the autopilot's buys now takes turns: GPT-4o-mini and GPT-5, 50/50, each buy remembering which, inside the free daily tokens; compared after 30 finished trades each (experiment choose-models)",
    "found": "owner"
   }
  ]

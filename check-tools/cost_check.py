@@ -188,9 +188,29 @@ def run():
     # 166 and 179 anonymous analyses a day on 26-27 Nov against 1 to 13). The single-stock report runs a day, from CloudWatch (free).
     r = daily(cw, 'AWS/Lambda', 'Invocations', [{'Name': 'FunctionName', 'Value': 'stockiq-option-1-1-custom-analysis'}], days=9)
     if r and r[-1] >= 25:
-        out.append(('problem' if jumped(r, 25) else 'note', f"the single-stock report ran {r[-1]:,.0f} times yesterday (usual about {statistics.median(r[:-1] or [0]):,.0f}): "
-                    "bots running free analyses? On 3 Dec the 304 runs carried no account, a UTC+8 clock and no counted use at the tracker (it counted 1): they call the function's open address, not the page. "
-                    "Since 4 Dec the function logs each such run (python3 check-tools/anon_gate_report.py); experiment anon-gate decides when it refuses them. The cost is about $0: the harm is the shared Yahoo and Finnhub allowances"))
+        # What a run costs, worked out from yesterday's real figures (5 Dec 2026, the owner: "make sure these don't happen if they drive up cost"):
+        # compute (the report function plus the chart function it calls, memory x seconds) and two requests, at the full price with no free
+        # allowance counted, so the figure is the most it could add. A run with no account saves nothing (the page sets skipHistorySave; the
+        # history table held 2 rows on 5 Dec), so Lambda is the whole of it. Only from this figure does it call the owner in.
+        per_run, usual = 0.0000078, statistics.median(r[:-1] or [0])           # about 0.44 GB-s: 3.5 s at 128 MB + the chart, and 2 requests
+        try:
+            lam = boto3.Session(profile_name='default', region_name='us-east-1').client('lambda')
+            gbs = 0.0
+            for fn in ('stockiq-option-1-1-custom-analysis', 'stockiq-chart-generator'):
+                mem = lam.get_function_configuration(FunctionName=fn)['MemorySize'] / 1024
+                d = daily(cw, 'AWS/Lambda', 'Duration', [{'Name': 'FunctionName', 'Value': fn}], days=1)
+                gbs += (d[-1] / 1000 * mem) if d else 0
+            per_run = gbs / r[-1] * 0.0000166667 + 2 * 0.0000002
+        except Exception:
+            pass
+        month = r[-1] * 30 * per_run
+        extra = max(r[-1] - usual, 0) * 30 * per_run
+        level = 'problem' if month >= TABLE_FLOOR else ('idea' if jumped(r, 25) else None)
+        if level:
+            out.append((level, f"the single-stock report ran {r[-1]:,.0f} times yesterday (usual about {usual:,.0f}): at this rate about ${month:.2f} a month at the full "
+                        f"price (about ${extra:.2f} of it above the usual), and inside Lambda's free allowance it costs nothing; it becomes a cost problem at about "
+                        f"{TABLE_FLOOR / per_run / 30:,.0f} runs a day. Most of the extra runs are bots calling the function's open address, not the page "
+                        "(python3 check-tools/anon_gate_report.py; experiment anon-gate decides when it refuses them): the real harm is the shared Yahoo and Finnhub allowances"))
     # 4. CloudFront cache clears: 1,000 paths a month free, then $0.005 a path ("/*" is one). 25 Oct 2026: one path per file in the
     # one-off deploys cost $0.39. Listing and reading clears is free; a clear never changes, so its count is kept (audit/cf_paths.json)
     try:
