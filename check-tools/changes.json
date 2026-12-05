@@ -3,6 +3,11 @@
  "changes": [
   {
    "at": "2026-12-05",
+   "what": "The check on the free-analysis bots now prints the figures for a narrow rule (refuse only unmatched runs from a UTC+8 clock), because the first rule needed more real visitors than the site has; 11 Dec is now a read of that, not a guess",
+   "found": "session"
+  },
+  {
+   "at": "2026-12-05",
    "what": "The daily cost check now puts a dollar figure on a day of extra free analyses (119 runs = about 3 cents a month at full price, nothing inside the free allowance) and only calls you in when it would reach 10 cents a month (about 430 runs a day)",
    "found": "owner"
   },
@@ -297,11 +302,6 @@
    "at": "2026-11-01",
    "what": "The sector funds' AI calls are now judged against the S&P 500 over the same days (all 28 had been measured against one old price): 8 right of 14, not 6",
    "found": "check"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "Autopilot tab: the market-risk gauge now says what made its reading without a click (today: 1 of 4, the S&P 500 below its 50-day average; the VIX at 19.4, close to 20)",
-   "found": "owner"
   }
  ]
 }
