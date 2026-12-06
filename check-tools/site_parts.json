@@ -154,11 +154,16 @@
    "id": "screeners-europe",
    "part": "Europe screeners",
    "where": "analysis.html Europe markets",
-   "last": "2026-10-17",
+   "last": "2026-12-05",
    "log": [
     {
      "at": "2026-10-17",
      "found": "Summary: the average score and the scored count in plain words; Nikkei size 210 -> 225; lists_check.py built."
+    },
+    {
+     "at": "2026-12-05",
+     "kind": "fine",
+     "found": "Fine as it is: Nine Europe daily pages read right; the AEX page says honestly that 1 of 30 shares returned no prices; the autopilot's Europe hours sit inside both summer and winter sessions; not a profit part"
     }
    ]
   },
@@ -409,11 +414,16 @@
    "id": "ap-buying",
    "part": "Autopilot engine: what it buys (shortlist, the AI choice, headlines)",
    "where": "stockiq-ai-trader shortlist, choose",
-   "last": "2026-10-23",
+   "last": "2026-12-05",
    "log": [
     {
      "at": "2026-10-23",
      "found": "Deep dive on the live record and five years of prices: buys below rank 10 trail (no change needed with 22 screeners ticked); RSI under 50 not worse (no change); a trial now tests whether the AI model's choice beats the top by rank (rank-pick)"
+    },
+    {
+     "at": "2026-12-05",
+     "kind": "question",
+     "found": "New question: Questions 64 (gauge) and 65 (buys within 24 h of an announcement, -3.55%, 69 trades) already hold their replays; the high-gauge buys (+4.0%, 33) are one market episode, not 33 cases"
     }
    ]
   },
@@ -421,11 +431,16 @@
    "id": "ap-selling",
    "part": "Autopilot engine: how it sells (limits, stops, time, trials)",
    "where": "stockiq-ai-trader review_sells",
-   "last": "2026-10-19",
+   "last": "2026-12-05",
    "log": [
     {
      "at": "2026-10-19",
      "found": "Rules work as documented; the weak spot is the stop acting only at check-ins (8 of 54 gave back a 2%+ gain): proposal #6"
+    },
+    {
+     "at": "2026-12-05",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #63: the loss limit is not watched between check-ins; 42 limit sales averaged -14.1% against -10% (about $3,200 of overshoot)"
     }
    ]
   },
