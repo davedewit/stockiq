@@ -5,7 +5,7 @@
    "id": "home-hero",
    "part": "Home page: the top, its four numbers, the two buttons",
    "where": "index.html, top; symbol-news.js (the search boxes' latest news)",
-   "last": "2026-12-02",
+   "last": "2026-12-07",
    "log": [
     {
      "at": "2026-10-23",
@@ -25,6 +25,11 @@
      "at": "2026-12-02",
      "kind": "improved",
      "found": "Improved: No way to sign up on the first screen (#41): signed-out visitors get 'Start free for 3 days' first; experiment hero-start-free decides it on GA4 sign-ups"
+    },
+    {
+     "at": "2026-12-07",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #65: home and daily pages sell the five-year trend-score study; live forward record shows no edge, so the claim needs the live figure beside it. Hero numbers (33 screeners, 540 coins, 1,700+) check out"
     }
    ]
   },
@@ -44,7 +49,7 @@
    "id": "home-pricing",
    "part": "Home page: pricing and the plans",
    "where": "index.html #pricing",
-   "last": "2026-12-02",
+   "last": "2026-12-07",
    "log": [
     {
      "at": "2026-10-30",
@@ -70,6 +75,11 @@
      "at": "2026-12-02",
      "kind": "question",
      "found": "New question: Does the pricing section show the trial's autopilot inclusion above the plan cards? Needs GA4 sign-up counts to judge"
+    },
+    {
+     "at": "2026-12-07",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #65: pricing wording is accurate (trial includes autopilot, three quotas differ only by daily analyses); nothing to change before the owner's GA4 sign-up figures on 16 Dec"
     }
    ]
   },
@@ -171,11 +181,16 @@
    "id": "screeners-apac",
    "part": "Asia-Pacific screeners",
    "where": "analysis.html Asia-Pacific markets",
-   "last": "2026-10-17",
+   "last": "2026-12-07",
    "log": [
     {
      "at": "2026-10-17",
      "found": "Summary: the average score and the scored count in plain words; Nikkei size 210 -> 225; lists_check.py built."
+    },
+    {
+     "at": "2026-12-07",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #66: the CSI 300 page says CSV of all 300 beside 298 ranked (nominal size printed); page dated by the run day while Asian prices are the previous session's"
     }
    ]
   },
@@ -183,11 +198,16 @@
    "id": "screeners-americas",
    "part": "Americas screeners (Canada, Brazil, Mexico)",
    "where": "analysis.html Americas markets",
-   "last": "2026-10-17",
+   "last": "2026-12-08",
    "log": [
     {
      "at": "2026-10-17",
      "found": "Summary: the average score and the scored count in plain words; Nikkei size 210 -> 225; lists_check.py built."
+    },
+    {
+     "at": "2026-12-08",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #67: TSX 60, Bovespa, IPC lists, buttons, run links and trading-day clocks agree; their only fault is the shared daily-page one (Monday counted as a re-run)"
     }
    ]
   },
@@ -448,11 +468,16 @@
    "id": "ap-learning",
    "part": "Autopilot engine: shared learning, trials, notes, emails",
    "where": "stockiq-ai-trader think, review_tuning",
-   "last": "2026-10-23",
+   "last": "2026-12-08",
    "log": [
     {
      "at": "2026-10-23",
      "found": "pools old-score and trend-score trades; notes from groups under 30 and self-contradicting; rank-pick buys labelled chosen by AI; resting rule untested (proposal #8)"
+    },
+    {
+     "at": "2026-12-08",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #68: the shared notes tell the model >50% above the 52-week low lost -2.9% (184) vs +1.5% (40), against the trend score's main term; test before deciding trend-score"
     }
    ]
   },
@@ -870,7 +895,7 @@
    "id": "screener-pages",
    "part": "Daily public screener pages: each market's top 10 by trend, the hub (for visitors from search)",
    "where": "screener-*.html, screeners-today.html; update_screener_pages.py (daily deploy); the link in index.html #features",
-   "last": "2026-12-02",
+   "last": "2026-12-08",
    "log": [
     {
      "at": "2026-10-24",
@@ -885,6 +910,11 @@
      "at": "2026-12-02",
      "kind": "improved",
      "found": "Improved: Weekends counted Friday twice (#36: a market's trading day on its own clock), the hub said shares had risen over the year (#48) and called part-day prices the latest close (#55), the home page's Coming up listed announcements already out (#43); the site check now fails both claims"
+    },
+    {
+     "at": "2026-12-08",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #67: same_session counts a run on the same UTC date as the same session though the market's trading day moved on (Monday 7 Dec lost; Dow 'new: PG' untrue; hub compares with Thu/Wed)"
     }
    ]
   },
