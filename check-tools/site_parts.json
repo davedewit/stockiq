@@ -325,11 +325,16 @@
    "id": "pp-top",
    "part": "Practice portfolio: the three figures, the line under them, the breakdown",
    "where": "practice-portfolio.js",
-   "last": "2026-10-17",
+   "last": "2026-12-09",
    "log": [
     {
      "at": "2026-10-17",
      "found": "Gap to the S&P 500 fund in percent too (it is the difference between the two returns)"
+    },
+    {
+     "at": "2026-12-09",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #69: the Same markets, no AI card, its line, the gold line and the Admin split count only the latest 200 sales; about 150 older ones are treated as level with their markets"
     }
    ]
   },
@@ -661,7 +666,7 @@
    "id": "funnel",
    "part": "From first visit to sign-up and to a paid plan: where visitors come from (GA4, Search Console), what they do, where they leave",
    "where": "GA4, Search Console; index.html, stock pages, analysis.html, signup.html, the plans",
-   "last": "2026-12-04",
+   "last": "2026-12-09",
    "log": [
     {
      "at": "2026-10-30",
@@ -692,6 +697,11 @@
      "at": "2026-12-04",
      "kind": "proposed",
      "found": "Proposed on the Admin page: #59: 304 single-stock reports on 3 Dec, past what the free ceiling lets through the page (back door?); #61: daily-page clicks wait 3 s for a free report"
+    },
+    {
+     "at": "2026-12-09",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #71: the sign-up page calls the $100,000 practice portfolio Free for 3 days; it is free for good (FAQ, About, pricing say so)"
     }
    ]
   },
