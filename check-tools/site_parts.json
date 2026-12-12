@@ -354,11 +354,16 @@
    "id": "pp-holdings",
    "part": "Practice portfolio: holdings table, plans, sold list, the buy row",
    "where": "practice-portfolio.js",
-   "last": "2026-10-17",
+   "last": "2026-12-11",
    "log": [
     {
      "at": "2026-10-17",
      "found": "Latest 10 holdings with Show all"
+    },
+    {
+     "at": "2026-12-11",
+     "kind": "fine",
+     "found": "Fine as it is: holding counts agree (41 = 37 + 3 + 1); the known faults (#42, #69, the sold list's 200-sale limit) are already open; the signed-in rows and phone layout could not be opened in this unattended run"
     }
    ]
   },
@@ -531,12 +536,17 @@
    "id": "stock-pages",
    "part": "Stock pages: snapshot, news, people also watch, SEO",
    "where": "stocks/*.html; generate-stock-pages.py; stock-prices.js, timezone-converter.js",
-   "last": "2026-10-24",
+   "last": "2026-12-11",
    "log": [
     {
      "at": "2026-10-24",
      "kind": "improved",
      "found": "Improved: The template's Screeners menu links the daily market pages (Today's top 10s), live at the next regeneration (13c); the daily pages link every indexed stock page they rank, so Google reaches stock pages from 25 pages updated daily"
+    },
+    {
+     "at": "2026-12-11",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #72: stock pages show no daily fact and link to the screener pages only by menu; AES and TECH say 'Updated daily' on 1 Dec data"
     }
    ]
   },
@@ -825,7 +835,7 @@
    "id": "ap-themes",
    "part": "Autopilot: the sector funds (the themes part) and the AI read of the headlines",
    "where": "practice-autopilot.js themesHtml; stockiq-ai-trader run_themes",
-   "last": "2026-12-03",
+   "last": "2026-12-11",
    "log": [
     {
      "at": "2026-10-31",
@@ -846,6 +856,11 @@
      "at": "2026-12-03",
      "kind": "proposed",
      "found": "Proposed on the Admin page: #57: the sector funds' 20% belongs in the core-sleeve replay (funds -12.0% against the fund's -3.7%); AI calls 39 of 82 right, question 68 already decides at 100"
+    },
+    {
+     "at": "2026-12-11",
+     "kind": "proposed",
+     "found": "Proposed on the Admin page: #73: the funds are -17% on cost; replay a per-fund 200-day filter before the 14 Dec change; #74: account estimate takes the funds at cost"
     }
    ]
   },
