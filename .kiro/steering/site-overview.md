@@ -94,8 +94,8 @@ passed** (`--if-due`, end of `deploy-to-s3.sh`, log `~/stockiq-weekly-check.log`
 7+ days old a finding. **A session acts on every failure first, then reads a dashboard tab in full (`clarity_check.py --keep`) and
 tells the owner in plain words what was checked and what was fixed. When a fault is found by hand, add a check for it here.**
 **When only a part failed, re-check that part, not everything:** `python3 check-tools/weekly_check.py --recheck` re-runs the failed
-phone checks alone and updates the result and the Admin page (24 Oct 2026, the owner: a full re-run the same day was "zero point").
-**Never run two browser checks at once**: they share ports and fail each other (two false failures on 24 Oct 2026). **When a session fixes a failed daily update by hand** (as on 24 Oct 2026, the crash on "Too many open files"), it says so with
+supported checks alone and updates the result and the Admin page (24 Oct 2026, the owner: a full re-run the same day was "zero point"). Optionally pass fragments of failed check names to recheck only those.
+**Run fixed-port browser checks one at a time**: they can share ports and fail each other (two false failures on 24 Oct 2026). The visitor-bar test allocates its own local and Chrome debugging ports. **When a session fixes a failed daily update by hand** (as on 24 Oct 2026, the crash on "Too many open files"), it says so with
 `python3 check-tools/weekly_check.py --ack-daily "<what was done>"`, tied to that log, and re-runs the full check; otherwise the Admin page's
 "Do you need to check in?" stays red until the next daily run (the owner asked why it said so). The script is the floor; the daily Claude review and the sessions are the eyes. **"🤖 Do you need to check in?"** heads the Admin page
 (`needMeHtml`; the owner: "then i can go there on my phone see if you need me"): **Yes, please check in** (red: a failed check-in,
@@ -217,7 +217,8 @@ about what the "Still never" list keeps for him (real money, costs above the rul
 settings while he is on the page). Do not change one idea after another on thin evidence either: that is the "mixed ideas" he
 warns about; one change at a time, measured, with its experiment entry.
 
-**WHERE THINGS STAND (rewrite this block at the end of every session; last: 4 Dec 2026, a short session on the AWS budget email and the report back door; the next weekly one is about 9 Dec)**
+**WHERE THINGS STAND (rewrite this block at the end of every session; last: 22 Dec 2026, review and repairs)**
+- **22 Dec 2026 review:** the account was $88,706 (-11.29%) against $93,301 in an S&P 500 fund, $4,595 behind. The last 20 days: 87 finished trades +$33, +0.13% average (SE 0.84); all 406 trades -$9,080, -0.94% average (SE 0.38). Loss-limit sales: 46, -$12,018. Month 2 missed, and month 3 is behind as well. AWS StockIQ's own running cost $0.22 this month; no errors in the seven key functions in 48h. The review is `check-tools/reviews/review-2026-12-22.txt`. The overnight gap-wait trial was ended after 37 cases (-0.13% from waiting, SE 1.91); ordinary loss limits apply at check-in. Retain the rank-pick trial with fresh GPT-6 Luna buys; 126 earlier AI choices averaged -1.45%, 132 rank choices -1.05%, neither demonstrates an edge over the other. Fixed fund valuation in Admin estimates and Luna pricing/model group; sign-up's free portfolio and trial wording, expired stock snapshots and public index (942), the screener hub comparison, and trading-date comparison in the generator. Site changes and trader and chat Lambdas deployed and verified. Chat guidance now names the actual GPT-6 Luna model. Subjective chance of beating SPY after a year remains 4%. Meta review submitted.
 - **The stance (the owner, 30 Oct 2026):** "we are just going to give this a shot ... with future AI updates over the next 6 or so months we will
   continue to find improvements - more profit". Profit first; one tested change at a time; each newer AI model looks again at what failed; a plain
   verdict at month 3 (12 Jan 2027). Visitors and sign-ups stay the priority for the site itself.
@@ -230,6 +231,7 @@ warns about; one change at a time, measured, with its experiment entry.
   The sector funds -11.3% against the fund's -3.7% since 19 Oct: inside the 8-point line, so they stay to the year. Claude's forecast **4%** (was 5%).
 - **3 Dec 2026 (short session, the owner's question about the chat's cost and the usage email):** the account was $4,711 behind the S&P 500 fund (it was $5,152 on 2 Dec); month 2 (12 Dec) will be missed. Done: the daily usage email shows bots as one line a kind; the new-user email's scan paged (it saw only the table's first 1 MB); the research-tools page fits a phone (it was never in `phone_check.js`'s list: nine pages added); the chat's cost notes corrected (a dashboard question is about 5,300 tokens, $0.0011, free pool). The trader's table write spike of 2 Dec (11,000 units in two hours while deploying) is explained (`FIXED_UNTIL`). **Still open: #42 stage 2** (waits for the weekly session: it changes how the live record is stored), and the weekly session's own list. The ceiling holds: 2 free analyses on 2 Dec, none yet on 3 Dec.
 - **3 Dec 2026 (second short session, "do some work"):** Facebook sign-in hidden on log-in and sign-up (Meta restricted the app; the daily review wrongly said sign-up had already dropped it); a failed trial-status call no longer reads "Trial expired" (a paying member could be told to upgrade); the owner's address out of `auth.js` and `dashboard.html` (`site_audit` `owner-address`); **core-in-the-fund replay (#57, `check-tools/core_sleeve_replay.js`, `replay/results-core-sleeve-2026-12-03.txt`): the whole gap to the fund (-$4,829) was made in the first 18 days (12 Oct to 4 Nov); in the last 19 the account is $721 ahead of it, and a core would have cut that lead: it fails its two-halves test, so nothing is built; re-read on 12 Jan.** Still open: #42 stage 2.
+- **22 Dec 2026:** restored the Facebook Login SDK and buttons on `login.html` and `signup.html` for Meta's review; Graph API version is now `v26.0` (v18 expired in Jan 2026). The only requested permission is `public_profile` (name and Facebook ID). Live at `stockiq.tech`; the Meta test user was created and the 7.a response successfully submitted at 16:34 UTC (In review).
 - **4 Dec 2026 (short session, the owner's AWS budget email and the daily email's warning):** the budget email ("forecast $4.17 over $1.50") was AWS's early-month guess: $0.09 was spent in four days
   (about $0.65 for the month); `cost_check.py` now says so when it happens. The warning (304 report runs on 3 Dec) was a **back door**: all 304 had no account, a UTC+8 clock and no counted use at the tracker
   (it counted 1), so they called the report function's open address and skipped the page and its site-wide ceiling. **Built: the function matches each run with no account to a counted free analysis of the same
@@ -333,7 +335,7 @@ Browser ──> Lambda function URLs directly (no API Gateway; 1,056 functions, 
               ├─ index/dashboard/sidebar: market data, gainers/losers/trending, email capture
               └─ auth.js: usage/trial trackers
 Browser ──> Cognito (user pool us-east-1_P4lqPzrlY, tokens in localStorage), Google/Facebook login, Stripe
-Lambdas ──> Yahoo Finance + Finnhub (data), OpenAI gpt-5.6-luna (AI chat), DynamoDB, S3
+Lambdas ──> Yahoo Finance + Finnhub (data), OpenAI gpt-6-luna (AI chat), DynamoDB, S3
 ```
 
 - S3 versioning is **Suspended**: an overwrite cannot be rolled back from S3. Rollback comes
@@ -2110,7 +2112,7 @@ summary of everything going on "i can read in 30 seconds", for him on the Admin 
 - **The summaries** (`write_digests`, the first scheduled run after 21:10 UTC, `DIGEST_AFTER`, once a day): the owner's from
   `owner_facts` (the score and its drivers, the account against the fund, the month's goal, the autopilot's day, trials decided and
   due, the day's changes from `admin.py change`, the site check, the full check, the daily update, decisions waiting, failed check-ins),
-  on GPT-5 (`DIGEST_MODEL`, counted in the free tokens); each account's from `user_facts` on GPT-5.6 Luna, kept in `state.digest`, sent
+  on GPT-5 (`DIGEST_MODEL`, counted in the free tokens); each account's from `user_facts` on GPT-6 Luna, kept in `state.digest`, sent
   by `public()` for 3 days. `summarise_facts`: 3 to 5 lines marked 📈 ✅ ⚠️ 🔬 👉; **every number must be in the facts and no advice
   words** (`DIGEST_WORDS`), one retry, otherwise the facts themselves are shown (`how: 'facts'`, and the page says so). Being behind the
   fund goes under ⚠️, no softening words. The facts come only from records: keep `admin.py change` lines true (a superseded change
@@ -2207,7 +2209,7 @@ Built on 11 Oct 2026 in several rounds; this is the state it ended in. The story
 | Screener data | `stockiq-screener-coordinator` | Called with no `userId`, so nothing is saved to anyone's history |
 | Prices | `stockiq-price-proxy` | Also exchange rates (`AUDUSD=X`, `USDJPY=X`) and the S&P 500 fund (`SPY`) |
 | Headlines | Google News RSS (coins), Yahoo Finance RSS (shares) | Fetched by the Lambda; the AI model has no internet |
-| AI model | OpenAI `gpt-5.6-luna` (`USUAL_MODEL`, since 14 Nov 2026: OpenAI retires GPT-4o mini on 14 Jan 2027; Luna takes no temperature, counts thinking in `max_completion_tokens`, `reasoning_effort` none or low; $0.20 in / $1.20 out per million tokens), JSON replies. **The buys are chosen by `CHOOSE_MODELS` in turn by share (since 1 Nov 2026: 50/50, GPT-4o mini then, Luna and GPT-5 from 14 Nov: a new comparison, never pooled with the old; each buy tagged `mdl`)**, inside the account's free daily tokens (OpenAI's complimentary tokens for data sharing: about 250,000 a day for larger models, 2.5 million for small; `FREE_DAILY` is this function's part, counted in `_aiuse`). `gpt-4o` for the holdings review (off since 17 Oct) | Uses: choose buys, the sector funds' daily read, notes. `aws lambda invoke … --payload '{"model_test": true}'` asks each one question and says which answered |
+| AI model | OpenAI `gpt-6-luna` (`USUAL_MODEL`, since 22 Dec 2026; Luna takes no temperature, counts thinking in `max_completion_tokens`, `reasoning_effort` none or low; $0.10 in / $0.50 out per million tokens before credits), JSON replies. **`CHOOSE_MODELS` currently contains only GPT-6 Luna; preserve prior model tags and compare fresh buys from 22 Dec separately. The rank-pick trial continues.**, inside the account's free daily tokens (OpenAI's complimentary tokens for data sharing: about 250,000 a day for larger models, 2.5 million for small; `FREE_DAILY` is this function's part, counted in `_aiuse`). `gpt-4o` for the holdings review (off since 17 Oct) | Uses: choose buys, the sector funds' daily read, notes. `aws lambda invoke … --payload '{"model_test": true}'` asks each one question and says which answered |
 | Email | SES, from `autopilot@stockiq.tech` to the account's own address | The role has SES access; the owner's address is a verified identity (SES is still in sandbox) |
 
 The Function URLs are written into the scripts. As everywhere on this site the `userId` is whatever the browser
@@ -3009,7 +3011,7 @@ unless you need me to make a big decision. i'd prefer it all run without me". Bu
   an event `practice-portfolio:figures` at each redraw), and until it has its prices the Admin page shows the function's
   figure marked "an estimate until the prices are in". The function's `account_value(portfolio, record, quote)` values each
   holding at its latest price when given a price lookup (the weekly review does, running as the function) and keeps the old
-  estimate otherwise (the autopilot's at its last check-in change, the owner's at cost). **The weekly review also says how the
+  estimate otherwise (the autopilot's at its last check-in change, sector funds at their latest saved ranking price since 22 Dec, the owner's at cost). **The weekly review also says how the
   account stands against the same $100,000 in an S&P 500 fund since it began** (`fund_since_start`, the graph's rule: the last
   close at or before the start). Checked on his real account: $99,643.23, the fund $98,032.29, ahead by $1,610.94, the same
   as the tab. Rollback zip `stockiq-ai-trader_before_autopilot_adminvalue_20261017.zip`. AWS usage is not on it: the function's role

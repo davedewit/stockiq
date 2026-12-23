@@ -1357,7 +1357,7 @@ if LONGER_ON:
     check('longer holds: the tag travels to the shared record', 'lh' in m.POOL_FIELDS)
     m.LONGER = False; m.CENTRAL = was_central; m.datetime = clock; D.t.clear(); m._BRAIN.clear()
 # ---- a fall through the loss limit overnight waits one check-in (23 Oct 2026)
-if GAP_ON:
+if hasattr(m, 'GAP_WAIT'):
     m.GAP_WAIT = True
     lvl = dict(m.RISK[3]); stg = dict(m.DEFAULTS, enabled=True, risk=3, screeners=['3-100'], maxHoldDays=10, auto=[], trailMode='off')
     t0g = Open.utcnow(); hg = {'id': 'g1', 'symbol': 'GAPX', 'label': 'GAPX', 'by': 'ai', 'screener': '3-100', 'qty': 10, 'buyPrice': 100.0, 'buyFx': 1, 'currency': 'USD', 'costUsd': 1000.0, 'boughtAt': m.iso(t0g - dt.timedelta(hours=26))}
@@ -1380,6 +1380,10 @@ if GAP_ON:
     m.settle(recg, {'holdings': [], 'closed': [dict(hg, sellPrice=89.5, sellFx=1, proceedsUsd=895.0, soldAt=m.iso(t0g + dt.timedelta(hours=3)), spyAtBuy=500, spyAtSell=500)]})
     check('the finished trade says what waiting gave back (+1.7%: 88.00 to 89.50), and it goes to the shared record', recg['history'][-1].get('gw') == 1.7 and 'gw' in m.POOL_FIELDS, recg['history'][-1].get('gw'))
     m.GAP_WAIT = False
+    seen_off = {'g1': {'symbol': 'GAPX', 'score': 2.5, 'rank': 2, 'path': [[3.0, -1.0], [6.0, -4.0]], 'peak': 0.0, 'low': -4.0}}
+    kinds_off = {}
+    sells_off = m.review_sells(portg, stg, {'3-100': rows()}, {'GAPX': {'price': 88.0, 'currency': 'USD'}}, t0g, opened=seen_off, kinds=kinds_off, rules=lvl)
+    check('with the gap-wait trial off, an overnight gap through the loss limit is sold at the first check-in', len(sells_off) == 1 and kinds_off.get('g1') == 'stop' and 'gap' not in seen_off['g1'])
 # ---- who ticks the screeners: AI or Manual (23 Oct 2026)
 if hasattr(m, 'apply_pick'):
     st_ = {'settings': dict(m.DEFAULTS, pickMode='ai', enabled=True, screeners=['3-3', '3-7', '7-1', '5-dax40']), 'state': {'rest': {'5-dax40': '2026-11-06T00:00:00Z'}}}
@@ -1644,6 +1648,11 @@ quotes_v = {'AAA': {'price': 60.0, 'currency': 'USD'}, 'TSCO.L': {'price': 500.0
 v_live = m.account_value(pf, rec_v, lambda sym: quotes_v.get(sym))
 check('the account value with prices: each holding at its latest price in dollars (pence and the pound rate too), one with no price at its estimate', abs(v_live - (1000 + 600 + 100 * 500 / 100 * 1.30 + 330)) < 0.01, v_live)
 check('the account value without prices: the old estimate, as before', abs(m.account_value(pf, rec_v) - (1000 + 500 + 600 + 330)) < 0.01, m.account_value(pf, rec_v))
+pf_theme = {'cash': 1000.0, 'holdings': [{'id': 'fund', 'symbol': 'SMH', 'currency': 'USD', 'qty': 10, 'costUsd': 2000.0, 'screener': m.THEME_KEY}]}
+rec_theme = {'state': {'open': {}, 'themes': {'ranking': [{'symbol': 'SMH', 'price': 150.0}]}}}
+check('the account estimate includes the sector fund loss at its last saved price', m.account_value(pf_theme, rec_theme) == 2500.0)
+check('a live sector fund price takes precedence over the saved price', m.account_value(pf_theme, rec_theme, lambda _: {'price': 160.0, 'currency': 'USD'}) == 2600.0)
+check('a missing fund price falls back to the purchase cost', m.account_value(pf_theme, {'state': {}}, lambda _: None) == 3000.0)
 t0 = (dt.datetime(2026, 10, 9, 20) - dt.datetime(1970, 1, 1)).total_seconds()
 old_http = m.http_json
 m.http_json = lambda url, payload=None, timeout=120: {'chart': {'result': [{'meta': {'regularMarketPrice': 763.25}, 'timestamp': [t0 - 86400, t0, t0 + 3 * 86400], 'indicators': {'quote': [{'close': [770.0, 778.57, 760.0]}]}}]}}
@@ -1869,9 +1878,9 @@ if hasattr(m, 'market_events'):
     rows = [r for r in m.coming(rec_e, m.new_portfolio(ET), ET) if r.get('kind') == 'event']
     check('What happens next lists the announcements due this week for its markets', len(rows) == 1 and 'Fed interest-rate decision' in rows[0]['text'] and rows[0]['at'] == '2026-10-28T18:00:00Z', rows)
     m._EVENTS.update(list=None, at=-1e12); m._FIGURES.update(f=None, at=0)
-    m._TOKENS.clear(); m._TOKENS.update({'gpt-5.6-luna': [1_000_000, 100_000, 40], 'gpt-4o': [10_000, 1_000, 2]})
+    m._TOKENS.clear(); m._TOKENS.update({'gpt-6-luna': [1_000_000, 100_000, 40], 'gpt-4o': [10_000, 1_000, 2]})
     cm = m.ai_cost_month({'month': '2026-10', 'calls': 10, 'in': 5, 'out': 5, 'usd': 0.5}, ET)
-    check('the month\'s AI cost adds this container\'s calls at the published prices, and empties the count', cm == {'month': '2026-10', 'calls': 52, 'in': 1010005, 'out': 101005, 'usd': 0.855} and not m._TOKENS, cm)
+    check('the month\'s AI cost adds this container\'s calls at the published prices, and empties the count', cm == {'month': '2026-10', 'calls': 52, 'in': 1010005, 'out': 101005, 'usd': 0.685} and not m._TOKENS, cm)
     check('a new month starts at nothing', m.ai_cost_month({'month': '2026-09', 'calls': 9, 'in': 9, 'out': 9, 'usd': 9.0}, ET)['calls'] == 0)
 # ---- which AI model chooses the buys (CHOOSE_MODELS, 1 Nov 2026): turns by share, the free part a day, the tag on each buy
 if hasattr(m, 'model_turn'):
@@ -1880,13 +1889,13 @@ if hasattr(m, 'model_turn'):
     check('two models take turns 50/50', turns([('a', 1), ('b', 1)], 4) == ['a', 'b', 'a', 'b'])
     check('three take a third each', turns([('a', 1), ('b', 1), ('c', 1)], 6) == ['a', 'b', 'c', 'a', 'b', 'c'])
     check('a share of 2 against 1 gives two thirds', turns([('a', 2), ('b', 1)], 6) == ['a', 'a', 'b', 'a', 'a', 'b'])
-    check('the model classes: mini, nano and Luna are small, the rest large', m.model_class('gpt-5.6-luna') == 'mini' and m.model_class('gpt-5-nano') == 'mini' and m.model_class('gpt-5') == 'large')
-    check('GPT-5, Luna and the o-series are asked as reasoning models, GPT-4o not', m.reasoning_model('gpt-5') and m.reasoning_model('gpt-5.6-luna') and m.reasoning_model('o4-mini') and not m.reasoning_model('gpt-4o') and m.USUAL_MODEL == 'gpt-5.6-luna')
+    check('GPT-6 Luna uses the large incentive pool; earlier 5.6 Luna and Terra, mini and nano use the small pool', m.model_class('gpt-6-luna') == 'large' and m.model_class('gpt-5.6-luna') == 'mini' and m.model_class('gpt-5.6-terra') == 'mini' and m.model_class('gpt-5-nano') == 'mini' and m.model_class('gpt-5') == 'large')
+    check('GPT-5, Luna and the o-series are asked as reasoning models, GPT-4o not', m.reasoning_model('gpt-5') and m.reasoning_model('gpt-6-luna') and m.reasoning_model('o4-mini') and not m.reasoning_model('gpt-4o') and m.USUAL_MODEL == 'gpt-6-luna')
     asked = []
-    def fake(prompt, name='gpt-5.6-luna'):
+    def fake(prompt, name='gpt-6-luna'):
         asked.append(name); t = m._TOKENS.setdefault(name, [0, 0, 0]); t[0] += 4000; t[1] += 1000; t[2] += 1
         return copy.deepcopy(MODEL['answer'])
-    D.t.clear(); m.ask_model = fake; m.FREE_DAILY = {'large': 9000, 'mini': 10 ** 9}; m.CHOOSE_MODELS = [('gpt-5.6-luna', 1), ('gpt-5', 1)]
+    D.t.clear(); m.ask_model = fake; m.FREE_DAILY = {'large': 9000, 'mini': 10 ** 9}; m.CHOOSE_MODELS = [('gpt-6-luna', 1), ('gpt-5', 1)]
     day = dt.datetime(2026, 11, 2, 15, 0, 0)
     m.ask_within_free({'system': '', 'user': ''}, 'gpt-5', day)
     used = json.loads(D.Table(m.SETTINGS_TABLE).rows[m.AIUSE_KEY]['data'])
@@ -1905,15 +1914,15 @@ if hasattr(m, 'model_turn'):
     opened = rec['state'].get('open') or {}
     tags = {f['symbol']: f.get('mdl') for f in opened.values()}
     check('with no stand-in, the first check-in is the first model\'s turn: the buys it chose say so, those filled in by rank do not',
-          asked[:1] == ['gpt-5.6-luna'] and tags.get('S02') == tags.get('S04') == 'gpt-5.6-luna' and all(v is None for k, v in tags.items() if k not in ('S02', 'S04')), (asked, tags))
-    check('the buy\'s line names the model', any('chosen by the AI model (gpt-5.6-luna)' in (e.get('text') or '') for e in rec['log'] if e.get('type') == 'buy'))
+          asked[:1] == ['gpt-6-luna'] and tags.get('S02') == tags.get('S04') == 'gpt-6-luna' and all(v is None for k, v in tags.items() if k not in ('S02', 'S04')), (asked, tags))
+    check('the buy\'s line names the model', any('chosen by the AI model (gpt-6-luna)' in (e.get('text') or '') for e in rec['log'] if e.get('type') == 'buy'))
     check('the model goes into the shared record', 'mdl' in m.POOL_FIELDS)
     rec['state']['models'] = {'n': 1}; m.save_item(U, rec); rec = m.load_item(U)
     MODEL['answer'] = {'picks': [{'symbol': 'S06', 'reason': 'Rank 7'}, {'symbol': 'S07', 'reason': 'Rank 8'}]}
     m.run_user(U, rec, T0 + dt.timedelta(days=1), snapshot=snapshot, quote=quote, mail=lambda s_, l_: None, headlines=lambda h, now: [])
     tags2 = {f['symbol']: f.get('mdl') for f in (rec['state'].get('open') or {}).values()}
     check('the next turn is GPT-5\'s, and its buys say so', 'gpt-5' in asked and tags2.get('S06') == tags2.get('S07') == 'gpt-5', (asked, tags2))
-    def refuses(prompt, name='gpt-5.6-luna'):
+    def refuses(prompt, name='gpt-6-luna'):
         asked.append(name)
         return None if name == 'gpt-5' else copy.deepcopy(MODEL['answer'])
     m.ask_model = refuses; asked.clear(); rec['state']['models'] = {'n': 1}; m.save_item(U, rec); rec = m.load_item(U)
@@ -1921,7 +1930,7 @@ if hasattr(m, 'model_turn'):
     before = set((rec['state'].get('open') or {}).keys())
     m.run_user(U, rec, T0 + dt.timedelta(days=2), snapshot=snapshot, quote=quote, mail=lambda s_, l_: None, headlines=lambda h, now: [])
     new = [f for k, f in (rec['state'].get('open') or {}).items() if k not in before]
-    check('a model that does not answer hands its turn to the first in the list, and the buys say which answered', 'gpt-5' in asked and asked[asked.index('gpt-5') + 1] == 'gpt-5.6-luna' and {f['symbol']: f.get('mdl') for f in new}.get('S08') == 'gpt-5.6-luna', (asked, {f['symbol']: f.get('mdl') for f in new}))
+    check('a model that does not answer hands its turn to the first in the list, and the buys say which answered', 'gpt-5' in asked and asked[asked.index('gpt-5') + 1] == 'gpt-6-luna' and {f['symbol']: f.get('mdl') for f in new}.get('S08') == 'gpt-6-luna', (asked, {f['symbol']: f.get('mdl') for f in new}))
     m.CHOOSE_MODELS, m.FREE_DAILY, m.ask_model, m.RANK_PICK, m.datetime = keep; MODEL['answer'] = None
 # ---- the progress score and the daily summaries (1 Nov 2026)
 if hasattr(m, 'score_day'):
@@ -1957,7 +1966,7 @@ if hasattr(m, 'score_day'):
         check('days left are worded right: 12 days, 1 day, the last day', (m.left_text(12), m.left_text(1), m.left_text(0)) == ('12 days left', '1 day left', 'the last day'), (m.left_text(12), m.left_text(1), m.left_text(0)))
     check('the summary time: not before 21:10 UTC, then once a day', not m.digest_due(None, dt.datetime(2026, 11, 2, 20, 40)) and m.digest_due(None, mon) and not m.digest_due(m.iso(mon), mon + dt.timedelta(minutes=30)) and m.digest_due(m.iso(mon), tue))
     ANS = {'a': None}
-    def fake(prompt, name='gpt-5.6-luna'):
+    def fake(prompt, name='gpt-6-luna'):
         ANS.setdefault('asked', []).append(name)
         return copy.deepcopy(ANS['a'](prompt) if callable(ANS['a']) else ANS['a'])
     m.ask_model = fake
@@ -1967,7 +1976,7 @@ if hasattr(m, 'score_day'):
     check('a summary whose every figure is in the facts is used', how == 'ai' and lines[0].startswith('📈 Score 48.5'), (how, lines))
     ANS['a'] = {'lines': ['📈 Score 48.5, and it will reach 60 by Friday.']}
     lines, how = m.summarise_facts(facts, 'the owner', mon)
-    check('an invented figure: tried again, then the facts themselves are shown', how == 'facts' and lines == facts and ANS['asked'][-2:] == ['gpt-5.6-luna', 'gpt-5.6-luna'], (how, lines))
+    check('an invented figure: tried again, then the facts themselves are shown', how == 'facts' and lines == facts and ANS['asked'][-2:] == ['gpt-6-luna', 'gpt-6-luna'], (how, lines))
     ANS['a'] = {'lines': ['📈 Score 48.5. You should buy more shares.']}
     check('advice words are refused the same way', m.summarise_facts(facts, 'a user', mon)[1] == 'facts')
     calls = {'n': 0}

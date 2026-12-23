@@ -8,7 +8,8 @@ would never meet it): switch ANON_GATE_ENFORCE on (a deploy of the function) for
 those are 90% or more of all runs with no account, and the not-ok runs from any other zone are under 5 a day (those stay allowed, so a real visitor
 elsewhere is never turned away; only a real visitor on a UTC+8 clock whose address changed between the page and the report could be). A refused visitor is offered the free trial; nobody with an account is touched."""
 import subprocess, json, sys, re, collections, datetime
-days = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+# The current day is partial and excluded from the verdict. Default to a full week of completed days.
+days = int(sys.argv[1]) if len(sys.argv) > 1 else 8
 now = datetime.datetime.now(datetime.timezone.utc)
 def read(day0):
     s = int(day0.timestamp() * 1000)

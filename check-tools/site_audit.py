@@ -294,9 +294,9 @@ def main():
     # everywhere: a weekend run and a run for one market had compared Friday with Friday). Every market at "no change" is that fault.
     hubp = src.get('screeners-today.html', '')
     if hubp:
-        moves = re.findall(r'<td class="n">(?:<span[^>]*>)?(▲ \d+ pts?|▼ \d+ pts?|no change)', hubp)
-        if len(moves) >= 10 and all(m == 'no change' for m in moves):
-            find('hub-compare', 'problem', f'the daily hub shows "no change" for all {len(moves)} markets: it is comparing a session with itself '
+        moves = re.findall(r'<td class="n">(?:<span[^>]*>)?(▲ \d+ pts?|▼ \d+ pts?|no change|0 pts)', hubp)
+        if len(moves) >= 10 and all(m in ('no change', '0 pts') for m in moves):
+            find('hub-compare', 'problem', f'the daily hub shows zero change for all {len(moves)} markets: check whether it is comparing a session with itself '
                  '(update_screener_pages.py, session_sig / _hubBase)', 'screeners-today.html')
 
     # rising-claim: the daily pages count shares whose trend score is above zero; that is not "rising" (Admin #22, 10 Nov 2026: the hub

@@ -7,12 +7,13 @@
    "measure": "the autopilot's share trades bought from 17 Oct against those before, after costs, each against an S&P 500 fund; the score study rerun on new prices; 30 trades a side",
    "status": "running",
    "started": "2026-10-17",
-   "decide": "2026-12-04",
+   "decide": "2027-01-12",
    "public": true,
    "publicText": "The screeners rank shares by a new trend score (how far a share is above its 52-week low, its rise over the year, its long-term averages). On four years of prices in nine markets it did clearly better than the old score. Its trades are being compared with those bought before.",
    "added": "2026-10-17",
    "notes": [
-    "2026-11-20: extended: Live from 17 Oct: about 219 share-heavy trades at roughly -1.6% a trade after costs against -1.15% on the 51 before it, inside the margin of error of the earlier group; the S&P 500 fell about 8% in the period, shares against the fund -0.75% a trade (249 trades, inside its margin). No clear gain, no clear harm, and the 5-year study (13 of 18 half-periods ahead) is the stronger evidence. Reverting on this would be a change on thin evidence; judged once more at the month 3 verdict"
+    "2026-11-20: extended: Live from 17 Oct: about 219 share-heavy trades at roughly -1.6% a trade after costs against -1.15% on the 51 before it, inside the margin of error of the earlier group; the S&P 500 fell about 8% in the period, shares against the fund -0.75% a trade (249 trades, inside its margin). No clear gain, no clear harm, and the 5-year study (13 of 18 half-periods ahead) is the stronger evidence. Reverting on this would be a change on thin evidence; judged once more at the month 3 verdict",
+    "2026-12-22: The earlier extension explicitly called for the month-3 verdict. 69 share trades bought before 17 Oct averaged +1.04%, +1.83% vs SPY (SE 0.80); 316 from 17 Oct averaged -1.36%, -0.54% vs SPY (SE 0.41). Cohorts differ in markets, hold times, and rules. Retain the public descriptive ranking pending a same-day controlled replay, not a claim of a live edge."
    ]
   },
   {
@@ -118,7 +119,8 @@
    "order": 5,
    "added": "2026-10-17",
    "notes": [
-    "2026-11-12: extended: 12 Nov 2026: the AI chat costs about 2 US cents a month, so a newer model is not worth a trial for the cost. Starts when: a new OpenAI model is released for small tasks (check at each weekly session) or the chat's answers are found wrong in the walk (step 5d)."
+    "2026-11-12: extended: 12 Nov 2026: the AI chat costs about 2 US cents a month, so a newer model is not worth a trial for the cost. Starts when: a new OpenAI model is released for small tasks (check at each weekly session) or the chat's answers are found wrong in the walk (step 5d).",
+    "22 Dec 2026: the owner selected GPT-6 Luna for all active AI jobs. Chat guidance and requests now match; answer-quality comparison is still an idea, not a measured benefit."
    ]
   },
   {
@@ -273,9 +275,12 @@
    "status": "running",
    "added": "2026-10-19",
    "started": "2026-10-23",
-   "decide": "2026-12-07",
+   "decide": "2027-01-05",
    "public": true,
-   "publicText": "The crypto screener no longer gives extra points to a coin that has just jumped: on its own record, coins that entered its top 10 after a big one-day rise fell back 12% on average."
+   "publicText": "The crypto screener no longer gives extra points to a coin that has just jumped: on its own record, coins that entered its top 10 after a big one-day rise fell back 12% on average.",
+   "notes": [
+    "2026-12-22: The current entry_study uses a variable interval from entry until today, not a fixed-horizon comparison against Bitcoin. The autopilot has no coins ticked. Need a matched-horizon study before judging the crypto ranking; no selection change."
+   ]
   },
   {
    "id": "stop-watch",
@@ -294,12 +299,14 @@
    "what": "A share that falls through its loss limit overnight waits one check-in before it is sold",
    "angle": "profit",
    "measure": "Each case records the price it would have been sold at and the price one check-in later (gw on the finished trade): kept if, over 30 cases, waiting gave back more than it cost, beyond twice the margin of error; removed if it cost money",
-   "status": "running",
+   "status": "removed",
    "started": "2026-10-23",
    "decide": "2026-12-22",
    "public": true,
    "publicText": "When a share has fallen through its loss limit while its market was shut, it is kept for one more check-in instead of being sold at the opening: on five years of prices, a share that opens far down has tended to recover a little during the day. Every case records what waiting gave back or cost.",
-   "added": "2026-10-23"
+   "added": "2026-10-23",
+   "decided": "2026-12-22",
+   "result": "37 completed cases averaged -0.13% from the extra check-in (SE 1.91 percentage points). The trial did not demonstrate a recovery benefit; the ordinary loss limit is restored (GAP_WAIT=False, deployed 22 Dec)."
   },
   {
    "id": "rank-pick",
@@ -311,7 +318,10 @@
    "decide": "2027-01-06",
    "public": true,
    "publicText": "Every second share the AI model would buy is swapped for the top-ranked share of the same market, to learn whether the model's choice does better than simply taking the top of the ranking.",
-   "added": "2026-10-23"
+   "added": "2026-10-23",
+   "notes": [
+    "2026-12-22: 126 AI choices averaged -1.45% and 132 by-rank choices -1.05%. GPT-6 Luna was deployed today; compare new buys from 22 Dec separately at 30 completed trades per arm, before deciding the newer model."
+   ]
   },
   {
    "id": "ai-markets",
@@ -361,10 +371,12 @@
    "what": "Automatic number of holdings (2 a ticked screener at Balanced, at least the level's own, at most 50), each bought from the level's own depth in its ranking, and an automatic budget (all the practice money it can reach)",
    "angle": "profit, analysis",
    "measure": "Shares bought from 23 Oct 2026 (42 holdings, top 10 of each list) against those before (50 holdings, up to rank 30), after costs, each against an S&P 500 fund, 30 finished a side; the depth study (scoring/depth_rsi_study.py) said ranks 11-30 trail the top 10",
-   "status": "running",
+   "status": "kept",
    "added": "2026-10-23",
    "started": "2026-10-23",
-   "decide": "2026-12-07"
+   "decide": "2026-12-07",
+   "decided": "2026-12-22",
+   "result": "Retain automatic holdings and budget as the user-facing convenience. 122 share trades bought before 23 Oct averaged -0.16% (+0.41% vs SPY, SE 0.65); 263 from that date averaged -1.28% (-0.36% vs SPY, SE 0.45). Simultaneous rules, market conditions and settings changed; the comparison does not establish an advantage or disadvantage of position count in isolation."
   },
   {
    "id": "asia-overnight",
@@ -403,10 +415,12 @@
    "what": "Daily public screener pages: 24 markets' top 10 by trend and a hub, indexable, refreshed by the daily update (the traffic plan's first build)",
    "angle": "growth",
    "measure": "Search Console: impressions and clicks on screener-*.html and screeners-today.html; GA4 visits to them and sign-ups that start on them. Keep and extend (crypto, more lists, a weekly email of them) if they draw impressions; rework titles if they are indexed but not shown; remove if not indexed after 8 weeks",
-   "status": "running",
+   "status": "kept",
    "added": "2026-10-24",
    "started": "2026-10-24",
-   "decide": "2026-12-19"
+   "decide": "2026-12-19",
+   "decided": "2026-12-22",
+   "result": "22 Dec Search Console export (21 Sep–20 Dec): 26 screener pages had 5,420 impressions and 15 clicks, including 6 from Russell 2000. This supports continuing the public pages. Conversion is not established. The hub wording and session comparison were fixed today."
   },
   {
    "id": "ai-market-tilt",
@@ -477,26 +491,30 @@
    "what": "The market panel (right side from 1401px wide, the green button or a swipe on a phone) on the 25 daily screener pages only; the tables made to fit a phone with it",
    "angle": "sign-ups, ease of use",
    "measure": "GA4: engagement time and pages a visit on the daily pages, and sign-ups that start there, 4 weeks against the 4 before (the owner sends the figures at the decision)",
-   "status": "running",
+   "status": "kept",
    "added": "2026-10-24",
    "started": "2026-10-24",
    "decide": "2026-12-16",
    "notes": [
     "2026-12-02: extended: 2 Dec 2026: no GA4 figures yet (the owner sends them); extended once to 16 Dec, then decided on whatever figures there are."
-   ]
+   ],
+   "decided": "2026-12-22",
+   "result": "Kept the market panel for the existing pages: the mobile and desktop header checks passed on the changed public pages. GA4 engagement and sign-up attribution are not available; no conversion lift is claimed."
   },
   {
    "id": "signup-simpler",
    "what": "The sign-up page as of the evening of 24 Oct 2026: 'Trade $100,000 of practice money', 'Free for 3 days. No credit card.', four short lines (any stock, ETF or coin; your own AI trader (Beta) to trade beside you; see if you beat the S&P 500; 15 analyses), Google and Facebook above the email form. Before: 'Create Your Account' with three ticks and the social buttons under the form",
    "angle": "sign-ups",
    "measure": "GA4: accounts created per visit to signup.html, 4 weeks against the 4 before (the owner sends the figures; the Admin page's registrations count as a cross-check)",
-   "status": "running",
+   "status": "kept",
    "added": "2026-10-24",
    "started": "2026-10-24",
    "decide": "2026-12-16",
    "notes": [
     "2026-12-02: extended: 2 Dec 2026: no GA4 figures yet; extended once to 16 Dec. Cross-check from the Admin page's registrations meanwhile."
-   ]
+   ],
+   "decided": "2026-12-22",
+   "result": "Retained for its simpler entry flow and corrected the claim on 22 Dec: the practice portfolio is free permanently; AI trader and 15 analyses are part of the 3-day trial. GA4 before/after signup conversion was unavailable, so there is no measured lift."
   },
   {
    "id": "paper-trading-words",
@@ -739,7 +757,7 @@
    "id": "screener-title-date",
    "what": "The daily screener pages' title says what a searcher types and the day (\"Russell 2000 stocks today: top 10 by trend, 2 Dec 2026\"); the description leads with a plain sentence, not three obscure company names",
    "angle": "growth (search)",
-   "measure": "Search Console, Pages: clicks and click rate of the daily screener pages (the Russell 2000 page: 3,042 impressions at position 8.1 and 5 clicks over 3 months), 4 weeks before and after; gsc_read.py reads the export",
+   "measure": "Search Console, Pages: clicks and click rate of the daily screener pages (the Russell 2000 page: 3,042 impressions at position 8.1 and 5 clicks over 3 months), 4 weeks before and after; gsc_read.py reads the export. Starts when the daily screener pages receive at least 30 clicks in a 28-day baseline; on 22 Dec they had only 15 over 3 months, so prioritize page usefulness first.",
    "status": "idea",
    "added": "2026-12-02"
   },
@@ -783,7 +801,18 @@
    "status": "running",
    "added": "2026-12-04",
    "started": "2026-12-04",
-   "decide": "2026-12-11"
+   "decide": "2027-01-05",
+   "notes": [
+    "2026-12-22: 7 complete days (15–21 Dec) yielded 53 runs: 6 counted, 45 unmatched from UTC+8 (85%), 2 unmatched elsewhere. The 90% rule is not met on the full week. Keep log-only and monitor; the report default now covers 7 complete days instead of 2."
+   ]
+  },
+  {
+   "id": "rea-search-title",
+   "what": "Test a clearer, shorter REA Group stock-page title that mentions the available closing price, score and news, then extend the format only if search engagement improves.",
+   "angle": "visitors, search",
+   "measure": "Google Search Console REA.AX page clicks, impressions and CTR over 28 days before and after the change against other similarly positioned stock pages. Baseline 22 Dec: 1,352 impressions, no clicks, average position 8.8 in the latest 3-month export.",
+   "status": "idea",
+   "added": "2026-12-22"
   }
  ]
 }

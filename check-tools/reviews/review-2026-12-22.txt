@@ -1,0 +1,328 @@
+REVIEW OF THE AI AUTOPILOT (fake money)   02 Dec 2026 16:36 to 22 Dec 2026 16:36 UTC (20 days)
+Read-only. Past practice results; nothing here is a forecast. Judge by dollars and the average per trade, not by how many ended up.
+
+1. SETTINGS
+  now: ON, Balanced level, 38 holdings, budget $89,141 over 5 days, checks in every 6 h, keeps a holding at most 5 days; loss limit -10%, gain mark +18%, buys from the top 10; trailing stop 'gains'
+  screeners: S&P 500, ASX 200, Netherlands AEX, France CAC 40, China CSI 300, Germany DAX 40, UK FTSE 100, Italy FTSE MIB, Hong Kong Hang Seng, Spain IBEX 35, South Korea KOSPI 200, Japan Nikkei 225, New Zealand NZX 50, Sweden OMX Stockholm 30, India Sensex, Switzerland SMI, Singapore STI, Canada TSX 60, Taiwan 50
+  changes of the settings in the period: 54
+    2026-12-16T07:10  enabled True, risk 3, holdings None, budgetUsd 88491.0, periodDays 5, everyHours 6, maxHoldDays 5, trailMode gains, stopPct None, takePct None, screeners 19
+    2026-12-16T15:10  budgetUsd 88161.0
+    2026-12-17T15:10  budgetUsd 88518.0
+    2026-12-21T00:40  budgetUsd 88953.0
+    2026-12-21T04:10  budgetUsd 88941.0
+    2026-12-21T07:10  budgetUsd 88898.0
+    2026-12-21T13:10  budgetUsd 88888.0
+    2026-12-21T15:10  budgetUsd 89096.0
+    2026-12-21T19:40  budgetUsd 89091.0
+    2026-12-22T01:10  budgetUsd 89050.0
+    2026-12-22T13:10  budgetUsd 89134.0
+    2026-12-22T15:10  budgetUsd 89141.0
+  NOTE: the settings changed several times; trades made under different settings are not one experiment.
+
+2. THE RESULT IN DOLLARS
+  finished in the period               87 trades   36 up  average  +0.13% (± 0.84)       +33.38 USD   inside the margin of error
+  finished, all recorded              406 trades  174 up  average  -0.94% (± 0.38)    -9,080.00 USD   clearly down
+  still held: 37 holdings, $64,861 put in, about +803.20 USD on paper at their last check-in (not final; the dashboard has the live figure)
+  the bar: 300 finished trades whose average is clearly ahead. So far 406. Average -0.94% ± 0.38.
+  gains as a share of the money its finished trades moved (all): 38% ($14,308 made, $23,388 lost); the owner's target 70% or more
+  gains as a share of the money its finished trades moved (shares): 40% ($14,031 made, $21,291 lost); the owner's target 70% or more
+  shares against an S&P 500 fund over the same days: -0.11% a trade (± 0.37, 385 trades)
+
+3. WHERE THE MONEY WENT (finished trades, all recorded; the group that lost most first)
+
+by how it was sold
+  at the loss limit                    46 trades    0 up  average -13.93% (± 0.73)   -12,017.96 USD   clearly down
+  at the time limit                   199 trades   88 up  average  -0.69% (± 0.32)    -2,614.96 USD   clearly down
+  by the AI review                     31 trades    8 up  average  -1.46% (± 0.40)    -1,577.40 USD   clearly down
+  slipped down the ranking              1 trades    0 up  average  -1.81% (± 0.00)      -452.27 USD   too few to read
+  signal or score turned                3 trades    2 up  average  +0.30% (± 1.17)       +12.56 USD   too few to read
+  by the stop that followed it        113 trades   63 up  average  +1.09% (± 0.29)    +2,308.38 USD   clearly up
+  at the gain mark                     13 trades   13 up  average +24.52% (± 1.07)    +5,261.65 USD   too few to read
+
+by market
+  Asia-Pacific markets                116 trades   42 up  average  -1.45% (± 0.87)    -3,192.16 USD   inside the margin of error
+  Americas markets                     95 trades   41 up  average  -1.35% (± 0.71)    -2,884.50 USD   inside the margin of error
+  Coins                                21 trades    6 up  average  -1.23% (± 0.68)    -1,819.38 USD   too few to read
+  Europe markets                      106 trades   55 up  average  -0.47% (± 0.45)      -687.29 USD   inside the margin of error
+  US markets                           68 trades   30 up  average  -0.17% (± 1.16)      -496.67 USD   inside the margin of error
+
+by screener
+  Crypto (top coins)                   21 trades    6 up  average  -1.23% (± 0.68)    -1,819.38 USD   too few to read
+  Japan Nikkei 225                     25 trades    8 up  average  -3.46% (± 1.74)    -1,633.16 USD   too few to read
+  Taiwan 50                            11 trades    3 up  average  -6.67% (± 4.73)    -1,346.45 USD   too few to read
+  Canada TSX 60                        31 trades   11 up  average  -2.01% (± 0.71)    -1,150.76 USD   clearly down
+  Brazil Bovespa                       37 trades   16 up  average  -0.86% (± 1.62)    -1,113.62 USD   inside the margin of error
+  S&P 500                              55 trades   24 up  average  -0.78% (± 1.38)      -984.61 USD   inside the margin of error
+  South Korea KOSPI 200                15 trades    3 up  average  -1.87% (± 2.16)      -767.54 USD   too few to read
+  Mexico IPC                           27 trades   14 up  average  -1.26% (± 0.84)      -620.12 USD   too few to read
+  Netherlands AEX                      10 trades    3 up  average  -2.21% (± 1.77)      -415.80 USD   too few to read
+  Spain IBEX 35                        10 trades    3 up  average  -1.85% (± 1.46)      -354.73 USD   too few to read
+  France CAC 40                        10 trades    6 up  average  -1.30% (± 2.09)      -327.99 USD   too few to read
+  Italy FTSE MIB                       17 trades    7 up  average  -1.07% (± 0.80)      -320.97 USD   too few to read
+  Hong Kong Hang Seng                  13 trades    4 up  average  -1.22% (± 1.62)      -233.50 USD   too few to read
+  New Zealand NZX 50                    4 trades    0 up  average  -2.56% (± 1.17)      -163.05 USD   too few to read
+  Singapore STI                         5 trades    1 up  average  -1.19% (± 1.06)      -144.63 USD   too few to read
+  Russell 2000 (small)                  3 trades    0 up  average  -1.35% (± 0.25)       -75.97 USD   too few to read
+  Euro Stoxx 50                         1 trades    0 up  average  -0.25% (± 0.00)        -3.90 USD   too few to read
+  ASX 200                              18 trades    9 up  average  -0.86% (± 2.98)       +24.61 USD   too few to read
+  Sweden OMX Stockholm 30               6 trades    4 up  average  +0.49% (± 0.78)       +51.78 USD   too few to read
+  Russell 1000                          1 trades    1 up  average  +3.38% (± 0.00)       +66.97 USD   too few to read
+  Switzerland SMI                       6 trades    5 up  average  +1.06% (± 1.33)       +76.85 USD   too few to read
+  Dow 30                                2 trades    1 up  average  +2.90% (± 3.61)      +108.39 USD   too few to read
+  Germany DAX 40                       11 trades    7 up  average  +1.10% (± 0.99)      +208.37 USD   too few to read
+  China CSI 300                        10 trades    4 up  average  +2.27% (± 2.41)      +375.16 USD   too few to read
+  NASDAQ 100                            7 trades    4 up  average  +3.76% (± 2.59)      +388.55 USD   too few to read
+  UK FTSE 100                          35 trades   20 up  average  +0.02% (± 0.86)      +399.10 USD   inside the margin of error
+  India Sensex                         15 trades   10 up  average  +2.99% (± 1.18)      +696.40 USD   too few to read
+
+by place in the ranking when bought
+  rank 1 to 3                         254 trades  106 up  average  -1.11% (± 0.45)    -6,424.22 USD   clearly down
+  rank 4 to 10                        128 trades   60 up  average  -0.47% (± 0.74)    -1,893.56 USD   inside the margin of error
+  rank 11 to 20                        20 trades    7 up  average  -1.84% (± 1.77)      -680.42 USD   too few to read
+  rank 21 and lower                     4 trades    1 up  average  -1.09% (± 0.47)       -81.80 USD   too few to read
+
+by RSI when bought
+  RSI 50 to 65                        179 trades   72 up  average  -1.32% (± 0.49)    -6,650.76 USD   clearly down
+  RSI to 50                           158 trades   66 up  average  -0.93% (± 0.74)    -2,968.88 USD   inside the margin of error
+  RSI above 75                          3 trades    1 up  average  -0.62% (± 0.65)       -29.00 USD   too few to read
+  RSI 65 to 75                         66 trades   35 up  average  +0.01% (± 0.64)      +568.64 USD   inside the margin of error
+
+by how long it was held
+  1 to 5 days                         150 trades   55 up  average  -1.47% (± 0.63)    -4,906.61 USD   clearly down
+  6 hours to a day                     27 trades    7 up  average  -2.43% (± 1.23)    -2,061.54 USD   too few to read
+  over 5 days                         217 trades  109 up  average  -0.36% (± 0.53)    -1,749.43 USD   inside the margin of error
+  under 6 hours                        12 trades    3 up  average  -1.57% (± 0.68)      -362.42 USD   too few to read
+
+by who chose it
+  the AI model                        292 trades  125 up  average  -1.21% (± 0.42)    -7,941.77 USD   clearly down
+  furthest above its 52-week low (tr   28 trades   11 up  average  -0.72% (± 1.55)      -592.61 USD   too few to read
+  by rank (the rank-pick trial, or t   85 trades   37 up  average  -0.14% (± 0.96)      -585.37 USD   inside the margin of error
+  rules                                 1 trades    1 up  average  +2.14% (± 0.00)       +39.75 USD   too few to read
+
+by headlines shown to the model when it was bought (recorded from 12 Oct 2026)
+  none found                          297 trades  130 up  average  -0.65% (± 0.47)    -4,425.14 USD   inside the margin of error
+  newest under a day old               65 trades   22 up  average  -2.71% (± 0.86)    -3,350.16 USD   clearly down
+  not recorded (bought before)         10 trades    5 up  average  -0.76% (± 0.78)    -1,339.79 USD   too few to read
+  newest one to three days old         34 trades   17 up  average  -0.16% (± 0.83)       +35.09 USD   inside the margin of error
+
+the market-risk gauge when bought (from 18 Oct 2026; 0 very low .. 4 very high; for information, it holds no cash)
+  1 low                               114 trades   38 up  average  -3.40% (± 0.64)    -7,112.00 USD   clearly down
+  2 medium                             58 trades   24 up  average  -2.15% (± 1.00)    -2,552.27 USD   clearly down
+  0 very low                           48 trades   16 up  average  -2.67% (± 1.13)    -2,503.68 USD   clearly down
+  4 very high                           6 trades    5 up  average  +7.23% (± 3.96)      +638.27 USD   too few to read
+  3 high                               90 trades   44 up  average  +1.88% (± 0.85)    +2,799.10 USD   clearly up
+
+by the next high-impact announcement for its market when bought (Fed, inflation, jobs...; recorded from 24 Oct 2026)
+  within 24 hours                      94 trades   32 up  average  -2.98% (± 0.79)    -5,484.10 USD   clearly down
+  1 to 3 days                         112 trades   47 up  average  -0.82% (± 0.73)    -2,173.37 USD   inside the margin of error
+  more than 3 days                      6 trades    1 up  average  -0.76% (± 1.14)       -89.95 USD   too few to read
+
+by its company's results date when bought (shares; recorded from 24 Oct 2026; negative: it had just reported)
+  results further off                  48 trades   22 up  average  -1.39% (± 1.13)    -1,063.58 USD   inside the margin of error
+  just reported (last 10 days)          8 trades    2 up  average  -3.76% (± 5.95)      -645.34 USD   too few to read
+  reports within its holding time       6 trades    2 up  average  -1.05% (± 7.18)       +21.26 USD   too few to read
+
+by profit margin when bought (shares; recorded from 19 Oct 2026)
+  margin 10% or more                   36 trades   11 up  average  -2.87% (± 1.23)    -1,533.95 USD   clearly down
+  margin 0% to 10%                     51 trades   23 up  average  -0.75% (± 1.32)      -974.23 USD   inside the margin of error
+  losing money (margin under 0%)       11 trades    7 up  average  +0.70% (± 3.60)      +112.51 USD   too few to read
+
+by debt to equity when bought (shares)
+  some debt (0.5 to 1.5)               38 trades   17 up  average  -1.60% (± 1.29)    -1,291.81 USD   inside the margin of error
+  low debt (under 0.5)                 49 trades   20 up  average  -0.72% (± 1.48)      -603.76 USD   inside the margin of error
+  high debt (over 1.5)                  5 trades    2 up  average  -1.60% (± 1.62)      -156.34 USD   too few to read
+
+by revenue growth when bought (shares)
+  growing 15% or more                  66 trades   24 up  average  -2.05% (± 1.30)    -2,330.73 USD   inside the margin of error
+  growing under 15%                    28 trades   14 up  average  -0.37% (± 0.85)      -296.71 USD   too few to read
+  revenue shrinking                     4 trades    3 up  average  +2.95% (± 1.77)      +231.77 USD   too few to read
+
+the patient-shares trial (from 12 Oct 2026: a patient share is not sold on the signal, nor by the AI review)
+  ordinary: also sold when the signa  166 trades   71 up  average  -1.22% (± 0.49)    -3,869.34 USD   clearly down
+  patient: sold by price or time onl  165 trades   76 up  average  -0.43% (± 0.74)    -1,966.39 USD   inside the margin of error
+
+the longer-holds trial (from 30 Oct 2026: while the holding time is automatic, half the shares are kept up to 20 days)
+  kept the level's own time           115 trades   49 up  average  -1.15% (± 0.53)    -2,926.90 USD   clearly down
+  kept up to 20 days                   93 trades   40 up  average  -0.46% (± 1.13)    -1,222.88 USD   inside the margin of error
+
+the AI model against the top by rank (a trial from 23 Oct 2026: every second share the model picks is swapped for the top-ranked of its market)
+  the AI model's own choice           126 trades   52 up  average  -1.45% (± 0.72)    -3,795.97 USD   clearly down
+  taken by rank                       132 trades   53 up  average  -1.05% (± 0.71)    -3,162.26 USD   inside the margin of error
+
+by the AI model that chose it (CHOOSE_MODELS, from 1 Nov 2026: the models take turns, the review compares them)
+  gpt-5                                16 trades    5 up  average  -3.79% (± 1.77)    -1,021.52 USD   too few to read
+  gpt-5.6-luna                         55 trades   23 up  average  -0.37% (± 1.05)      -918.48 USD   inside the margin of error
+  gpt-4o-mini                          23 trades   12 up  average  -1.81% (± 1.39)      -636.12 USD   too few to read
+  gpt-5.4-mini                          7 trades    6 up  average  +8.31% (± 4.01)    +1,097.23 USD   too few to read
+  a fall through the loss limit overnight, kept one more check-in: 37 cases, waiting gave back -0.13% on average (+-1.91); decide at 30 (experiment gap-wait)
+
+by risk level at the time
+  Balanced                            400 trades  171 up  average  -0.94% (± 0.38)    -7,942.81 USD   clearly down
+  Adventurous                           3 trades    1 up  average  -0.95% (± 1.64)      -986.28 USD   too few to read
+  Careful                               3 trades    2 up  average  -0.96% (± 2.23)      -150.91 USD   too few to read
+
+4. THE LOSSES AND THE GAINS, ONE BY ONE (finished in the period; why each: part 4b)
+  FLRY3.SA: -13.23% (-264.93 USD) in 8.0 days, sold at the loss limit. Bought at rank 1 of Brazil Bovespa, score 2.3, RSI 57.4, 30-day move -14.3%. Best +0.0%, worst -13.1%; in the same time again after the sale it went -0.4%.
+  CVE.TO: -13.11% (-261.55 USD) in 13.0 days, sold at the loss limit. Bought at rank 1 of Canada TSX 60, score 2.6, RSI 49.6, 30-day move -9.4%. Best +0.0%, worst -12.9%; in the same time again after the sale it went +5.7%.
+  B3SA3.SA: -13.01% (-254.85 USD) in 6.2 days, sold at the loss limit. Bought at rank 6 of Brazil Bovespa, score 2.0, RSI 62.7, 30-day move -19.3%. Best +0.0%, worst -12.8%; in the same time again after the sale it went -5.2%.
+  ALPEKA.MX: -11.81% (-235.98 USD) in 13.0 days, sold at the loss limit. Bought at rank 1 of Mexico IPC, score 2.5, RSI 57.1, 30-day move -6.1%. Best +0.0%, worst -12.2%; in the same time again after the sale it went +3.2%.
+  TTE.PA: -10.32% (-197.33 USD) in 8.0 days, sold at the loss limit. Bought at rank 3 of France CAC 40, score 2.0, RSI 55.9, 30-day move -2.8%. Best +0.0%, worst -10.1%; in the same time again after the sale it went +3.5%.
+  ASAI3.SA: -8.85% (-176.62 USD) in 5.0 days, sold at the time limit. Bought at rank 4 of Brazil Bovespa, score 2.1, RSI 57.4, 30-day move -22.5%. Best +0.0%, worst -8.7%; in the same time again after the sale it went -2.8%.
+  ACX.MC: -7.98% (-163.65 USD) in 21.0 days, sold at the time limit. Bought at rank 3 of Spain IBEX 35, score 1.8, RSI 42.5, 30-day move -8.9%. Best +0.0%, worst -9.9%; in the same time again after the sale it went -4.6%.
+  ENEV3.SA: -7.55% (-151.18 USD) in 5.0 days, sold at the time limit. Bought at rank 4 of Brazil Bovespa, score 2.1, RSI 60.3, 30-day move -6.7%. Best +0.0%, worst -7.4%; in the same time again after the sale it went -1.6%.
+  0992.HK: -7.78% (-140.75 USD) in 5.0 days, sold at the time limit. Bought at rank 2 of Hong Kong Hang Seng, score 2.1, RSI 44.2, 30-day move -23.0%. Best +2.8%, worst -8.5%; in the same time again after the sale it went +11.9%.
+  PRIO3.SA: -7.72% (-139.82 USD) in 5.8 days, sold at the time limit. Bought at rank 8 of Brazil Bovespa, score 1.6, RSI 42.6, 30-day move -19.3%. Best +0.2%, worst -7.5%; in the same time again after the sale it went -0.2%.
+  ENGI11.SA: -6.84% (-134.07 USD) in 5.0 days, sold at the time limit. Bought at rank 8 of Brazil Bovespa, score 1.6, RSI 54.9, 30-day move -20.8%. Best +0.0%, worst -8.8%; in the same time again after the sale it went -1.9%.
+  SHEL.L: -7.13% (-129.55 USD) in 5.7 days, sold at the time limit. Bought at rank 5 of UK FTSE 100, score 1.9, RSI 58.0, 30-day move -4.0%. Best +0.0%, worst -6.9%; in the same time again after the sale it went +2.0%.
+  GCARSOA1.MX: -7.54% (-117.66 USD) in 5.0 days, sold at the time limit. Bought at rank 2 of Mexico IPC, score 2.0, RSI 73.0, 30-day move 25.5%. Best +0.0%, worst -7.3%; in the same time again after the sale it went -6.6%.
+  ENI.MI: -6.01% (-114.51 USD) in 6.0 days, sold at the time limit. Bought at rank 4 of Italy FTSE MIB, score 2.2, RSI 47.8, 30-day move -6.4%. Best +0.0%, worst -5.8%; in the same time again after the sale it went +0.5%.
+  300413.SZ: -5.93% (-107.44 USD) in 7.0 days, sold at the time limit. Bought at rank 2 of China CSI 300, score 1.8, RSI 43.0, 30-day move -8.5%. Best +0.0%, worst -5.7%.
+
+  THE GAINS, ONE BY ONE (best first):
+  PANW: +30.77% (+614.48 USD) in 13.0 days, sold at the gain mark. Bought at rank 9 of S&P 500, score 2.7, RSI 51.6, 30-day move -15.8%. Best +31.0%; in the same time again after the sale it went +0.6%.
+  CRWD: +28.32% (+531.33 USD) in 10.0 days, sold at the gain mark. Bought at rank 3 of S&P 500, score 2.7, RSI 38.1, 30-day move -20.2%. Best +28.6%; in the same time again after the sale it went -6.0%.
+  CDA.AX: +22.02% (+435.11 USD) in 21.0 days, sold at the gain mark. Bought at rank 1 of ASX 200, score 2.7, RSI 50.4, 30-day move -14.2%. Best +22.3%.
+  688072.SS: +20.27% (+397.76 USD) in 14.0 days, sold at the gain mark. Bought at rank 3 of China CSI 300, score 1.9, RSI 49.1, 30-day move -17.7%. Best +20.5%; in the same time again after the sale it went +5.0%.
+  P: +19.70% (+357.27 USD) in 6.0 days, sold at the gain mark. Bought at rank 10 of S&P 500, score 2.5, RSI 46.6, 30-day move -23.2%. Best +19.9%; in the same time again after the sale it went +5.2%.
+  DSFIR.AS: +11.05% (+212.53 USD) in 20.2 days, sold at the time limit. Bought at rank 1 of Netherlands AEX, score 2.3, RSI 46.8, 30-day move 4.3%. Best +11.3%; in the same time again after the sale it went +0.6%.
+  HUM: +10.65% (+199.86 USD) in 16.0 days, sold by the stop that followed it. Bought at rank 7 of S&P 500, score 2.7, RSI 37.2, 30-day move -13.1%. Best +16.6%; in the same time again after the sale it went -1.2%.
+  CRL: +6.71% (+131.49 USD) in 12.1 days, sold by the stop that followed it. Bought at rank 2 of S&P 500, score 2.7, RSI 47.0, 30-day move 7.2%. Best +12.8%; in the same time again after the sale it went -5.6%.
+  SPM.MI: +5.87% (+116.64 USD) in 7.2 days, sold at the time limit. Bought at rank 1 of Italy FTSE MIB, score 2.7, RSI 66.3, 30-day move 2.3%. Best +8.2%; in the same time again after the sale it went -0.5%.
+  VLO: +5.92% (+106.80 USD) in 7.0 days, sold at the time limit. Bought at rank 7 of S&P 500, score 2.7, RSI 38.9, 30-day move -16.2%. Best +6.1%.
+
+  had been up 2% or more and still ended down: 50 of 406 (CKB-USD, CKB-USD, HASH-USD, HUM, CSMG3.SA, FLRY3.SA, FA, IDR.MC); a stop only acts at a check-in
+  what sold holdings did in the same length of time again (a plus means it was sold too early, a minus that selling saved money):
+    sold at the gain mark                            12 trades  went on +2.94% (± 2.74)
+    sold at the loss limit                           46 trades  went on -0.47% (± 1.33)
+    sold at the time limit                          186 trades  went on -1.19% (± 0.43)
+    sold by the AI review                            27 trades  went on +3.24% (± 2.90)
+    sold by the stop that followed it               110 trades  went on -1.33% (± 0.66)
+    sold signal or score turned                       3 trades  went on +3.50% (± 2.36)
+    sold slipped down the ranking                     1 trades  went on -0.01% (± 0.00)
+  a week after the sale, the share against an S&P 500 fund over the same days (a plus means holding on would have beaten the fund):
+    sold at the gain mark                            10 trades  -1.78% (± 3.39)   too few to read
+    sold at the loss limit                           44 trades  -0.07% (± 1.32)
+    sold at the time limit                          178 trades  -0.04% (± 0.46)
+    sold by the stop that followed it                95 trades  -2.18% (± 0.77)
+    sold signal or score turned                       1 trades  +8.62% (± 0.00)   too few to read
+  a month after the sale, the share against an S&P 500 fund over the same days (a plus means holding on would have beaten the fund):
+    sold at the gain mark                             3 trades  +0.44% (± 11.45)   too few to read
+    sold at the loss limit                           35 trades  +12.64% (± 13.62)
+    sold at the time limit                          112 trades  +0.08% (± 1.08)
+    sold by the stop that followed it                69 trades  -1.73% (± 1.44)
+    sold signal or score turned                       1 trades  -9.90% (± 0.00)   too few to read
+
+4b. WHY EACH TRADE ENDED AS IT DID: its market, one event, or the share itself; and each against its own index (trade_causes.py)
+  Finished trades of the last 20 days: 87 (up 32, flat 8, down 47), +$33 in all
+  
+  Losses, by cause (47 trades):
+    the share     30 trades  -$   3,413
+    its market    14 trades  -$     481
+    one event      3 trades  -$     127
+  
+  Gains, by cause (32 trades):
+    its market     9 trades  +$     463
+    the share     23 trades  +$   3,592
+  
+  Flat (within 0.5%): 8 trades: the trading cost is lost on each, and the money waited
+  
+  Against its own index over the same days (the pick, not the market), by region:
+    Americas markets        24 trades: -3.66% a trade against its index, ahead in 3 of 24 (12%)  (too few to read: under 30)
+    Asia-Pacific markets    23 trades: +2.57% a trade against its index, ahead in 16 of 23 (70%)  (too few to read: under 30)
+    Europe markets          28 trades: -0.28% a trade against its index, ahead in 13 of 28 (46%)  (too few to read: under 30)
+    US markets              12 trades: +6.57% a trade against its index, ahead in 8 of 12 (67%)  (too few to read: under 30)
+  
+  One-event days:
+    Fri 11 Dec, Europe markets, down: 3 trades (MB.MI, DB1.DE, TEN.MI)
+  
+  Shares traded more than once (all time): MPC (4x: -2.8% -14.5% -15.3% -5.0%), AMD (4x: -5.1% -13.1% -12.9% -2.2%), PRIO3.SA (4x: -9.1% -10.7% -2.2% -7.7%), CVE.TO (4x: -4.4% -9.0% -2.3% -13.1%), 6752.T (2x: -4.7% -15.1%), GMEXICOB.MX (3x: -2.5% -13.1% -3.5%), 5301.T (2x: +2.7% -17.8%), DPLM.L (2x: -3.1% -11.2%), TECK-B.TO (4x: -6.1% -1.3% +0.2% -7.1%), UGPA3.SA (3x: -17.4% +6.9% -3.3%), 6098.T (3x: -1.9% -7.1% -4.0%), ALPEKA.MX (3x: -1.3% +0.2% -11.8%)
+  
+  The largest moves:
+    PANW       +30.77%  +$    614  sold 03 Dec by take, the share; S&P 500 index +7.17% over the same days
+    CRWD       +28.32%  +$    531  sold 03 Dec by take, the share; S&P 500 index +2.33% over the same days
+    CDA.AX     +22.02%  +$    435  sold 21 Dec by take, the share; ASX 200 -0.60% over the same days
+    688072.SS  +20.27%  +$    398  sold 09 Dec by take, the share; CSI 300 fund +2.49% over the same days
+    P          +19.70%  +$    357  sold 17 Dec by take, the share; S&P 500 index +1.85% over the same days
+    FLRY3.SA   -13.23%  -$    265  sold 10 Dec by stop, the share; Bovespa -4.09% over the same days
+  
+  FINDING: the picks did +0.49% a trade against their own markets over 87 trades (probably between -0.96% and +1.93%): not clearly different from their markets (could be luck).
+  FINDING: most of the money lost was 'the share' ($3,413): shares fell by themselves: was it news? headlines at a sale are not recorded yet (idea loss-news); the loss limit, question 11
+
+5. WHAT IT DID AND DID NOT DO (activity lines in the period)
+  88 buys, 88 sales, 147 notes
+      94 check-ins: too little practice cash
+      41 check-ins: a share left alone: its price was old
+      36 check-ins: open markets already hold their share
+      18 check-ins: no market open
+       5 check-ins: picks
+       2 check-ins: nothing changed
+    2026-12-22T08:10  Left alone: ELE.MC (its price last traded 16 hours ago), CCC.L (its price last traded 16 hours ago), DSFIR.AS (its price last traded 16 hours ago), ERF.PA (its price last
+    2026-12-22T13:10  Checked in. It looked after what it holds. None of the markets it buys from is open. Left alone: GOAU4.SA (its price last traded 16 hours ago), GGBR4.SA (its price last t
+    2026-12-22T14:40  Left alone: FEMSAUBD.MX (its price last traded 18 hours ago), GFNORTEO.MX (its price last traded 18 hours ago), GCARSOA1.MX (its price last traded 18 hours ago), KOFUBL.M
+
+6. WHAT IT HAS LEARNED AND IS TRYING (the record every account learns from)
+  every account together              406 trades  174 up  average  -0.94% (± 0.38)    -9,080.00 USD   clearly down
+  406 finished trades taken in from 1 account(s); per level: {'3': 400, '5': 3, '2': 3}
+  level 2: rules changed after a trial: none; trial running: none; earlier trials: 0
+  level 3: rules changed after a trial: none; trial running: none; earlier trials: 5
+      2026-11-02 trail None -> None: not kept the 8 holdings sold at the point where part of a gain is kept went on to +5.7% on average afterwards
+      2026-11-11 stop None -> None: not kept 19 of the last 60 finished trades were down 5% or more at some point while held, and ended at -8.2% on average
+      2026-12-03 top None -> None: not kept buys ranked 1 to 5 averaged -1.9% over 49 trades; those ranked lower -3.3% over 11
+      2026-12-21 trail None -> None: not kept 9 of the 20 trades that had been up enough for a gain to be protected ended well below their best (+4.0% again
+  level 5: rules changed after a trial: none; trial running: none; earlier trials: 0
+  trial of which share to buy: rank since 2026-10-11
+    furthest above its 52-week low     28 trades   11 up  average  -0.72% (± 1.55)      -592.61 USD   too few to read
+    as ranked                          28 trades   20 up  average  +1.77% (± 0.57)    +1,039.65 USD   too few to read
+  screeners rested: Brazil Bovespa until 2026-12-24, Mexico IPC until 2026-12-28
+  progress report, level 3, batch 19: average -3.9%, verdict worse; did: A trial of one of its rules is already running; it is left to finish.
+  progress report, level 3, batch 20: average 2.45%, verdict better; did: It carries on as it is.
+  note: Chosen by rank (85 trades) averaged -0.1%, +0.3% vs market; AI-chosen (231) averaged -1.8%, -0.9% vs market.
+  note: Ranks 4–10 (104 trades) averaged -0.9%, versus -1.6% for ranks 1–3 (211); both groups lost on average.
+  note: RSI under 45 (91 trades) averaged -0.5%; RSI 45–60 (148) -1.6%, and over 60 (77) -1.8%.
+  note: Prior-move group 20–50% above it (64 trades) averaged +0.6%; over 50% (252) averaged -1.9%. Exit-method totals aren’t given; recent examples are too few to tell.
+  the patient-shares trial, still held: 0 patient (on paper +0.00% on average at their last check-in), 0 ordinary (+0.00%). A fair comparison counts both: what was sold and what is still held, for buys of the same weeks.
+  the longer-holds trial, still held: 29 kept up to 20 days (on paper +0.97% on average at their last check-in), 8 the level's own time (+1.94%). Count what was sold and what is still held together: the longer group finishes later.
+  this account: shares are bought as ranked (the trial of the buying order ended, not kept), 56 share buys counted; AI calls today 5; early sells by the AI review switched off for every account (AI_SELL)
+
+6b. THE THEMES PART (a trial since 18 Oct 2026: 20% of the budget in the 3 strongest of 14 sector and theme funds, changed monthly)
+  Sector funds (a trial since 19 Oct 2026, 20% of the budget, not counted in the share trades above): holds SMH, XLE, XLV ($18,041 put in). 1 fund sold, -$999.45, average -15.27% each, -7.81% against an S&P 500 fund over the same days. The AI model's daily calls on the funds (each scored a week later), recorded and not acted on: 53 of 117 right.
+  sold XLK: -15.27%, against the S&P 500 fund -7.81
+  AI call 2026-12-18 XLB better: not scored yet (Chemical shares are soaring alongside the oil rally.)
+  AI call 2026-12-18 SMH worse: not scored yet (Micron earnings disappointed as its stock dropped 20%, testing semiconductor mom)
+  AI call 2026-12-18 XLK worse: not scored yet (Rising yields are pressuring the technology-led rally.)
+  AI call 2026-12-18 TLT worse: not scored yet (Rising yields typically weigh on long-term government bonds.)
+  AI call 2026-12-21 SMH better: not scored yet (Wall Street tech rally and AI optimism directly support semiconductor momentum.)
+  AI call 2026-12-21 XLK better: not scored yet (Technology stocks are leading the recent market advance.)
+  AI call 2026-12-21 TLT worse: not scored yet (Higher Fed-hike odds and inflation concerns pressure long-term Treasury bonds.)
+  AI call 2026-12-22 XLE better: not scored yet (Oil gains and Exxon/Chevron focus support energy.)
+  Judge the part on its own, against an S&P 500 fund over the same days, for over a year; the AI's calls from 30 scored.
+
+7. FAULTS IN THE FUNCTION'S LOG (the period)
+  0 lines: none
+
+8. THE RECORD ITSELF
+  the account's record is 85 KB stored (349 KB once unpacked; a row can hold 400 KB): 300 of 300 finished trades kept, 80 of 80 activity lines, 37 holdings remembered
+  the diary: 2285 rows in all (1523 activity lines, 406 finished trades, 356 settings), first 2026-10-10T10:31
+  not yet in the diary: 0 (they go with the record's next save)
+
+9. AGAINST THE GOALS (targets set on 12 Oct 2026, not forecasts)
+  Month 1: in profit (due 2026-11-12): past. It ended with 237 finished trades and -1.43% a trade in its month (233 trades).
+  Month 2: more profit (due 2026-12-12): past. It ended with 364 finished trades and -0.11% a trade in its month (127 trades).
+  Month 3: clearly ahead, or a decision. Due 2027-01-12 (21 days left).
+    finished trades in all:             406   target 500   behind (about 408 by today at an even pace)
+    average a trade this month:       -0.83% (± 1.03, 42 trades, after costs)   target +0.4% or better   not yet
+    the account, about:            $    90,945   target $104,000 or more   not yet
+  If a month's goal is missed: say so first thing, say why, and bring the changes that follow from it (the notes, same part).
+
+WHAT TO DO WITH THIS: site-overview.md section 8c, 'The review every week or two'.
+
+POST-REVIEW CHANGES (22 Dec 2026):
+  Quote-free account estimate corrected: the same saved record was $90,944.96 before versus $89,043.12 after including the sector funds' saved ranking prices. The live opening check valued the account at $88,706.04, versus $93,300.54 in SPY. The estimate is still approximate.
+  GAP_WAIT disabled: 37 completed cases averaged -0.13% from waiting (SE 1.91 percentage points), failing the predeclared acceptance bar. No change to stop distance or user settings.
+  GPT-6 Luna selection is a new cohort from 22 Dec. Prior rank-pick trial: 126 AI choices -1.45%, 132 rank choices -1.05%. The newer model needs its own comparison.
+  AWS: StockIQ running spend $0.22 this month, 244,307 Lambda calls, forecast 362,803 of 1,000,000 free. No error lines in seven core functions over 48h; the primary live source mirrors matched.
+  Search Console (21 Sep–20 Dec): 158 total clicks, 264K impressions; the top-1000 queries export is heavily inflated by name-plus-digit queries (189,935 impressions, zero clicks). Daily screener pages: 15 clicks, 5,420 impressions. Sitemap report as of 18 Dec: 203 indexed, 775 not indexed (552 crawled, 219 discovered, 4 noindex). Continue the daily pages and prioritize useful page content and search engagement.
+  Live changes: signup free portfolio/3-day trial wording, sector fund fallback estimate, GPT-6 Luna cost class and price, stale AES/TECH removed from public index until fresh data returns, hub comparison labels and generator's session detection.
+  Chat: corrected the model name in its dashboard guidance to GPT-6 Luna; actual requests already used GPT-6 Luna. Deployed and verified 33 chat checks, 644 trader checks and 31 payment checks. Subjective one-year chance of beating SPY unchanged at 4%.
+  December 17 daily alert: December 16 CloudWatch recorded 18,291 invocations versus 17,393 on December 15. Popular-prices and price-proxy alone rose by 1,975 combined; the rest of the functions fell by 1,077. Latest projected usage is 362,803/month. The old Dec 4/5 report-abuse warnings remain monitored under the log-only gate trial (current volume and spend within limits); Dec 8/17 stale-page warnings resolved by expiring and removing the two stale snapshots.
+  Removed nine expired or superseded watch notes after audit, tracker/price-date/trader/chat checks, and email-log review. Payment and trial-signup real-event watches remain open; no events in either function since 2 Dec. Daily usage and new-user emails each reported 22 sends without errors.

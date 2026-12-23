@@ -14,7 +14,8 @@
 // trials and counts is answered here, per kind of visitor, and every other request gets an empty reply. The pages' own
 // code (auth.js and its copies) then works the count out as it does for a real visitor, and the chip shows it.
 const { spawn } = require('child_process'); const os = require('os'), fs = require('fs'), path = require('path'), http = require('http');
-const SITE = path.join(__dirname, '..', '..', 'website'), WEB = process.env.WEB || '', PORT = 9353, HTTP = 8793, BASE = `http://127.0.0.1:${HTTP}/`;
+const SITE = path.join(__dirname, '..', '..', 'website'), WEB = process.env.WEB || '';
+let BASE;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascript', '.css': 'text/css', '.png': 'image/png', '.svg': 'image/svg+xml', '.ico': 'image/x-icon', '.txt': 'text/plain' };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const WHO_AT = 'visitor-check@example.com';
@@ -43,13 +44,22 @@ const server = http.createServer((q, r) => {
 });
 
 (async () => {
-  await new Promise(r => server.listen(HTTP, '127.0.0.1', r));
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  BASE = `http://127.0.0.1:${server.address().port}/`;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'visitorbar-'));
-  const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--remote-debugging-port=${PORT}`, `--user-data-dir=${dir}`, '--no-first-run', '--window-size=1500,900', 'about:blank'], { stdio: 'ignore' });
+  const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${dir}`, '--no-first-run', '--window-size=1500,900', 'about:blank'], { stdio: 'ignore' });
   let failed = 0, passed = 0, now = null;
   try {
     let targets = null;
-    for (let i = 0; i < 40 && !targets; i++) { await sleep(250); try { targets = await (await fetch(`http://127.0.0.1:${PORT}/json`)).json(); } catch (e) { /* not up yet */ } }
+    for (let i = 0; i < 40 && !targets; i++) {
+      await sleep(250);
+      try {
+        const port = fs.readFileSync(path.join(dir, 'DevToolsActivePort'), 'utf8').split('\n')[0];
+        const pages = await (await fetch(`http://127.0.0.1:${port}/json`)).json();
+        if (pages.some(t => t.type === 'page')) targets = pages;
+      } catch (e) { /* Chrome is not ready yet */ }
+    }
+    if (!targets) throw new Error('The visitor test browser did not open a page within 10 seconds');
     const ws = new WebSocket(targets.find(t => t.type === 'page').webSocketDebuggerUrl); await new Promise(r => { ws.onopen = r; });
     let id = 0; const waiting = {}; const errors = [];
     const send = (method, params = {}) => new Promise(r => { waiting[++id] = r; ws.send(JSON.stringify({ id, method, params })); });

@@ -7,6 +7,7 @@ then it breaks something else ... consistency and confidence everything is good"
                                                     check-tools/weekly_check.json, and puts the result on the Admin page
     python3 check-tools/weekly_check.py --quick    the test suites and the consistency checks, without the browser checks and
                                                     the real screener runs
+    python3 check-tools/weekly_check.py --recheck [name fragments]    re-run failed checks, optionally limited to matching names
 
 Three parts:
   1. every test suite run against the LIVE code (lambda-sync/ and website/, which session_start.py proves equal to what is live);
@@ -22,6 +23,12 @@ import os, sys, json, re, subprocess, tempfile, datetime, importlib.util, shutil
 os.environ['PATH'] = '/opt/homebrew/bin:/usr/local/bin:' + os.environ.get('PATH', '')
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); WEB = os.path.join(os.path.dirname(ROOT), 'website')
 QUICK = '--quick' in sys.argv
+
+def overdue_trials():
+    experiments = json.load(open(os.path.join(HERE, 'experiments.json')))['experiments']
+    today = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d')
+    return [x['id'] for x in experiments if x.get('status') == 'running' and x.get('decide') and x['decide'] < today]
+
 if '--recheck' in sys.argv:                # only what failed last time, where that part can be run alone (24 Oct 2026: two failures
     # were the session's own test runs colliding on the same ports, and a 40-minute full run to clear them was waste; the owner:
     # "probably zero point doing it now as it was so recently done"). The phone checks can; anything else needs the full run.
@@ -32,12 +39,21 @@ if '--recheck' in sys.argv:                # only what failed last time, where t
                    lambda o: (lambda d: bool(d) and all(x == '0' for x in d))(re.findall(r'differs from the function in: (\d+)', o))),
               "the market panel's two sources give the same figures": (['python3', 'market_sources_check.py'], lambda o: 'ALL PASS' in o),
               'the header and the room under it': (['node', 'header_room_check.js'], lambda o: ('ALL PASS' in o or re.search(r'all \d+ checks passed', o)) and 'FAIL' not in o),
+              'the usage chip and the sign-up buttons, for every kind of visitor, at four widths': (['node', 'visitor_bar_check.js'], lambda o: ('ALL PASS' in o or re.search(r'all \d+ checks passed', o)) and 'FAIL' not in o),
               'the two sliding panels on a phone': (['node', 'mobile_sidebar_check.js', 'index.html', 'dashboard.html', 'analysis.html'], lambda o: ('ALL PASS' in o or re.search(r'all \d+ checks passed', o)) and 'FAIL' not in o),
               'the market panel and live figures': (['node', 'live_market_check.js', 'index.html', 'dashboard.html'], lambda o: ('ALL PASS' in o or re.search(r'all \d+ checks passed', o)) and 'FAIL' not in o)}
     _p = os.path.join(HERE, 'weekly_check.json'); _w = json.load(open(_p)); _left = []
+    _selected = sys.argv[sys.argv.index('--recheck') + 1:]
     for _f in _w['failed']:
+        if _selected and not any(fragment.lower() in _f['name'].lower() for fragment in _selected):
+            _left.append(_f); continue
         _m = re.search(r'fits a (\d+)px phone', _f['name'])
-        if _f['name'].startswith("StockIQ's running cost within the cost rule"):     # read the Admin record's bill again (free), the same rule as the full run
+        _r = None
+        if _f['name'] == 'every improvement on trial past its decision day has been decided (the Improvements tab stays true)':
+            _overdue = overdue_trials()
+            _ok = not _overdue
+            _detail = _overdue
+        elif _f['name'].startswith("StockIQ's running cost within the cost rule"):     # read the Admin record's bill again (free), the same rule as the full run
             _r = subprocess.run([sys.executable, '-c', "import sys,json;sys.path.insert(0,%r);import admin;u=(admin.load() or {}).get('usage') or {};"
                                  "print('OK' if u.get('costStockiq',9)<1.5 and (u.get('costStockiqForecast') or 0)<1.5 else 'FAIL', u.get('costStockiq'), u.get('costStockiqForecast'))" % HERE],
                                 capture_output=True, text=True, timeout=120, cwd=HERE); _last = (_r.stdout.strip().splitlines() or [''])[-1]; _ok = _last.startswith('OK '); print(' ', _last or _r.stderr.strip()[-200:])
@@ -58,7 +74,9 @@ if '--recheck' in sys.argv:                # only what failed last time, where t
             for _it in _w.get('items', []):
                 if _it['name'] == _f['name']: _it['ok'] = True; _it['rechecked'] = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
         else:
-            _left.append(_f); print('still fails:', _f['name'], [l for l in _r.stdout.splitlines() if l.startswith('FAIL')][:3])
+            if _r is not None:
+                _detail = [l for l in _r.stdout.splitlines() if l.startswith('FAIL')][:3] or (_r.stdout + _r.stderr).splitlines()[-3:]
+            _left.append(_f); print('still fails:', _f['name'], _detail)
     _w['passed'] += len(_w['failed']) - len(_left); _w['failed'] = _left
     _w['rechecked'] = datetime.datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ')
     json.dump(_w, open(_p, 'w'), indent=1)
@@ -236,8 +254,7 @@ const pp = require(process.argv[2]); const PRICE = 'https://dohdeb4vpu67fa2tq3ax
     smap = open(os.path.join(WEB, 'sitemap.xml')).read(); listed = [l.strip() for l in open(os.path.join(ROOT, 'indexable_stocks.txt')) if l.strip()]
     in_map = len(re.findall(r'/stocks/[^<]+\.html', smap))
     note('2. The figures agree across the site', f"the sitemap lists every indexed stock page ({in_map} in it, {len(listed)} indexed)", abs(in_map - len(listed)) <= 2, (in_map, len(listed)))
-    ex = json.load(open(os.path.join(HERE, 'experiments.json')))['experiments']
-    overdue = [x['id'] for x in ex if x.get('status') == 'running' and x.get('decide') and x['decide'] < datetime.datetime.utcnow().strftime('%Y-%m-%d')]
+    overdue = overdue_trials()
     note('2. The figures agree across the site', 'every improvement on trial past its decision day has been decided (the Improvements tab stays true)', not overdue, overdue)
     h = admin.get('health') or {}
     note('2. The figures agree across the site', 'the autopilot\'s last scheduled run reported no failed check-in', h and not h.get('failed'), h)

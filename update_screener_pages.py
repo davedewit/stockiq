@@ -405,9 +405,15 @@ def session_day(key, now=None):
 
 
 def same_session(old, sig, today, sday=None):
-    """True when the stored figures are of the session now on show (unchanged prices, a re-run the same day, or the same trading
-    day on the market's own clock: part-day prices, then the close)."""
-    return bool(old) and (old.get('sig') == sig or old.get('day') == today or bool(sday and old.get('sday') == sday))
+    """Keep the comparison for unchanged prices or the same market trading day, including part-day prices and the close.
+    Use the publication date only for older state without a trading-day field."""
+    if not old:
+        return False
+    if old.get('sig') == sig:
+        return True
+    if sday and old.get('sday'):
+        return old['sday'] == sday
+    return old.get('day') == today
 
 
 def rise(r):
@@ -540,7 +546,7 @@ def page_for(key, data, names, pages, prev, today, made):
 
     # call to action
     out.append(f'<div class="sp-card" style="border:2px solid #007bff;text-align:center;"><p style="margin:0 0 10px;">'
-               f'The full screener adds each share\'s RSI, MACD, volume, reference levels and a CSV of all {size}.</p>'
+               f'The full screener adds each available share\'s RSI, MACD, volume and reference levels, with a CSV of the results.</p>'
                f'<a class="sp-cta" href="{esc(run_link(key))}">Run the {esc(name)} screener</a>'
                f'<a class="sp-cta only-signed-out" href="signup.html" style="background:#16a34a;">Free 3-day trial (15 analyses)</a></div>')
 
@@ -599,7 +605,7 @@ def hub(results, names, today, made, pages=frozenset(), before=None, before_date
                'so a market can have many of them on a day its leaders fall.</p>')
     for region in REGIONS:
         out.append(f'<h2>{esc(region)}</h2><div class="sp-scroll"><table class="sp-table sp-hub"><colgroup><col class="c1"><col class="c2"><col class="c3"><col class="c4"></colgroup>'
-                   '<thead><tr><th>Market</th><th>Leader today</th><th class="n">Shares with a positive trend score</th><th class="n">Since last update</th></tr></thead><tbody>')
+                   '<thead><tr><th>Market</th><th>Leader today</th><th class="n">Shares with a positive trend score</th><th class="n">Change in % positive</th></tr></thead><tbody>')
         for k, (slug, name, reg, _) in SCREENERS.items():
             if reg != region:
                 continue
@@ -618,7 +624,7 @@ def hub(results, names, today, made, pages=frozenset(), before=None, before_date
                 pts = round(100 * info['pos'] / info['n']) - round(100 * was['pos'] / was['n'])
                 unit = 'pt' if abs(pts) == 1 else 'pts'
                 move = (f'<span style="color:#16a34a;font-weight:700;">▲ {pts} {unit}</span>' if pts > 0 else
-                        f'<span style="color:#dc2626;font-weight:700;">▼ {-pts} {unit}</span>' if pts < 0 else '<span class="sp-muted">no change</span>')
+                        f'<span style="color:#dc2626;font-weight:700;">▼ {-pts} {unit}</span>' if pts < 0 else '<span class="sp-muted">0 pts</span>')
             else:
                 move = '<span class="sp-muted">–</span>'
             if lead and was.get('lead') and was['lead'] != lead:

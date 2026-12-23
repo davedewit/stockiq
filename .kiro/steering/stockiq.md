@@ -147,7 +147,7 @@ aws cloudfront create-invalidation --distribution-id EHXV50CPHY07R --paths "/*" 
 - `stockiq-market-data-{us,europe,asia,crypto,commodities,rates,currencies}`
 - `stockiq-trial-cleanup` — Daily cron, removes abandoned trials
 - `stockiq-auto-delete-scheduler`, `stockiq-auto-delete-cleanup` — S3 data cleanup
-- `stockiq-ai-chat` — GPT-5.6 Luna chat since 14 Nov 2026 (128MB, 30s timeout; 300 words of reply cap plus 1,500 tokens of thinking room: `max_completion_tokens`)
+- `stockiq-ai-chat` — GPT-6 Luna chat since 22 Dec 2026 (128MB, 30s timeout; 300 words of reply cap plus 1,500 tokens of thinking room: `max_completion_tokens`)
 - `stockiq-ai-chat-reporter` — Daily usage email at 5pm UTC
 - 1,056 functions in total (1,041 with URLs); `-worker-` functions are parallel workers. See `lambda-reference.md`
 
@@ -236,7 +236,7 @@ aws s3 rm s3://stockiq-option-1-1-custom-analysis/charts/email@example.com/ --re
 - **Sidebar shows no news:** `node -c /Users/dave/VSCODE/website/news.js`
 
 ## AI Chat System (Updated Oct 9, 2026)
-- **Lambda:** `stockiq-ai-chat` | **Model:** GPT-5.6 Luna (since 14 Nov 2026; GPT-4o mini is retired by OpenAI on 14 Jan 2027) | **Cost:** about $0.03/month
+- **Lambda:** `stockiq-ai-chat` | **Model:** GPT-6 Luna (since 22 Dec 2026) | **Cost:** about $0.03/month
 - **Frontend:** `ai-chat.js` (about 24 KB) on the pages that load it: the home page, blog, the dashboard and the stock pages (not the analysis page, the guides or the legal pages)
 - **Features:** 3-message conversation memory, live stock prices, links to stock pages
 - **On the dashboard (11 Oct 2026):** `dashboard.html` loads the chat too; there it is told how the dashboard works (`DASHBOARD_GUIDE`) and what the user's own practice portfolio and AI autopilot show (a summary built by the page, sent as `pageContext.dashboard`). It explains and points to controls; it cannot change settings. Detail and the rules: `site-overview.md` section 8c, "The AI chat on the dashboard"
@@ -246,7 +246,7 @@ aws s3 rm s3://stockiq-option-1-1-custom-analysis/charts/email@example.com/ --re
 - **UI:** 380x600px desktop, gradient header, message bubbles with tails, input font-size 16px (prevents mobile zoom)
 - **Conversation history:** Last 6 messages (3 exchanges) sent as context, stored in sessionStorage
 - **Token usage:** about 1,300 tokens a message off the dashboard (system prompt + history + current) and about 5,300 on it (the dashboard guide adds about 4,250; measured 3 Dec 2026)
-- **Cost per message:** about $0.0003 off the dashboard, $0.0011 on it (Luna, $0.20 / $1.20 a million tokens; 3 Dec 2026) | 100 msgs a month is under a dime, and the tokens come from OpenAI's free small-model pool
+- **Cost per message:** about $0.0003 off the dashboard, $0.0011 on it (measured on GPT-5.6 Luna on 3 Dec 2026; GPT-6 Luna now costs $0.10 / $0.50 per million tokens before credits) | GPT-6 Luna shares the larger-model complimentary token pool
 - **Reports:** `stockiq-ai-chat-reporter` emails daily at 5pm UTC to `openai-usage@stockiq.tech`
 - **Tables:** `stockiq-ai-chat-limits` (rate limiting, TTL 2h), `stockiq-ai-chat-stats` (usage tracking, TTL 90d)
 

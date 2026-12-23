@@ -17,4 +17,9 @@ many = [mk(f'S{i:02d}', 2.7, 100 + i, 0) for i in range(12)] + [mk('LOW', 1.0, 5
 note = u.tie_note(u.ranked(many))
 check('with more than ten at the top score the page says how many and what orders them', '12 of the 13 shares share the highest score (+2.7)' in note and 'rise over the year' in note, note)
 check('with ten or fewer there is no note', u.tie_note(u.ranked(many[:10] + [mk('LOW', 1.0, 5, 0)])) == '')
+prior = {'sig': 'friday', 'day': '7 December 2026', 'sday': '2026-12-04'}
+check('Monday after market open is a new session even on the same publication date', not u.same_session(prior, 'monday', prior['day'], '2026-12-07'))
+check('a new price fingerprint within the same exchange session keeps the comparison', u.same_session(prior, 'friday-close', '8 December 2026', prior['sday']))
+check('unchanged prices keep the comparison on a holiday', u.same_session(prior, 'friday', '8 December 2026', '2026-12-08'))
+check('old state without a trading date still uses the publication date', u.same_session({'sig': 'old', 'day': prior['day']}, 'new', prior['day'], '2026-12-07'))
 print('ALL PASS' if ok else 'SOME FAILED')

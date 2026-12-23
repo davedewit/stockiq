@@ -82,11 +82,11 @@ def sign(claims, kid='k1', alg='RS256', bad=False):
     if bad: sig = sig[:-1] + bytes([sig[-1] ^ 1])
     return head + '.' + body + '.' + b64(sig)
 KEYS = {'keys': [{'kid': 'k1', 'n': b64(N.to_bytes((N.bit_length() + 7) // 8, 'big')), 'e': b64(E.to_bytes(3, 'big'))}]}
-FB = {'email': None}
+FB = {'id': None}
 def fetch(url):
     if 'graph.facebook.com' in url:
-        if FB['email'] is None: raise Err('401')
-        return {'email': FB['email']}
+        if FB['id'] is None: raise Err('401')
+        return {'id': FB['id']}
     return KEYS
 m._fetch_json = fetch
 now = int(time.time())
@@ -113,8 +113,8 @@ check('"alg: none" style tokens are refused', refused({'provider': 'cognito', 't
 check('no token, junk, and an unknown provider are refused', refused({'provider': 'cognito'}) and refused({'provider': 'cognito', 'token': 'a.b.c'}) and refused({'provider': 'x', 'token': 'y'}, 'unknown'))
 check('a Google credential is accepted', m.identity_email({'provider': 'google', 'token': sign(goo())}) == 'pay@example.com')
 check('a Google credential for another client or unverified email is refused', refused({'provider': 'google', 'token': sign(goo(aud='other'))}, 'audience') and refused({'provider': 'google', 'token': sign(goo(email_verified=False))}, 'verified'))
-FB['email'] = 'pay@example.com'; check('a Facebook token Facebook accepts gives its email', m.identity_email({'provider': 'facebook', 'token': 'fbtoken'}) == 'pay@example.com')
-FB['email'] = None; check('a Facebook token Facebook refuses is refused', refused({'provider': 'facebook', 'token': 'fbtoken'}, 'Facebook'))
+FB['id'] = '123456789'; check('a Facebook token Facebook accepts gives its stable StockIQ account key', m.identity_email({'provider': 'facebook', 'token': 'fbtoken'}) == '123456789@facebook.com')
+FB['id'] = None; check('a Facebook token Facebook refuses is refused', refused({'provider': 'facebook', 'token': 'fbtoken'}, 'Facebook'))
 
 # ---- cancel
 T.rows['pay@example.com#registration'] = {'user_date': 'pay@example.com#registration', 'stripeSubscriptionId': 'sub_mine', 'subscriptionStatus': 'active', 'planType': 'pro'}

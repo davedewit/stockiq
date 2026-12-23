@@ -64,7 +64,7 @@ INFO_MAX_AGE_SMALL_DAYS = 30    # everything else (only needed to spot threshold
 NEAR_THRESHOLD_USD = 5e9
 DEFAULT_MAX_INFO = 600          # fundamentals refreshes per daily run (~2s each)
 MIN_PRICE_ROWS = 50             # need enough history for 50-day average and MACD
-STALE_BLOCK_DAYS = 21           # drop a snapshot whose data is older than this (10 until 18 Oct 2026: the laptop is often off for days)
+STALE_BLOCK_DAYS = 14           # expire snapshots after two weeks of old data, even if the price feed returns the same old bars
 PRICE_BATCH = 150
 # The site's own price function on AWS (stockiq-price-proxy): Yahoo answers it where it refuses this Mac (HTTP 429 after a few
 # hundred requests). Used for the shares the batch download did not return that could be indexed, and for exchange rates
@@ -418,7 +418,7 @@ def render_block(stock, a, entry, mcap_usd, asof):
     return f'''{START}
         <section class="stock-snapshot" data-asof="{asof.isoformat()}" style="background: var(--card-bg); border-radius: 12px; padding: 30px; margin-bottom: 30px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
             <h2 style="margin: 0 0 5px 0;">{sym} snapshot</h2>
-            <p style="margin: 0 0 20px 0; font-size: 0.9em; color: var(--text-secondary);">Data as of {asof_text} close. Updated daily.</p>
+            <p style="margin: 0 0 20px 0; font-size: 0.9em; color: var(--text-secondary);">Data as of {asof_text} close.</p>
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px;">
                 {''.join(rows)}
             </div>
@@ -463,6 +463,18 @@ def set_date_modified(page, asof):
 def existing_block_date(page):
     m = re.search(r'class="stock-snapshot" data-asof="([0-9-]+)"', page)
     return datetime.strptime(m.group(1), '%Y-%m-%d').date() if m else None
+
+
+def snapshot_current(asof, today):
+    return asof is not None and 0 <= (today - asof).days < STALE_BLOCK_DAYS
+
+
+def clear_snapshot(page, stock):
+    """Remove the score and its metadata when a stock no longer has a usable price snapshot."""
+    page = re.sub(re.escape(START) + r'.*?' + re.escape(END), lambda m: f"{START}\n        {END}", page, count=1, flags=re.S)
+    if 'StockIQ score' in page.split('</head>')[0]:
+        page = set_description(page, html.escape(f"{stock['name']} ({stock['symbol']}) stock on StockIQ. Run a free analysis for the latest available score and breakdown.", quote=True))
+    return page
 
 
 def main():
@@ -523,7 +535,7 @@ def main():
         new = page
         entry = infos.get(sym)
 
-        if sym in prices:
+        if sym in prices and snapshot_current(prices[sym][0], today):
             asof, closes, highs, lows, volumes = prices[sym]
             mcap = usd_market_cap(entry, closes[-1], rates)
             if entry is not None and not args.dry_run and entry.get('last_mcap_usd') != mcap:
@@ -545,20 +557,20 @@ def main():
                 new = set_description(new, meta_description(stock, a, entry, asof))
                 new = set_date_modified(new, asof)
             else:
-                new = re.sub(re.escape(START) + r'.*?' + re.escape(END), lambda m: f"{START}\n        {END}", new, count=1, flags=re.S)
-                if 'StockIQ score' in new.split('</head>')[0]:
-                    new = set_description(new, html.escape(f"{stock['name']} ({sym}) stock on StockIQ. Run a free analysis for the latest score and full breakdown.", quote=True))
+                new = clear_snapshot(new, stock)
         else:
-            # No fresh prices today: keep a recent snapshot, drop a stale one
+            # A price feed can return old history even when today's quote is unavailable.
+            # Keep a recent snapshot with its original date and expire stale data on either path.
             old_date = existing_block_date(page)
-            if old_date and (today - old_date).days <= STALE_BLOCK_DAYS:
+            if snapshot_current(old_date, today):
                 stats['kept_old'] += 1
                 index = sym in indexable or 'content="index, follow"' in page
             else:
                 stats['no_data'] += 1
-                new = re.sub(re.escape(START) + r'.*?' + re.escape(END), lambda m: f"{START}\n        {END}", new, count=1, flags=re.S)
+                new = clear_snapshot(new, stock)
                 index = False
 
+        new = re.sub(r'(Data as of [^<]+? close\.) Updated daily\.', r'\1', new, count=1)
         new = set_robots(new, 'index, follow' if index else 'noindex, follow')
         if index:
             indexable.add(sym)

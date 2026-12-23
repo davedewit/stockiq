@@ -38,4 +38,7 @@ Q = {'A': bar(d1), 'B': bar(d2)}
 u.refetch_behind(Q, lambda s: True, fetch=lambda syms: {'A': bar(d1)})
 check('an answer that is no newer changes nothing', Q['A'][0] == d1)
 check('a market where every share is level asks for nothing', u.refetch_behind({'X.L': bar(d1), 'Y.L': bar(d1)}, lambda s: True, fetch=lambda s: (_ for _ in ()).throw(AssertionError('asked'))) == (0, 0))
+check('the same stale date expires after two weeks whether returned by the feed or read from the existing page', not u.snapshot_current(date(2026, 12, 8), date(2026, 12, 22)))
+check('a recent close remains usable', u.snapshot_current(date(2026, 12, 18), date(2026, 12, 22)))
+check('a missing or future date is unusable', not u.snapshot_current(None, d2) and not u.snapshot_current(d2, d1))
 print('ALL PASS' if not fails else f'SOME FAILED ({len(fails)})'); sys.exit(1 if fails else 0)

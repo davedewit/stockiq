@@ -250,7 +250,7 @@
    "id": "signup-login",
    "part": "Sign up, log in, activation",
    "where": "signup.html, login.html",
-   "last": "2026-12-03",
+   "last": "2026-12-22",
    "log": [
     {
      "at": "2026-10-23",
@@ -265,6 +265,11 @@
      "at": "2026-12-03",
      "kind": "proposed",
      "found": "Proposed on the Admin page: #58: log-in page still offers Facebook while Meta has the app restricted; sign-up form left alone while signup-simpler is under test"
+    },
+    {
+     "at": "2026-12-22",
+     "kind": "fixed",
+     "found": "Fixed: Sign-up now says the practice portfolio is always free and labels the AI trader and 15 analyses as the 3-day trial. Facebook login and SDK remain visible for Meta review. Staged desktop and phone checks passed."
     }
    ]
   },
@@ -461,7 +466,7 @@
    "id": "ap-selling",
    "part": "Autopilot engine: how it sells (limits, stops, time, trials)",
    "where": "stockiq-ai-trader review_sells",
-   "last": "2026-12-05",
+   "last": "2026-12-22",
    "log": [
     {
      "at": "2026-10-19",
@@ -471,6 +476,11 @@
      "at": "2026-12-05",
      "kind": "proposed",
      "found": "Proposed on the Admin page: #63: the loss limit is not watched between check-ins; 42 limit sales averaged -14.1% against -10% (about $3,200 of overshoot)"
+    },
+    {
+     "at": "2026-12-22",
+     "kind": "improved",
+     "found": "Improved: Ended the gap-wait trial: 37 cases averaged -0.13% from waiting, SE 1.91. Ordinary loss limit applies; no rule distance changed."
     }
    ]
   },
@@ -536,7 +546,7 @@
    "id": "stock-pages",
    "part": "Stock pages: snapshot, news, people also watch, SEO",
    "where": "stocks/*.html; generate-stock-pages.py; stock-prices.js, timezone-converter.js",
-   "last": "2026-12-11",
+   "last": "2026-12-22",
    "log": [
     {
      "at": "2026-10-24",
@@ -547,6 +557,11 @@
      "at": "2026-12-11",
      "kind": "proposed",
      "found": "Proposed on the Admin page: #72: stock pages show no daily fact and link to the screener pages only by menu; AES and TECH say 'Updated daily' on 1 Dec data"
+    },
+    {
+     "at": "2026-12-22",
+     "kind": "fixed",
+     "found": "Fixed: Expired AES and TECH snapshots retired with correct noindex and metadata; the site now lists 942 indexed candidates. Search Console shows 203 indexed and 775 not indexed in the last sitemap report; REA.AX has 1,352 impressions and no clicks (rea-search-title idea)."
     }
    ]
   },
@@ -835,7 +850,7 @@
    "id": "ap-themes",
    "part": "Autopilot: the sector funds (the themes part) and the AI read of the headlines",
    "where": "practice-autopilot.js themesHtml; stockiq-ai-trader run_themes",
-   "last": "2026-12-11",
+   "last": "2026-12-22",
    "log": [
     {
      "at": "2026-10-31",
@@ -861,6 +876,11 @@
      "at": "2026-12-11",
      "kind": "proposed",
      "found": "Proposed on the Admin page: #73: the funds are -17% on cost; replay a per-fund 200-day filter before the 14 Dec change; #74: account estimate takes the funds at cost"
+    },
+    {
+     "at": "2026-12-22",
+     "kind": "fixed",
+     "found": "Fixed: Cached fund ranking prices now feed the quote-free estimate. Same saved record: $90,945 previously, $89,043 corrected. Live opening figure $88,706."
     }
    ]
   },
@@ -920,7 +940,7 @@
    "id": "screener-pages",
    "part": "Daily public screener pages: each market's top 10 by trend, the hub (for visitors from search)",
    "where": "screener-*.html, screeners-today.html; update_screener_pages.py (daily deploy); the link in index.html #features",
-   "last": "2026-12-08",
+   "last": "2026-12-22",
    "log": [
     {
      "at": "2026-10-24",
@@ -940,6 +960,11 @@
      "at": "2026-12-08",
      "kind": "proposed",
      "found": "Proposed on the Admin page: #67: same_session counts a run on the same UTC date as the same session though the market's trading day moved on (Monday 7 Dec lost; Dow 'new: PG' untrue; hub compares with Thu/Wed)"
+    },
+    {
+     "at": "2026-12-22",
+     "kind": "improved",
+     "found": "Improved: Updated hub comparison label and clarified CSV coverage in the generator. New exchange session on same publication date now increments correctly. Search Console export: 26 screener pages, 5,420 impressions and 15 clicks."
     }
    ]
   },
@@ -947,12 +972,17 @@
    "id": "notes",
    "part": "The notes themselves: do they match the code, is anything out of date, said twice, or superseded, are expired watch-list entries gone; the aim is shorter and truer, never losing a fact that matters",
    "where": ".kiro/steering/*.md (site-overview.md most), CLAUDE.md, check-tools/README.md, watch-list.md",
-   "last": "2026-10-31",
+   "last": "2026-12-23",
    "log": [
     {
      "at": "2026-10-31",
      "kind": "improved",
      "found": "Improved: Watch-list entry for the bill rule; the cost check's known overruns (KNOWN_OVER) are the one place for an explained month"
+    },
+    {
+     "at": "2026-12-23",
+     "kind": "improved",
+     "found": "Improved: Retired nine expired or superseded watch notes; kept real checkout and signup watches open, recorded the bot-gate decision and added selective weekly rechecks."
     }
    ]
   }

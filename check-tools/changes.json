@@ -2,6 +2,53 @@
  "about": "What the sessions changed on the site, newest first, in plain words for the owner's Admin page ('What changed lately'). Add with: python3 check-tools/admin.py change \"<what>\". Nothing private: both repositories are public.",
  "changes": [
   {
+   "at": "2026-12-22",
+   "what": "The chat now tells visitors the AI trader uses GPT-6 Luna, matching its actual requests.",
+   "found": "check"
+  },
+  {
+   "at": "2026-12-22",
+   "what": "Practice portfolio is free for every account. Sign-up now clearly separates the AI trader and 15 analyses in the 3-day trial.",
+   "found": "session",
+   "link": "https://stockiq.tech/signup.html"
+  },
+  {
+   "at": "2026-12-22",
+   "what": "Stopped the overnight gap-wait trial after 37 cases averaged -0.13% from waiting. The normal loss limit now applies at check-in.",
+   "found": "check",
+   "link": "https://stockiq.tech/dashboard.html"
+  },
+  {
+   "at": "2026-12-22",
+   "what": "Admin account estimates include the sector funds at their latest saved ranking prices when live quotes fail. The practice record estimate was corrected from $90,945 to $89,043.",
+   "found": "check",
+   "link": "https://stockiq.tech/dashboard.html"
+  },
+  {
+   "at": "2026-12-22",
+   "what": "Expired snapshots are withheld after 14 days, even when a feed returns old bars. AES and TECH are temporarily noindex pending new prices. Directory and sitemap now include 942 stock pages.",
+   "found": "check",
+   "link": "https://stockiq.tech/stock-pages.html"
+  },
+  {
+   "at": "2026-12-22",
+   "what": "The screener hub explicitly labels its percentage-point comparison, and a new exchange trading session advances the comparison even on the same publication date. The CSV label is clarified in the next daily build.",
+   "found": "check",
+   "link": "https://stockiq.tech/screeners-today.html"
+  },
+  {
+   "at": "2026-12-22",
+   "what": "All active StockIQ AI jobs changed to GPT-6 Luna; corrected the trader's large-model token group and $0.10/$0.50 pricing per million tokens before credits.",
+   "found": "owner",
+   "link": "https://stockiq.tech/dashboard.html"
+  },
+  {
+   "at": "2026-12-22",
+   "what": "Facebook Login buttons restored, Graph API v26 enabled, payment-handler profile-ID lookup corrected, and Meta 7.a review submitted with a test user. It is In review.",
+   "found": "owner",
+   "link": "https://stockiq.tech/login.html"
+  },
+  {
    "at": "2026-12-05",
    "what": "The check on the free-analysis bots now prints the figures for a narrow rule (refuse only unmatched runs from a UTC+8 clock), because the first rule needed more real visitors than the site has; 11 Dec is now a read of that, not a guess",
    "found": "session"
@@ -262,46 +309,6 @@
    "at": "2026-11-06",
    "what": "The bill check now also watches the other accounts on your AWS bill. AWS's cost-anomaly email (API Gateway and DynamoDB, 2 to 5 Nov, about $0.66) was in another account (506092802627), not StockIQ's: StockIQ's own DynamoDB is normal at $0.05 for the month",
    "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The daily cost check no longer counts last month's bill at the start of a new month (Cost Explorer's October $2.65 had read as a November charge in the daily email)",
-   "found": "check"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The AI chat knows the dashboard as it is now: the Practice tab's top and the Leading tag, the Reports tab's delete rules, the daily summary, the market-risk gauge, the two AI models taking turns",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The Reports tab's auto-delete note is two short sentences; the line about a trial ending shows only to accounts without a paid plan",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The report history's database reads: 99% of its rows were deleted reports never removed, read on every dashboard visit; now removed a week after deletion (about 30 cents a month saved, a fifth of the bill). The Reports tab's note says how it works now",
-   "found": "session"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The 'Recently Deleted' switch is back on the Reports tab (you use it): it shows the last week's deleted reports, faded, before they are removed for good",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "Paying members' reports are now kept unless they choose otherwise (the auto-delete had applied to them too, 3 days by default); trials and free accounts keep 30 days. The 'Recently Deleted' switch is gone",
-   "found": "owner"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "Reports are kept 30 days unless you choose otherwise (it was 3, which left the Top 10 tracker's weekly columns empty); auto-deleted reports are now really removed a week later",
-   "found": "check"
-  },
-  {
-   "at": "2026-11-01",
-   "what": "The sector funds' AI calls are now judged against the S&P 500 over the same days (all 28 had been measured against one old price): 8 right of 14, not 6",
-   "found": "check"
   }
  ]
 }
